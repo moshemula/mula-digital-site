@@ -23,3 +23,14 @@
   function run(){ [].forEach.call(document.querySelectorAll('[data-wall-row]'),fill); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
+
+/* square-ish logos look tiny under the shared max-height: let them fill the card height */
+(function(){
+  function fix(img){
+    var r=img.naturalWidth/img.naturalHeight; if(!r) return;
+    if(r<1.9){ img.style.setProperty('max-height','100%','important'); img.style.setProperty('height','100%','important'); img.style.setProperty('opacity','1','important'); var b=img.closest('.brand'); if(b) b.style.setProperty('padding-block','6px','important'); }
+  }
+  function scan(){ [].forEach.call(document.querySelectorAll('.brand img'),function(img){ if(img.complete&&img.naturalWidth) fix(img); else img.addEventListener('load',function(){fix(img);},{once:true}); }); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(scan,0)}); else setTimeout(scan,0);
+  window.addEventListener('load',scan);
+})();
