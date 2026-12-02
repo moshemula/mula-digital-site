@@ -7,7 +7,7 @@
     ['alon-ezra','אלון עזרא'],['appscent','Appscent'],['bulwarx','BulwarX'],['campro','CAMPRO'],['chozrim-lomdim','חוזרים למדים'],['cpis','CPIS'],
     ['eichut-hamischak','איכות המשחק'],['flowers-tlv','Flowers TLV'],['hachashmalai-hamahir','החשמלאי המהיר'],['hachashmalai','החשמלאי'],
     ['hibur-tax','חיבור החזרי מס'],['higher-studies','Higher Studies'],['integrity','Integrity'],
-    ['k-insurance','K סוכנות לביטוח'],['keshet','קשת הפקות'],['luxury-tours','Luxury Tours VIP'],['moshe-natan','משה נתן פרויקטים'],
+    ['k-insurance','K סוכנות לביטוח'],['keshet','קשת הפקות'],['maduela','מדואלה · דקלה שליט'],['luxury-tours','Luxury Tours VIP'],['moshe-natan','משה נתן פרויקטים'],
     ['mayu','MAYU'],['move','Move'],['neta-drukman','נטע דרוקמן'],['oded-shomer','עודד שומר'],['officeli','OfficeLI'],
     ['osnat-amit','אסנת עמית'],['ototo','OTOTO'],['pelephizanti','פלאפיזנטי'],['queenstown','קווינסטאון'],['roy-ben-shushan','רועי בן שושן'],
     ['snir','שניר נגרות אדריכלית'],['sofia','סופיה דיזיין'],['tiltan','Til-Tan'],
