@@ -4,7 +4,7 @@
 (function(){
   var W=[
     ['achayot-hateva','אחיות של הטבע'],['aguda','אגודה שיתופית לעזרה הדדית'],['alfa','Alfa'],
-    ['alon-ezra','אלון עזרא'],['appscent','Appscent'],['bulwarx','BulwarX'],['campro','CAMPRO'],['chozrim-lomdim','חוזרים למדים'],['cpis','CPIS'],
+    ['alon-ezra','אלון עזרא'],['appscent','Appscent'],['campro','CAMPRO'],['chozrim-lomdim','חוזרים למדים'],['cpis','CPIS'],
     ['eichut-hamischak','איכות המשחק'],['flowers-tlv','Flowers TLV'],['hachashmalai-hamahir','החשמלאי המהיר'],['hachashmalai','החשמלאי'],
     ['hibur-tax','חיבור החזרי מס'],['higher-studies','Higher Studies'],['integrity','Integrity'],
     ['k-insurance','K סוכנות לביטוח'],['keshet','קשת הפקות'],['maduela','מדואלה · דקלה שליט'],['kol-yarok','הקול הירוק'],['luxury-tours','Luxury Tours VIP'],['moshe-natan','משה נתן פרויקטים'],
