@@ -5,13 +5,22 @@
     <link>https://muladigital.co.il/</link>
     <description>מאמרים, מדריכים ועדכונים על בניית אתרים, קידום בגוגל וקמפיינים ממומנים. משה מולה, Mula Digital.</description>
     <language>he-IL</language>
-    <lastBuildDate>Thu, 26 Nov 2026 12:26:54 +0300</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 11:25:52 +0300</lastBuildDate>
     <atom:link href="https://muladigital.co.il/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://muladigital.co.il/assets/logo-dark.png</url>
       <title>Mula Digital - שיווק דיגיטלי שמביא לקוחות</title>
       <link>https://muladigital.co.il/</link>
     </image>
+    <item>
+      <title>למה העסק שלי לא מופיע בגוגל מפות?</title>
+      <link>https://muladigital.co.il/blog-lama-haesek-lo-mofia-bemapot</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-lama-haesek-lo-mofia-bemapot</guid>
+      <description>העסק לא מופיע בגוגל מפות? כמעט תמיד זה אחד מארבעה: אין פרופיל בשליטתך, לא מאומת, מושעה, או לא מדורג. איך מזהים איזה, ומה עושים בכל מקרה.</description>
+      <pubDate>Thu, 03 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1526045612212-70caf35c14df?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1526045612212-70caf35c14df?w=1200&amp;amp;q=70" medium="image" />
+    </item>
     <item>
       <title>איך לבנות דף עסקי בלינקדאין שמביא לקוחות?</title>
       <link>https://muladigital.co.il/blog-daf-iski-belinkedin</link>
@@ -362,15 +371,6 @@
       <pubDate>Mon, 19 Oct 2026 10:00:00 +0300</pubDate>
       <enclosure url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;amp;q=70" type="image/jpeg" />
       <media:content url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך להשיג ביקורות בגוגל בלי לבקש בצורה מביכה?</title>
-      <link>https://muladigital.co.il/blog-eich-lehasig-bikorot-begoogle</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-lehasig-bikorot-begoogle</guid>
-      <description>מבקשים מכל לקוח, ברגע שהעבודה נגמרה, בהודעה אישית עם קישור ישיר. תסריטים לוואטסאפ, תזמון, אוטומציה, ומה אסור לפי Google.</description>
-      <pubDate>Sun, 18 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1556740758-90de374c12ad?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1556740758-90de374c12ad?w=1200&amp;amp;q=70" medium="image" />
     </item>
   </channel>
 </rss>
