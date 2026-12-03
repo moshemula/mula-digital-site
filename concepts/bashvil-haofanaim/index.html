@@ -13,10 +13,10 @@
 VOICE: premium MTB and e-MTB brand house: importer, workshop, parts. Emotional copy, engineering proof.
 IDEA: a flagship showroom: cinematic rides up top, bikes on white, a parts counter, a real workshop
 PICTURE: full-bleed hero slider with minimal text, big studio spotlight, parts grid, workshop split
-COLOUR and TYPE: white, Carbon #111411, Lime #C9F442, Off White #F2F2ED; Heebo 800/900 + Barlow Condensed italic
+COLOUR and TYPE: white, Carbon #111411, Lime #E2304A, Off White #F2F2ED; Heebo 800/900 + Barlow Condensed italic
 LAYOUT: rounded media, generous white space, text kept small over photos
 */
-:root{--c:#111411;--t:#303532;--l:#C9F442;--o:#F2F2ED;--s:#676c66;--line:#e6e6e0;--r:20px;color-scheme:light}
+:root{--c:#111411;--t:#303532;--l:#E2304A;--o:#F2F2ED;--s:#676c66;--line:#e6e6e0;--r:20px;color-scheme:light}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-behavior:auto;scroll-padding-top:90px}
 body{background:#fff;color:var(--c);font:16px/1.65 Heebo,system-ui,sans-serif;overflow-x:clip}
@@ -36,14 +36,14 @@ h2{font:900 clamp(32px,4.2vw,56px)/1.06 Heebo,sans-serif;letter-spacing:-.02em;t
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding-inline:28px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .2s,background .2s,color .2s,box-shadow .2s;white-space:nowrap}
 .pill:hover{transform:translateY(-2px)}
 .p-dark{background:var(--c);color:#fff}
-.p-lime{background:var(--l);color:var(--c)}
+.p-lime{background:var(--l);color:#fff}
 .p-white{background:#fff;color:var(--c)}
 .p-ghost{border:1.5px solid currentColor}
 .arrow{width:48px;height:48px;border-radius:50%;background:#efefea;display:grid;place-items:center;transition:background .2s,color .2s;flex:none}
 .arrow:hover{background:var(--c);color:#fff}
 .arrow svg{width:20px;height:20px}
 .benefit{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;font-size:17px}
-.benefit::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--l);box-shadow:0 0 0 4px rgba(201,244,66,.25)}
+.benefit::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--l);box-shadow:0 0 0 4px rgba(226,48,74,.25)}
 
 /* promo + header */
 .promo{background:var(--c);color:#fff;font-size:13px;text-align:center;padding:9px 16px}
@@ -58,19 +58,19 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdro
 .logo svg{width:28px;height:18px}
 .menu{display:flex;gap:2px;list-style:none}
 .menu>li>a,.menu>li>button{display:flex;align-items:center;gap:4px;height:70px;padding-inline:14px;font-weight:500;font-size:15px}
-.menu>li>a:hover,.menu>li>button:hover{color:#4c7a00}
+.menu>li>a:hover,.menu>li>button:hover{color:#c5273e}
 .chev{width:12px;height:12px;transition:transform .2s}
 .tools{justify-self:end;display:flex;gap:2px}
 .ico{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;position:relative}
 .ico:hover{background:#f2f2ee}
 .ico svg{width:21px;height:21px}
-.badge{position:absolute;top:4px;left:4px;background:var(--l);color:var(--c);font:700 11px/18px Heebo;min-width:18px;border-radius:9px;text-align:center}
+.badge{position:absolute;top:4px;left:4px;background:var(--l);color:#fff;font:700 11px/18px Heebo;min-width:18px;border-radius:9px;text-align:center}
 .mega{position:absolute;top:70px;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 30px 50px -30px rgba(0,0,0,.25);padding:26px 0 30px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s}
 header.open .mega{opacity:1;visibility:visible;transform:none}
 header.open .chev{transform:rotate(180deg)}
 .mega-in{display:grid;grid-template-columns:220px minmax(0,1fr);gap:30px}
 .mega-side a{display:block;padding:10px 0;font-weight:600;border-bottom:1px solid var(--line)}
-.mega-side a:hover{color:#4c7a00}
+.mega-side a:hover{color:#c5273e}
 .mega-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .mega-grid a{border-radius:14px;padding:10px;transition:background .2s}
 .mega-grid a:hover{background:var(--o)}
@@ -157,7 +157,7 @@ header.open .chev{transform:rotate(180deg)}
 .note2{font-size:13px;color:#9da19a!important;margin-top:6px}
 .soc{display:flex;gap:8px;margin-top:14px}
 .soc a{width:44px;height:44px;border-radius:50%;background:#262a26;display:grid;place-items:center;color:#fff}
-.soc a:hover{background:var(--l);color:var(--c)}
+.soc a:hover{background:var(--l);color:#fff}
 .soc svg{width:20px;height:20px}
 .more-brands{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,64px);flex-wrap:wrap;margin-top:36px;padding:26px;border-radius:var(--r);background:var(--o)}
 .more-brands img{height:40px;width:auto;opacity:.8;filter:grayscale(1)}
@@ -199,7 +199,7 @@ header.open .chev{transform:rotate(180deg)}
 .kit{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
 .kit span{background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;border:1px solid #e1e1da;direction:ltr}
 .spot-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.cmp-btn[aria-pressed=true]{background:var(--l);border-color:var(--l)}
+.cmp-btn[aria-pressed=true]{background:var(--l);border-color:var(--l);color:#fff}
 .hs{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;display:grid;place-items:center;z-index:2}
 .hs::before{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:rgba(17,20,17,.18);animation:pulse 2.2s infinite}
 .hs::after{content:"+";width:22px;height:22px;border-radius:50%;background:var(--c);color:var(--l);font:700 16px/22px Heebo;text-align:center}
@@ -207,7 +207,7 @@ header.open .chev{transform:rotate(180deg)}
 .tip{position:absolute;z-index:4;width:260px;background:#fff;border-radius:14px;padding:14px 16px;text-align:right;box-shadow:0 20px 40px -18px rgba(0,0,0,.35);font-size:14px;color:var(--s);pointer-events:none;opacity:0;transform:translateY(6px);transition:.2s}
 .tip.on{opacity:1;transform:none}
 .tip b{display:block;color:var(--c);font-size:16px;margin-bottom:4px}
-.tip i{display:block;font-style:normal;direction:ltr;text-align:right;font-size:12px;color:#4c7a00;font-weight:700;margin-bottom:4px}
+.tip i{display:block;font-style:normal;direction:ltr;text-align:right;font-size:12px;color:#c5273e;font-weight:700;margin-bottom:4px}
 .tip strong{display:block;color:var(--c);margin-top:6px}
 .price-row{font-size:15px;color:var(--s);margin-top:6px}
 .price-row b{color:var(--c);font-size:22px;font-weight:800}
@@ -240,7 +240,7 @@ header.open .chev{transform:rotate(180deg)}
 .tlist .body>div{overflow:hidden}
 .tlist li.on .body{grid-template-rows:1fr}
 .tlist li.on button{color:#000}
-.tlist li.on button i{color:#4c7a00}
+.tlist li.on button i{color:#c5273e}
 .tlist p{color:var(--s);padding-bottom:4px}
 .tlist .benefit{margin:8px 0 20px;font-size:16px}
 
@@ -300,10 +300,10 @@ header.open .chev{transform:rotate(180deg)}
 .res img{aspect-ratio:3/2;object-fit:contain;width:100%}
 .res b.en{font:italic 800 24px/1 "Barlow Condensed"}
 .res .meta{display:flex;gap:12px;font-size:14px;margin-top:4px;flex-wrap:wrap;color:var(--s)}
-.res .match{color:#3f6600;font-weight:700}
+.res .match{color:#b81f36;font-weight:700}
 .why{font-size:14px;color:var(--s);margin-top:6px;list-style:none}
 .why li{padding-inline-start:16px;position:relative}
-.why li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--l);border:1px solid #9bbd2a}
+.why li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--l);border:1px solid #b81f36}
 .warn{background:#fff;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px;border-inline-start:4px solid var(--l)}
 
 /* test ride */
@@ -347,7 +347,7 @@ dialog::backdrop{background:rgba(17,20,17,.6)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;unicode-bidi:plaintext}
 th{font-weight:500;color:var(--s);width:140px}
-td.diff{background:#f5fbdf}
+td.diff{background:#fdecee}
 .toast{position:fixed;top:92px;left:50%;transform:translateX(-50%);background:var(--c);color:#fff;font-weight:600;padding:10px 18px;border-radius:999px;z-index:70;opacity:0;transition:.3s;pointer-events:none;font-size:14px}
 .toast.show{opacity:1}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -419,7 +419,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 /* premium footer */
 .ft{background:var(--c);color:#fff;padding-block:clamp(56px,8vw,110px) 28px;font-size:15px;position:relative;overflow:hidden;border-radius:28px 28px 0 0;margin-top:-1px}
-.ft::before{content:"";position:absolute;inset:-40% -20% auto auto;width:70vw;height:70vw;background:radial-gradient(closest-side,rgba(201,244,66,.14),transparent 70%);pointer-events:none}
+.ft::before{content:"";position:absolute;inset:-40% -20% auto auto;width:70vw;height:70vw;background:radial-gradient(closest-side,rgba(226,48,74,.14),transparent 70%);pointer-events:none}
 .ft .wrap{position:relative}
 .ft-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:clamp(40px,6vw,72px);border-bottom:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
 .ft-cta h2{font-size:clamp(40px,6vw,84px);line-height:.98;font-weight:900;letter-spacing:-.02em;margin-top:14px}
@@ -448,13 +448,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .ft-soc{display:flex;gap:10px;margin-top:16px}
 .ft-soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);color:#fff;transition:background .25s,color .25s,border-color .25s}
 .ft-soc a::after{display:none}
-.ft-soc a:hover{background:var(--l);color:var(--c);border-color:var(--l)}
+.ft-soc a:hover{background:var(--l);color:#fff;border-color:var(--l)}
 .ft-soc svg{width:18px;height:18px}
 .ft-giant{position:relative;font:italic 900 clamp(36px,12vw,200px)/.9 "Barlow Condensed",sans-serif;letter-spacing:-.01em;direction:ltr;text-align:center;white-space:nowrap;user-select:none;margin-block:10px 24px}
 .ft-giant span{display:block;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22)}
 .ft-giant .ft-fill{position:absolute;inset:0;color:var(--l);-webkit-text-stroke:0;clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0);transition:clip-path .1s linear}
 .ft-bottom{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#b9bdb6}
-.ft-credit b{color:var(--c);background:var(--l);padding:4px 10px;border-radius:999px;font-size:12px;margin-inline-start:6px}
+.ft-credit b{color:#fff;background:var(--l);padding:4px 10px;border-radius:999px;font-size:12px;margin-inline-start:6px}
 .ft-top{margin-inline-start:auto;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;transition:transform .25s}
 .ft-top:hover{transform:translateY(-3px)}
 .ft-top svg{width:20px;height:20px}
@@ -462,6 +462,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(max-width:600px){.ft{border-radius:22px 22px 0 0}.ft-actions{min-width:0;width:100%}.ft-cta p{font-size:16px}.ft-phone{font-size:26px}.ft-bottom{flex-direction:column;align-items:flex-start;gap:10px}.ft-top{margin-inline-start:0;align-self:flex-end}}
 @media(prefers-reduced-motion:reduce){.ft-giant .ft-fill{clip-path:none}}
 .news{padding-bottom:calc(var(--newsPb,56px) + 28px)}.ft{margin-top:-28px;z-index:1}
+.k,.k.en{direction:rtl}
 </style>
 </head>
 <body>
@@ -504,7 +505,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section class="sec">
  <div class="wrap">
   <div class="mani reveal">
-   <span class="k en">GHOST · LAPIERRE · ISRAEL</span>
+   <span class="k en"><bdi>GHOST · LAPIERRE · ISRAEL</bdi></span>
    <h2>אופניים טובים לא מוכרים לכם רכיבה.<br><span>הם מחזירים לכם אותה.</span></h2>
    <p>זוכרים את השבת ההיא? יצאתם לפני כולם, השביל עוד היה קר, והעלייה שתמיד הורידה אתכם מהאופניים פשוט נגמרה מתחת לגלגלים.<br>את הרגע הזה אנחנו מביאים לישראל. GHOST מגרמניה ו-LAPIERRE מצרפת, שני מותגים שנבנו במרוצים, עם יבואן שנשאר לצידכם גם אחרי שיצאתם מהחנות.</p>
   </div>
@@ -518,7 +519,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <section class="sec" id="brands-sec" style="padding-top:0">
  <div class="wrap">
-  <div class="head"><div><span class="k en">TWO BRANDS. ONE OBSESSION.</span><h2>שני מותגים. אותה אובססיה לשטח.</h2></div></div>
+  <div class="head"><div><span class="k en"><bdi>TWO BRANDS. ONE OBSESSION.</bdi></span><h2>שני מותגים. אותה אובססיה לשטח.</h2></div></div>
   <div class="bgrid">
    <article class="bcard reveal"><img src="img/brand-ghost.webp" alt="GHOST POACHA בין שיחי השטח" loading="lazy" style="object-position:55% 50%"><div class="bc"><img class="blogo" src="img/logo-ghost.png" alt="GHOST"><span class="borigin">גרמניה · מאז 1993</span><p>נולד ב-1993 במוסך קטן בוולדזאסן שבבוואריה. קבוצת המרוצים שלו רכבה מ-2011 בגביע העולם ובאולימפיאדה, וזכתה ב-2021 בדירוג הקבוצתי של גביע העולם. מה שנלמד במסלול, חזר לשלדה.</p><span class="benefit">טכנולוגיה עם מטרה, בלי גימיקים</span><button class="pill p-white" data-goto="ghost">לדגמי GHOST</button></div></article>
    <article class="bcard reveal"><img src="img/brand-lapierre.webp" alt="ז'רום ז'ילו חוצה את קו הסיום באליפות העולם 2025" loading="lazy" style="object-position:58% 30%"><div class="bc"><img class="blogo" src="img/logo-lapierre.png" alt="LAPIERRE" style="height:92px"><span class="borigin">צרפת · מאז 1946</span><p>80 שנה של אופניים צרפתיים מדיז'ון. ב-2025 ז'רום ז'ילו זכה באליפות העולם באופני שטח חשמליים על ה-Overvolt AM CF. אותו דגם נמצא בקולקציה שלנו.</p><span class="benefit">הנדסת מרוצים, לשביל של כל יום</span><button class="pill p-white" data-goto="lapierre">לדגמי LAPIERRE</button></div></article>
@@ -528,7 +529,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <section class="sec hpin" style="padding-top:0" id="cats">
  <div class="hp-stick"><div class="wrap">
-  <div class="head"><div><span class="k en">RIDE YOUR WAY</span><h2>תגידו לנו איפה אתם רוכבים.<br>נגיד לכם על מה.</h2></div><div style="display:flex;gap:8px"><button class="arrow" id="cPrev" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="arrow" id="cNext" aria-label="הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></div>
+  <div class="head"><div><span class="k en"><bdi>RIDE YOUR WAY</bdi></span><h2>תגידו לנו איפה אתם רוכבים.<br>נגיד לכם על מה.</h2></div><div style="display:flex;gap:8px"><button class="arrow" id="cPrev" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="arrow" id="cNext" aria-label="הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></div>
   <div class="rail" id="catRail" tabindex="0" aria-label="סגנונות רכיבה"></div>
   <div class="progress" aria-hidden="true"><i id="catProg"></i></div>
  </div></div>
@@ -536,7 +537,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <section class="spot reveal" id="bikes" aria-label="הקולקציה">
  <div class="wrap">
-  <div class="head"><span class="k en">THE COLLECTION</span><h2>12 דגמים. כל אחד נבנה לשביל אחר.</h2></div>
+  <div class="head"><span class="k en"><bdi>THE COLLECTION</bdi></span><h2>12 דגמים. כל אחד נבנה לשביל אחר.</h2></div>
   <div class="tabs" id="tabs" role="group" aria-label="סינון לפי סגנון"></div>
   <div class="stage">
    <button class="arrow" id="bPrev" aria-label="הדגם הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -551,7 +552,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section class="sec" id="reviews">
  <div class="wrap">
   <div class="rv-head reveal">
-   <div><span class="k en">GOOGLE REVIEWS</span><h2>454 רוכבים כבר אמרו את זה בשבילנו.</h2><p class="sub">ציטוטים מתוך ביקורות אמיתיות בגוגל. הדירוג ומספר הביקורות כפי שהופיעו בפרופיל העסק בנובמבר 2026.</p></div>
+   <div><span class="k en"><bdi>GOOGLE REVIEWS</bdi></span><h2>454 רוכבים כבר אמרו את זה בשבילנו.</h2><p class="sub">ציטוטים מתוך ביקורות אמיתיות בגוגל. הדירוג ומספר הביקורות כפי שהופיעו בפרופיל העסק בנובמבר 2026.</p></div>
    <div class="score"><b class="en">4.8</b><span class="stars" aria-label="4.8 מתוך 5">★★★★★</span><small>454 ביקורות בגוגל</small></div>
   </div>
   <div class="rv-rail" id="rvRail" tabindex="0" aria-label="ביקורות לקוחות"></div>
@@ -561,7 +562,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <section class="sec" id="store" style="padding-top:0">
  <div class="wrap">
-  <div class="head"><div><span class="k en">THE STORE · YAVNE</span><h2>בואו לראות, לגעת ולרכוב.</h2><p class="sub">אולם תצוגה מלא בדגמי GHOST ו-LAPIERRE, סדנה מקצועית ופינת קפה. לקוחות כותבים עלינו שהקפה הכי טעים והמזגן הכי נעים, ואנחנו לא מתווכחים.</p></div><a class="pill p-lime" href="https://www.google.com/maps/dir/?api=1&amp;destination=31.8667011,34.7426528" target="_blank" rel="noopener">ניווט לחנות</a></div>
+  <div class="head"><div><span class="k en"><bdi>THE STORE · YAVNE</bdi></span><h2>בואו לראות, לגעת ולרכוב.</h2><p class="sub">אולם תצוגה מלא בדגמי GHOST ו-LAPIERRE, סדנה מקצועית ופינת קפה. לקוחות כותבים עלינו שהקפה הכי טעים והמזגן הכי נעים, ואנחנו לא מתווכחים.</p></div><a class="pill p-lime" href="https://www.google.com/maps/dir/?api=1&amp;destination=31.8667011,34.7426528" target="_blank" rel="noopener">ניווט לחנות</a></div>
   <div class="gal">
    <figure class="g-a reveal"><img src="img/store-1.webp" alt="אולם התצוגה של החנות" loading="lazy"></figure>
    <div class="g-e reveal"><b>בשביל האופניים</b><p>האומן 1, יבנה</p><p><a href="tel:089437555">08-943-7555</a></p><p class="note2">שעות פתיחה עדכניות בפרופיל העסק בגוגל</p><div class="soc"><a href="https://www.facebook.com/GHOST.LAPIERRE" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.7l.4-3.2Z"/></svg></a><a href="https://www.instagram.com/lapierre_israel/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></div></div>
@@ -573,7 +574,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  <div class="ebike reveal">
   <figure><img src="img/ebike-trio.webp" alt="שלושה LAPIERRE OVERVOLT AM CF על סלעים מעל עמק, צילום היצרן" loading="lazy" style="object-position:50% 60%"></figure>
   <div class="tx">
-   <span class="k en">GHOST E-RIOT · LAPIERRE OVERVOLT</span>
+   <span class="k en"><bdi>GHOST E-RIOT · LAPIERRE OVERVOLT</bdi></span>
    <h2>העלייה כבר לא מחליטה בשבילכם.</h2>
    <p class="sub">100 ניוטון-מטר של Bosch CX-R ב-E-Riot LTD. שלדת קרבון וסוללה נשלפת של 800 וואט-שעה ב-Overvolt AM CF. וה-Path Riot, למי שרוצה להרגיש אופניים רגילים, רק בלי להישבר באמצע העלייה.</p>
    <div class="estats"><div><b>100Nm</b><span>E-Riot LTD, מנוע CX-R</span></div><div><b>800Wh</b><span>סוללה, בשני המותגים</span></div><div><b>170/160</b><span>מהלך במ"מ, E-Riot</span></div></div>
@@ -594,7 +595,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <img src="img/tech-motor.webp" alt="תקריב של מנוע Bosch Performance Line CX, צילום היצרן" loading="lazy">
    </div>
    <div class="reveal">
-    <span class="k en">ENGINEERED TO THE EDGE</span>
+    <span class="k en"><bdi>ENGINEERED TO THE EDGE</bdi></span>
     <h2>מה שלא רואים בתמונה,<br>מרגישים בשביל.</h2>
     <p class="sub">כל דגם מגיע עם רכיבים מהמותגים שמובילים את עולם אופני השטח, שנבחרו לפי השביל שבשבילו הוא נבנה.</p>
     <ul class="tlist" id="tlist">
@@ -613,7 +614,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <section class="sec" id="parts" style="padding-top:20px">
  <div class="wrap">
-  <div class="head"><div><span class="k en">PARTS & GEAR</span><h2>השדרוג הבא שלכם<br>כבר על המדף.</h2><p class="sub">חלקי קצה ואביזרי רכיבה, עם התקנה בסדנה שלנו ובדיקה שהכול מתאים לאופניים שלכם.</p></div><a href="#parts" class="pill p-dark" data-toast="חנות החלקים המלאה תגיע בגרסה הבאה">לכל החלקים והאביזרים</a></div>
+  <div class="head"><div><span class="k en"><bdi>PARTS & GEAR</bdi></span><h2>השדרוג הבא שלכם<br>כבר על המדף.</h2><p class="sub">חלקי קצה ואביזרי רכיבה, עם התקנה בסדנה שלנו ובדיקה שהכול מתאים לאופניים שלכם.</p></div><a href="#parts" class="pill p-dark" data-toast="חנות החלקים המלאה תגיע בגרסה הבאה">לכל החלקים והאביזרים</a></div>
   <div class="parts" id="partsGrid">
    <a class="feat" href="#parts" data-toast="קטגוריית האביזרים תגיע בגרסה הבאה"><img src="img/acc-flatlay.webp" alt="קסדה, כפפות, פנס, דוושות, כלי רב-שימושי ותרמיל מים מסודרים על משטח" loading="lazy"><div><b>מוכנים לכל רכיבה</b><p>קסדות, כפפות, פנסים, דוושות ותרמילי מים. הציוד שעושה את ההבדל בין רכיבה טובה לרכיבה מושלמת.</p><span class="pill p-white" style="height:44px">לאביזרי רכיבה</span></div></a>
   </div>
@@ -625,7 +626,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  <div class="wrap shop">
   <figure class="reveal"><img src="img/service-workshop.webp" alt="מכונאי מכוון גלגל של אופני שטח על מעמד עבודה בסדנה" loading="lazy"><figcaption><b>"אין מצב שהאופניים יוצאים עם תקלות לאחר טיפול"</b>דניאל סמית, ביקורת בגוגל</figcaption></figure>
   <div class="reveal">
-   <span class="k en">THE WORKSHOP</span>
+   <span class="k en"><bdi>THE WORKSHOP</bdi></span>
    <h2>הידיים שמכירות את האופניים שלכם הכי טוב.</h2>
    <p class="sub">אנחנו היבואן של GHOST ו-LAPIERRE, ולכן אנחנו גם מי שמכיר כל בורג, כל מסב וכל עדכון של היצרן. המכונאים שלנו עובדים על אופני שטח ואופני שטח חשמליים כל יום, ונותנים לאופניים שלכם בדיוק את הטיפול שהם צריכים.</p>
    <ul class="svc">
@@ -642,7 +643,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section class="sec" id="finder" style="padding-top:20px">
  <div class="wrap finder">
   <div class="reveal">
-   <span class="k en">BIKE FINDER</span>
+   <span class="k en"><bdi>BIKE FINDER</bdi></span>
    <h2>ארבע שאלות. דקה אחת.<br>האופניים שלכם.</h2>
    <p class="sub">עונים, והמערכת בוחרת מתוך דגמי GHOST ו-LAPIERRE לפי סגנון, רמה ומנוע. את המידה והמחיר סוגרים יחד, בחנות.</p>
    <fieldset class="q"><legend>איפה אתם רוכבים הכי הרבה?</legend><div class="opts" data-k="style"></div></fieldset>
@@ -686,7 +687,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  <div class="wrap">
   <div class="ft-cta reveal">
    <div>
-    <span class="k en">SEE YOU ON THE TRAIL</span>
+    <span class="k en"><bdi>SEE YOU ON THE TRAIL</bdi></span>
     <h2>השביל הבא שלכם<br>מתחיל <em>באומן 1.</em></h2>
     <p>בואו לשבת על האופניים, לשאול כל שאלה ולצאת לרכיבת מבחן. הקפה עלינו.</p>
    </div>
@@ -872,7 +873,7 @@ const d=new Date();d.setDate(d.getDate()+2);$('#trDate').min=d.toISOString().sli
 let mode='ride';
 $('#svcBtn').onclick=()=>{mode='svc';$('#trTitle').textContent='קביעת תור לסדנה';$('#trSub').textContent='השאירו פרטים ובחרו תאריך מועדף. נחזור אליכם לאשר מועד ולשמוע מה האופניים צריכים.';$('#trBike').previousElementSibling.textContent='הדגם שלכם';};
 $('#trForm').onsubmit=e=>{e.preventDefault();const n=$('#trName'),p=$('#trPhone'),dt=$('#trDate');
- for(const el of [n,p,dt]){const bad=!el.value.trim()||(el===p&&!/^0\d{8,9}$/.test(el.value.replace(/\D/g,'')));el.style.borderColor=bad?'#C9F442':'';if(bad){el.focus();toast(el===p?'נא להזין מספר טלפון תקין':'נא למלא את כל השדות');return}}
+ for(const el of [n,p,dt]){const bad=!el.value.trim()||(el===p&&!/^0\d{8,9}$/.test(el.value.replace(/\D/g,'')));el.style.borderColor=bad?'#E2304A':'';if(bad){el.focus();toast(el===p?'נא להזין מספר טלפון תקין':'נא למלא את כל השדות');return}}
  const bk=B.find(b=>b.id===$('#trBike').value);store.set('terrain_request',{type:mode,bike:bk.id,date:dt.value});track(mode==='ride'?'test_ride_request':'service_request',{item_id:bk.id});track('generate_lead',{source:mode});
  $('#trBody').innerHTML=`<div class="ok"><b>הבקשה התקבלה</b><p>${n.value.trim().split(' ')[0]}, ${mode==='ride'?'ביקשת רכיבת מבחן על':'ביקשת תור לסדנה עבור'} <span class="en">${bk.br} ${bk.n}</span> בתאריך ${dt.value.split('-').reverse().join('.')}.</p><p class="fine">זוהי בקשת תיאום בלבד. באתר האמיתי נציג יחזור אליך לאשר מועד. באתר הקונספט שום פרט לא נשלח.</p></div>`};
 $('#nForm').onsubmit=e=>{e.preventDefault();track('generate_lead',{source:'newsletter'});toast('נרשמתם (הדגמה, שום פרט לא נשלח)');e.target.reset()};
