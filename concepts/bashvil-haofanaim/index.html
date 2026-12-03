@@ -187,7 +187,7 @@ header.open .chev{transform:rotate(180deg)}
 .bikeview figure{position:relative;max-width:860px;margin-inline:auto;aspect-ratio:3/2}
 .bikeview img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .35s,transform .55s cubic-bezier(.2,.8,.2,1)}
 .bikeview.swap img{opacity:0;transform:translateX(-34px)}
-.bikeview figure .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:italic 900 clamp(84px,17vw,250px)/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;color:transparent;background:linear-gradient(180deg,rgba(17,20,17,.2),rgba(17,20,17,.05));-webkit-background-clip:text;background-clip:text;white-space:nowrap;direction:ltr;pointer-events:none;z-index:0;transform:translateY(-16%);transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.bikeview figure .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:italic 900 calc(clamp(84px,17vw,250px) * 5 / var(--k,5))/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;color:transparent;background:linear-gradient(180deg,rgba(17,20,17,.2),rgba(17,20,17,.05));-webkit-background-clip:text;background-clip:text;white-space:nowrap;direction:ltr;pointer-events:none;z-index:0;transform:translateY(-16%);transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .bikeview figure img{position:relative;z-index:1}
 .bikeview figure .hs,.bikeview figure .tip{z-index:2}
 .bikeview.swap .wm{opacity:0;transform:translateY(-16%) translateX(40px)}
@@ -395,6 +395,15 @@ td.diff{background:#f5fbdf}
  .cap p{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* QA fixes */
+.bc .benefit{display:flex}
+.gal{grid-template-columns:1.7fr 1fr;grid-template-rows:460px}
+.gal .g-a{grid-row:auto}
+.gal .g-e{grid-column:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:32px}
+.techimg{background:#fff}
+.techimg img{object-fit:cover}
+@media(max-width:760px){.gal{grid-template-columns:1fr;grid-template-rows:280px auto}.gal .g-e{padding:24px}}
 </style>
 </head>
 <body>
@@ -427,9 +436,7 @@ td.diff{background:#f5fbdf}
   <span class="demo">אתר קונספט | MULA DIGITAL</span>
   <span class="where" id="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span></span></span>
   <div class="slide on" data-where="LAPIERRE, צילום היצרן" data-tab="LAPIERRE"><img src="img/r-lapierre-race.webp" alt="רוכב LAPIERRE בירידה סלעית"><div class="cap"><div class="h">BEYOND<br>THE <em>TRAIL.</em></div><p>השטח מתחיל איפה שהדרך נגמרת.</p></div></div>
-  <div class="slide" data-where="LAPIERRE XR, רכיבת שקיעה" data-tab="רכיבות מבחן"><img src="img/trail-red.webp" alt="אופני LAPIERRE אדומים על שביל בשקיעה" loading="lazy"><div class="cap"><div class="h">RIDE <em>FIRST.</em></div><p>אצלנו רוכבים לפני שמחליטים. ימי רכיבות מבחן על הדגמים של GHOST ו-LAPIERRE.</p></div></div>
-  <div class="slide" data-where="LAPIERRE ZESTY" data-tab="ZESTY"><img src="img/r-zesty.webp" alt="רוכב על LAPIERRE ZESTY על שפת צוק" loading="lazy"><div class="cap"><div class="h">GO <em>FURTHER.</em></div><p>מנוע שעוזר בעלייה, כדי שתהיה לכם עוד ירידה אחת.</p></div></div>
-  <div class="slide" data-where="GHOST ו-LAPIERRE" data-tab="המותגים"><img src="img/r-xc.webp" alt="רוכב חוצה נחל ביער על אופני שטח" loading="lazy"><div class="cap"><div class="h">HOME OF <em>GHOST</em><br>& LAPIERRE.</div><p>האומן 1, יבנה. אולם תצוגה, סדנה וקפה טוב.</p></div></div>
+  <div class="slide" data-where="LAPIERRE, רכיבת שקיעה" data-tab="רכיבות מבחן"><img src="img/trail-red.webp" alt="אופני LAPIERRE אדומים על שביל בשקיעה" loading="lazy"><div class="cap"><div class="h">RIDE <em>FIRST.</em></div><p>אצלנו רוכבים לפני שמחליטים. ימי רכיבות מבחן על הדגמים של GHOST ו-LAPIERRE.</p></div></div>
   <div class="hero-cta"><a href="#bikes" class="pill p-white">לקולקציה</a><a href="#finder" class="pill p-ghost" style="color:#fff"><span class="hide-m">איזה אופניים מתאימים לי?</span><span class="show-m">מה מתאים לי?</span></a></div>
   <div class="bars" id="bars"></div>
  </div>
@@ -454,8 +461,8 @@ td.diff{background:#f5fbdf}
  <div class="wrap">
   <div class="head"><div><span class="k en">TWO BRANDS. ONE OBSESSION.</span><h2>שני מותגים. אותה אובססיה לשטח.</h2></div></div>
   <div class="bgrid">
-   <article class="bcard reveal"><img src="img/ride-enduro.webp" alt="רוכב GHOST בירידה מאובקת" loading="lazy"><div class="bc"><img class="blogo" src="img/logo-ghost.png" alt="GHOST"><span class="borigin">גרמניה · 30 שנה של אופני הרים</span><p>מותג בווארי שנבנה סביב רכיבת שטח. הצוות שלו, GHOST Factory Racing, מתחרה מאז 2011 במסלולים אולימפיים ובגביע העולם, והמשוב מהמרוצים חוזר ישר לאופניים. את הגאומטריה SuperFit פיתחו מניתוח של מאות אלפי נתוני רוכבים.</p><span class="benefit">טכנולוגיה עם מטרה, בלי גימיקים</span><button class="pill p-white" data-goto="ghost">לדגמי GHOST</button></div></article>
-   <article class="bcard reveal"><img src="img/r-lapierre-race.webp" alt="רוכב LAPIERRE בשטח סלעי" loading="lazy"><div class="bc"><img class="blogo" src="img/logo-lapierre.png" alt="LAPIERRE" style="height:92px"><span class="borigin">צרפת · מאז 1946</span><p>יותר מ-80 שנה של אופניים צרפתיים, עם מחלקת פיתוח בדיז'ון שבונה שלדות ברמת מרוצים. אליפות העולם באופני שטח חשמליים של איגוד האופניים הבינלאומי ב-2025 נלקחה על ה-Overvolt AM CF.</p><span class="benefit">הנדסת מרוצים, לשביל של כל יום</span><button class="pill p-white" data-goto="lapierre">לדגמי LAPIERRE</button></div></article>
+   <article class="bcard reveal"><img src="img/ride-enduro.webp" alt="רוכב GHOST בירידה מאובקת" loading="lazy"><div class="bc"><img class="blogo" src="img/logo-ghost.png" alt="GHOST"><span class="borigin">גרמניה · מאז 1993</span><p>מותג בווארי שנולד במוסך בוולדזאסן ונבנה סביב רכיבת שטח. קבוצת המרוצים שלו, GHOST Factory Racing, רכבה מ-2011 בגביע העולם ובאולימפיאדה, וזכתה ב-2021 בדירוג הקבוצתי של גביע העולם. המשוב מהמרוצים חזר ישר לאופניים.</p><span class="benefit">טכנולוגיה עם מטרה, בלי גימיקים</span><button class="pill p-white" data-goto="ghost">לדגמי GHOST</button></div></article>
+   <article class="bcard reveal"><img src="img/r-lapierre-race.webp" alt="רוכב LAPIERRE בשטח סלעי" loading="lazy"><div class="bc"><img class="blogo" src="img/logo-lapierre.png" alt="LAPIERRE" style="height:92px"><span class="borigin">צרפת · מאז 1946</span><p>80 שנה של אופניים צרפתיים, עם מחלקת פיתוח בדיז'ון שבונה שלדות קרבון ברמת מרוצים. אליפות העולם באופני שטח חשמליים של איגוד האופניים הבינלאומי ב-2025 נלקחה על ה-Overvolt AM CF.</p><span class="benefit">הנדסת מרוצים, לשביל של כל יום</span><button class="pill p-white" data-goto="lapierre">לדגמי LAPIERRE</button></div></article>
   </div>
  </div>
 </section>
@@ -478,7 +485,7 @@ td.diff{background:#f5fbdf}
    <button class="arrow" id="bNext" aria-label="הדגם הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="spot-nav"><button class="arrow" data-b="-1" aria-label="הדגם הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span id="bCount" style="align-self:center;font-size:14px;color:var(--s)"></span><button class="arrow" data-b="1" aria-label="הדגם הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
-  <p class="disc">שמות הדגמים ונתוני המפרט מתוך פרסומי היצרנים לשנת 2026. התמונות להמחשה ויוחלפו בצילומי היצרן. מחירים בישראל לפי היבואן.</p>
+  <p class="disc">שמות הדגמים ונתוני המפרט מתוך פרסומי היצרנים לשנת 2026. צילומי הדגמים מתוך הקטלוג הרשמי של היצרנים. מחירים בישראל לפי היבואן.</p>
  </div>
 </section>
 
@@ -498,9 +505,6 @@ td.diff{background:#f5fbdf}
   <div class="head"><div><span class="k en">THE STORE · YAVNE</span><h2>בואו לראות, לגעת ולרכוב.</h2><p class="sub">אולם תצוגה מלא בדגמי GHOST ו-LAPIERRE, סדנה מקצועית ופינת קפה. לקוחות כותבים עלינו שהקפה הכי טעים והמזגן הכי נעים, ואנחנו לא מתווכחים.</p></div><a class="pill p-lime" href="https://www.google.com/maps/dir/?api=1&amp;destination=31.8667011,34.7426528" target="_blank" rel="noopener">ניווט לחנות</a></div>
   <div class="gal">
    <figure class="g-a reveal"><img src="img/store-1.webp" alt="אולם התצוגה של החנות" loading="lazy"></figure>
-   <figure class="g-b reveal"><img src="img/r-zesty.webp" alt="רוכב על שפת צוק" loading="lazy"></figure>
-   <figure class="g-c reveal"><img src="img/acc-flatlay.webp" alt="ציוד רכיבה פרימיום" loading="lazy"></figure>
-   <figure class="g-d reveal"><img src="img/trail-red.webp" alt="אופני LAPIERRE על שביל" loading="lazy"></figure>
    <div class="g-e reveal"><b>בשביל האופניים</b><p>האומן 1, יבנה</p><p><a href="tel:089437555">08-943-7555</a></p><p class="note2">שעות פתיחה עדכניות בפרופיל העסק בגוגל</p><div class="soc"><a href="https://www.facebook.com/GHOST.LAPIERRE" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.7l.4-3.2Z"/></svg></a><a href="https://www.instagram.com/lapierre_israel/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></div></div>
   </div>
  </div>
@@ -508,7 +512,7 @@ td.diff{background:#f5fbdf}
 
 <section class="sec" id="ebike">
  <div class="ebike reveal">
-  <figure><img src="img/r-emtb.webp" alt="רוכב אופני שטח חשמליים בפנייה" loading="lazy"></figure>
+  <figure><img src="img/ebike-motor.webp" alt="מנוע Bosch Performance Line CX על GHOST E-RIOT PRO, צילום היצרן" loading="lazy"></figure>
   <div class="tx">
    <span class="k en">GHOST E-RIOT · LAPIERRE OVERVOLT</span>
    <h2>העלייה כבר לא מחליטה בשבילכם.</h2>
@@ -524,11 +528,11 @@ td.diff{background:#f5fbdf}
  <div class="wrap">
   <div class="techgrid">
    <div class="techimg reveal" id="techimg">
-    <img class="on" src="img/tech-shock.webp" alt="תקריב של בולם אחורי" loading="lazy">
-    <img src="img/tech-drivetrain.webp" alt="תקריב של קסטה ומעביר הילוכים" loading="lazy">
-    <img src="img/tech-brake.webp" alt="תקריב של בלם דיסק ומזלג" loading="lazy">
-    <img src="img/tech-carbon.webp" alt="תקריב של שלדת קרבון" loading="lazy">
-    <img src="img/tech-motor.webp" alt="תקריב של מנוע מרכזי" loading="lazy">
+    <img class="on" src="img/tech-shock.webp" alt="תקריב של הבולם האחורי ב-GHOST E-RIOT PRO, צילום היצרן" loading="lazy">
+    <img src="img/tech-drivetrain.webp" alt="תקריב של הקסטה ומעביר ההילוכים, צילום היצרן" loading="lazy">
+    <img src="img/tech-brake.webp" alt="תקריב של רוטור הבלם והמזלג, צילום היצרן" loading="lazy">
+    <img src="img/tech-carbon.webp" alt="תקריב של המזלג והצמיג הקדמי, צילום היצרן" loading="lazy">
+    <img src="img/tech-motor.webp" alt="תקריב של מנוע Bosch Performance Line CX, צילום היצרן" loading="lazy">
    </div>
    <div class="reveal">
     <span class="k en">ENGINEERED TO THE EDGE</span>
@@ -628,7 +632,7 @@ td.diff{background:#f5fbdf}
    <div><h4>שירות</h4><ul><li><a href="#workshop">הסדנה</a></li><li><a href="#test">רכיבת מבחן</a></li><li><a href="#workshop">אחריות יבואן</a></li><li><a href="#finder">התאמת אופניים</a></li></ul></div>
    <div><h4>צור קשר</h4><ul><li style="white-space:nowrap"><a href="tel:089437555">08-943-7555</a></li><li>האומן 1, יבנה</li><li><a href="https://www.facebook.com/GHOST.LAPIERRE" target="_blank" rel="noopener">פייסבוק</a> · <a href="https://www.instagram.com/lapierre_israel/" target="_blank" rel="noopener">אינסטגרם</a></li><li><a href="https://ofanaim.co.il/" target="_blank" rel="noopener">ofanaim.co.il</a></li></ul></div>
   </div>
-  <div class="concept"><span>קונספט לאתר החדש של בשביל האופניים. צילומי החנות והרכיבה מהעסק ומהיצרנים. תמונות הסטודיו של הדגמים להמחשה בלבד.</span><span>עיצוב ופיתוח: <b>MULA DIGITAL</b></span></div>
+  <div class="concept"><span>קונספט לאתר החדש של בשביל האופניים. צילומי הדגמים והתקריבים מתוך הקטלוג הרשמי של היצרנים. חלק מתמונות האווירה נוצרו להמחשה.</span><span>עיצוב ופיתוח: <b>MULA DIGITAL</b></span></div>
   <div class="big-word" aria-hidden="true">GHOST · LAPIERRE</div>
  </div>
 </footer>
@@ -641,19 +645,19 @@ td.diff{background:#f5fbdf}
 {
 /* single data source. Model names and specs from 2026 manufacturer publications; null = not specified yet (to be completed by the importer). Images are placeholders. */
 const B=[
-{id:'ghost-e-riot-ltd',br:'GHOST',n:'E-RIOT CF LTD',c:'emtb',f:'קרבון',w:'29/27.5"',tf:170,tr:160,e:1,mot:'Bosch Performance Line CX-R',tq:100,bat:800,fork:null,shock:null,dt:null,img:'bike-surge-ee',lv:3,line:'אנדורו חשמלי בלי פשרות. 100 ניוטון-מטר מתחת לרגליים.',hs:[[68,35],[48,55],[44,62]],nw:1},
-{id:'ghost-e-riot-pro',br:'GHOST',n:'E-RIOT PRO',c:'emtb',f:null,w:null,tf:170,tr:null,e:1,mot:'Bosch Performance Line CX',tq:85,bat:null,fork:'FOX 38 Performance',shock:'FOX Float X2 Performance',dt:null,img:'bike-surge-et',lv:2,line:'כל הירידות של ה-E-Riot, עם מתלי FOX.',hs:[[70,37],[47,47],[43,66]],nw:1},
-{id:'ghost-path-riot-cf',br:'GHOST',n:'PATH RIOT CF',c:'emtb',f:'קרבון',w:'29"',tf:null,tr:null,e:1,mot:'Light Assist',tq:null,bat:null,fork:null,shock:null,dt:null,img:'bike-surge-ht',lv:2,line:'נראה כמו אופני שטח רגילים. מרגיש כמו רגליים חזקות יותר.',hs:[[68,35],null,[43,64]]},
-{id:'ghost-riot-am-cf',br:'GHOST',n:'RIOT AM CF',c:'enduro',f:'קרבון',w:'29"',tf:160,tr:140,e:0,fork:null,shock:null,dt:null,img:'bike-ridge-cf',lv:3,line:'אול-מאונטיין שעולה ביעילות ויורד בביטחון.',hs:[[68,37],[43,44],[22,67]]},
-{id:'ghost-riot-trail-cf',br:'GHOST',n:'RIOT TRAIL CF',c:'trail',f:'קרבון',w:'29"',tf:null,tr:null,e:0,fork:null,shock:null,dt:'SRAM S1000 Eagle AXS T-Type',img:'bike-vector-cf',lv:2,line:'אופני השביל לכל יום בשבוע.',hs:[[68,37],[47,42],[23,70]]},
-{id:'ghost-lector',br:'GHOST',n:'LECTOR',c:'xc',f:'קרבון',w:'29"',tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-apex-ht',lv:1,line:'הכניסה לעולם אופני ה-XC הקלים, בלי מחיר של מקצוענים.',hs:[[67,37],null,[21,65]]},
-{id:'ghost-poacha',br:'GHOST',n:'POACHA',c:'enduro',f:null,w:'29/27.5"',tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-ridge-al',lv:3,line:'נבנו לרוכבים שבאים לשלוט בהר. פריירייד בסטייל.',hs:[[69,37],[49,36],[22,67]]},
-{id:'lapierre-overvolt-am-cf',br:'LAPIERRE',n:'OVERVOLT AM CF 10.8',c:'emtb',f:'קרבון',w:'29/27.5"',tf:null,tr:null,e:1,mot:'Bosch Performance Line CX-R',tq:null,bat:800,fork:null,shock:null,dt:'Shimano XTR Di2',img:'bike-overvolt',lv:3,line:'הפלטפורמה שזכתה באליפות העולם 2025 באופני שטח חשמליים.',hs:[[70,40],[46,40],[44,64]],nw:1},
-{id:'lapierre-spicy',br:'LAPIERRE',n:'SPICY',c:'enduro',f:null,w:null,tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-spicy',lv:3,line:'אנדורו צרפתי לירידות הכי טכניות.',hs:[[69,42],[44,47],[20,64]]},
-{id:'lapierre-zesty-tr',br:'LAPIERRE',n:'ZESTY TR',c:'trail',f:null,w:null,tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-vector-al',lv:1,line:'שיכוך מלא שמזמין אתכם לשביל, מהרכיבה הראשונה.',hs:[[67,37],[45,46],[22,70]]},
-{id:'lapierre-xrm',br:'LAPIERRE',n:'XRM 8.9',c:'xc',f:null,w:'29"',tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-apex-fs',lv:3,line:'קרוס קאנטרי בשיכוך מלא. כל וואט הולך קדימה.',hs:[[70,41],[45,48],[22,64]]},
-{id:'lapierre-prorace',br:'LAPIERRE',n:'PRORACE',c:'xc',f:null,w:'29"',tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-dune',lv:1,line:'זנב קשיח שלא מתפשר בין דרכי עפר לשבילים קשים.',hs:[[65,40],null,[22,67]]}];
-const CAT={emtb:['E-MTB','חשמליים','r-emtb','יותר שביל בכל יציאה'],trail:['TRAIL','טרייל','trail-red','סינגלים זורמים, עליות ארוכות'],enduro:['ENDURO','אנדורו ופריירייד','ride-enduro','ירידות טכניות וסלע שבור'],xc:['CROSS COUNTRY','קרוס קאנטרי','r-xc','מהירות, מרוצים ומרחקים']};
+{id:'ghost-e-riot-ltd',br:'GHOST',n:'E-RIOT CF LTD',c:'emtb',f:'קרבון',w:'29/27.5"',tf:170,tr:160,e:1,mot:'Bosch Performance Line CX-R',tq:100,bat:800,fork:null,shock:null,dt:null,img:'bike-surge-ee',lv:3,line:'אנדורו חשמלי בלי פשרות. 100 ניוטון-מטר מתחת לרגליים.',hs:[[71,46],[42,50],[40,64]],nw:1},
+{id:'ghost-e-riot-pro',br:'GHOST',n:'E-RIOT PRO',c:'emtb',f:null,w:null,tf:170,tr:null,e:1,mot:'Bosch Performance Line CX',tq:85,bat:null,fork:'FOX 38 Performance',shock:'FOX Float X2 Performance',dt:null,img:'bike-surge-et',lv:2,line:'כל הירידות של ה-E-Riot, עם מתלי FOX.',hs:[[72,42],[43,48],[41,66]],nw:1},
+{id:'ghost-path-riot-cf',br:'GHOST',n:'PATH RIOT CF',c:'emtb',f:'קרבון',w:'29"',tf:null,tr:null,e:1,mot:'Light Assist',tq:null,bat:null,fork:null,shock:null,dt:null,img:'bike-surge-ht',lv:2,line:'נראה כמו אופני שטח רגילים. מרגיש כמו רגליים חזקות יותר.',hs:[[72,45],null,[41,64]]},
+{id:'ghost-riot-am-cf',br:'GHOST',n:'RIOT AM CF',c:'enduro',f:'קרבון',w:'29"',tf:160,tr:140,e:0,fork:null,shock:null,dt:null,img:'bike-ridge-cf',lv:3,line:'אול-מאונטיין שעולה ביעילות ויורד בביטחון.',hs:[[72,40],[44,50],[19,57]]},
+{id:'ghost-riot-trail-cf',br:'GHOST',n:'RIOT TRAIL CF',c:'trail',f:'קרבון',w:'29"',tf:null,tr:null,e:0,fork:null,shock:null,dt:'SRAM S1000 Eagle AXS T-Type',img:'bike-vector-cf',lv:2,line:'אופני השביל לכל יום בשבוע.',hs:[[72,42],[45,39],[20,57]]},
+{id:'ghost-lector',br:'GHOST',n:'LECTOR',c:'xc',f:'קרבון',w:'29"',tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-apex-ht',lv:1,line:'הכניסה לעולם אופני ה-XC הקלים, בלי מחיר של מקצוענים.',hs:[[73,40],null,[21,57]]},
+{id:'ghost-poacha',br:'GHOST',n:'POACHA',c:'enduro',f:null,w:'29/27.5"',tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-ridge-al',lv:3,line:'נבנו לרוכבים שבאים לשלוט בהר. פריירייד בסטייל.',hs:[[72,40],[43,50],[19,62]]},
+{id:'lapierre-overvolt-am-cf',br:'LAPIERRE',n:'OVERVOLT AM CF 10.8',c:'emtb',f:'קרבון',w:'29/27.5"',tf:null,tr:null,e:1,mot:'Bosch Performance Line CX-R',tq:null,bat:800,fork:null,shock:null,dt:'Shimano XTR Di2',img:'bike-overvolt',lv:3,line:'הפלטפורמה שזכתה באליפות העולם 2025 באופני שטח חשמליים.',hs:[[60,55],[41,36],[42,65]],nw:1},
+{id:'lapierre-spicy',br:'LAPIERRE',n:'SPICY',c:'enduro',f:null,w:null,tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-spicy',lv:3,line:'אנדורו צרפתי לירידות הכי טכניות.',hs:[[73,45],[39,52],[20,65]]},
+{id:'lapierre-zesty-tr',br:'LAPIERRE',n:'ZESTY TR',c:'trail',f:null,w:null,tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-vector-al',lv:1,line:'שיכוך מלא שמזמין אתכם לשביל, מהרכיבה הראשונה.',hs:[[72,45],[48,51],[18,65]]},
+{id:'lapierre-xrm',br:'LAPIERRE',n:'XRM 8.9',c:'xc',f:null,w:'29"',tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-apex-fs',lv:3,line:'קרוס קאנטרי בשיכוך מלא. כל וואט הולך קדימה.',hs:[[72,40],[40,49],[18,55]]},
+{id:'lapierre-prorace',br:'LAPIERRE',n:'PRORACE',c:'xc',f:null,w:'29"',tf:null,tr:null,e:0,fork:null,shock:null,dt:null,img:'bike-dune',lv:1,line:'זנב קשיח שלא מתפשר בין דרכי עפר לשבילים קשים.',hs:[[70,45],null,[21,64]]}];
+const CAT={emtb:['E-MTB','חשמליים','r-emtb','יותר שביל בכל יציאה'],trail:['TRAIL','טרייל','r-zesty','סינגלים זורמים, עליות ארוכות'],enduro:['ENDURO','אנדורו ופריירייד','ride-enduro','ירידות טכניות וסלע שבור'],xc:['CROSS COUNTRY','קרוס קאנטרי','r-xc','מהירות, מרוצים ומרחקים']};
 const LV=['','מתחיל','מתקדם','מנוסה ותחרותי'];
 const NA='יושלם מהיבואן';
 const PARTS=[['acc-pedals','דוושות','דוושות פלטפורמה מאלומיניום, במגוון צבעים',null],['part-fork','שיכוך','מזלג אוויר 160 מ"מ, צינורות בציפוי זהב',4890],['part-wheel','גלגלים','גלגל קרבון 29", מוכן לטיובלס',2690],['part-drive','הנעה','ערכת הנעה 12 הילוכים, קרנק קרבון',3290],['part-helmet','קסדות','קסדת פול-פייס עם מגן סנטר נשלף',1190]].map(p=>[p[0],p[1],p[2],null]);
@@ -715,7 +719,7 @@ $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.data
 function setTab(t){tab=t;list=t==='all'?B:t==='ghost'?B.filter(b=>b.br==='GHOST'):t==='lapierre'?B.filter(b=>b.br==='LAPIERRE'):B.filter(b=>b.c===t);$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));track('view_item_list',{item_list_id:t});showBike(0,true)}
 const hsInfo=(b,k)=>k===0?['מזלג קדמי',b.fork||(b.tf?b.tf+'mm':''),'סופג את המכות מהגלגל הקדמי. פחות עייפות בידיים, יותר שליטה.']:k===1?['בולם אחורי',b.shock||(b.tr?b.tr+'mm':''),'שומר על הגלגל האחורי צמוד לקרקע גם בשטח שבור.']:b.e?['מנוע וסוללה',[b.mot,b.bat?b.bat+'Wh':''].filter(Boolean).join(' · '),b.tq?`${b.tq} ניוטון-מטר שמגיעים ישר מהדוושות.`:'תמיכה שמגיבה לכוח הדיווש שלכם.']:['מערכת הנעה',b.dt||'','12 הילוכים. החלפה מדויקת בכל לחיצה.'];
 function showBike(n,instant){if(!list.length)return;bi=(n+list.length)%list.length;const b=list[bi],v=$('#bikeview');
- const draw=()=>{const sp=[[b.tf?b.tf+(b.tr?'/'+b.tr:'')+'mm':null,'מהלך'],[b.w,'גלגלים'],[b.f==='קרבון'?'CARBON':b.f,'שלדה'],[b.e&&b.bat?b.bat+'Wh':null,'סוללה'],[b.e&&b.tq?b.tq+'Nm':null,'מומנט']].filter(x=>x[0]);const kit=[b.mot,b.fork,b.shock,b.dt].filter(Boolean);v.innerHTML=`<figure><span class="wm en" aria-hidden="true">${b.br}</span><img src="img/${b.img}.webp" alt="${b.br} ${b.n}, תמונת המחשה">${b.hs.map((p,k)=>p?`<button class="hs" style="left:${p[0]}%;top:${p[1]}%" data-hs="${k}" aria-label="${hsInfo(b,k)[0]}"></button>`:'').join('')}<div class="tip" id="tip" role="tooltip"></div></figure><span class="btag en">${b.br}${b.nw?' · NEW 2026':''}</span><div class="name">${b.n}</div><div class="line">${b.line}</div><div class="price-row">${CAT[b.c][1]} · מתאים לרוכב ${LV[b.lv]}</div>${sp.length?`<div class="specs">${sp.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`:''}${kit.length?`<div class="kit">${kit.map(x=>`<span>${x}</span>`).join('')}</div>`:'<div style="height:18px"></div>'}<div class="spot-cta"><button class="pill p-dark" data-view="${b.id}">לעמוד הדגם ומחיר</button><button class="pill p-ghost cmp-btn" data-cmp="${b.id}" aria-pressed="${cmp.includes(b.id)}">${cmp.includes(b.id)?'✓ בהשוואה':'+ הוספה להשוואה'}</button></div>`;$('#bCount').textContent=`${bi+1} / ${list.length}`};
+ const draw=()=>{const sp=[[b.tf?b.tf+(b.tr?'/'+b.tr:'')+'mm':null,'מהלך'],[b.w,'גלגלים'],[b.f==='קרבון'?'CARBON':b.f,'שלדה'],[b.e&&b.bat?b.bat+'Wh':null,'סוללה'],[b.e&&b.tq?b.tq+'Nm':null,'מומנט']].filter(x=>x[0]);const kit=[b.mot,b.fork,b.shock,b.dt].filter(Boolean);v.innerHTML=`<figure><span class="wm en" aria-hidden="true" style="--k:${b.br.length}">${b.br}</span><img src="img/${b.img}.webp" alt="${b.br} ${b.n}, צילום היצרן">${b.hs.map((p,k)=>p?`<button class="hs" style="left:${p[0]}%;top:${p[1]}%" data-hs="${k}" aria-label="${hsInfo(b,k)[0]}"></button>`:'').join('')}<div class="tip" id="tip" role="tooltip"></div></figure><span class="btag en">${b.br}${b.nw?' · NEW 2026':''}</span><div class="name">${b.n}</div><div class="line">${b.line}</div><div class="price-row">${CAT[b.c][1]} · מתאים לרוכב ${LV[b.lv]}</div>${sp.length?`<div class="specs">${sp.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`:''}${kit.length?`<div class="kit">${kit.map(x=>`<span>${x}</span>`).join('')}</div>`:'<div style="height:18px"></div>'}<div class="spot-cta"><button class="pill p-dark" data-view="${b.id}">לעמוד הדגם ומחיר</button><button class="pill p-ghost cmp-btn" data-cmp="${b.id}" aria-pressed="${cmp.includes(b.id)}">${cmp.includes(b.id)?'✓ בהשוואה':'+ הוספה להשוואה'}</button></div>`;$('#bCount').textContent=`${bi+1} / ${list.length}`};
  if(instant||reduce){draw();return}v.classList.add('swap');setTimeout(()=>{draw();requestAnimationFrame(()=>v.classList.remove('swap'))},280)}
 $('#bPrev').onclick=()=>showBike(bi-1);$('#bNext').onclick=()=>showBike(bi+1);
 $$('[data-b]').forEach(x=>x.onclick=()=>showBike(bi+ +x.dataset.b));
