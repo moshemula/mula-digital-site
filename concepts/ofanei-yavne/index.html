@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>אופני יבנה | קונספט</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: חנות שכונתית שמחה ומקצועית, לילדים ולמשפחה, עירונית
+   IDEA: חנות רכב חשמלי ואופניים עירונית מודרנית (בהשראת קמעונאות דו-גלגלית בישראל)
+   PICTURE: באנר הירו מעוגל עם רכיבה משפחתית ועירונית, מוצרים על אפור בהיר
+   COLOUR and TYPE: לבן, אפור #F2F3F5, שחור #141414, אדום המותג #E43D3D. רוביק
+   LAYOUT: פס מבצעים, הדר לבן, באנר, עיגולי קטגוריות, קרוסלות מוצרים, באנר חשמליים, מידות ילדים */
+:root{--red:#E43D3D;--red2:#cc2f2f;--ink:#141414;--g:#F2F3F5;--g2:#e4e6ea;--mut:#6b6f76;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:max(3.5vw,14px)}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;transition:.25s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2);transform:translateY(-1px)}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#000}
+.btn-white{background:#fff;color:var(--ink)}.btn-white:hover{background:var(--ink);color:#fff}
+.btn-line{border:1.5px solid var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
+h2{font-size:clamp(26px,3.4vw,42px);line-height:1.08;font-weight:800;margin:0;text-wrap:balance}
+.sec{padding:clamp(44px,6vw,84px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.head p{margin:8px 0 0;color:var(--mut)}
+.more{font-weight:600;display:inline-flex;gap:6px;align-items:center;border-bottom:2px solid var(--red);padding-bottom:2px}
+.demo{font-size:12.5px;color:var(--mut)}
+
+/* promo strip */
+.promo{background:var(--ink);color:#fff;font-size:14px}
+.promo .wrap{display:flex;align-items:center;gap:12px;min-height:40px}
+.promo .msgs{flex:1;position:relative;height:40px;overflow:hidden;text-align:center}
+.promo .msgs span{position:absolute;inset:0;display:block;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.5s;opacity:0;transform:translateY(100%)}
+.promo .msgs span.on{opacity:1;transform:none}
+.promo .msgs b{color:#ff8a8a;font-weight:600}
+.promo button{width:40px;height:40px;display:grid;place-items:center;opacity:.8}
+.promo .soc{display:flex;gap:16px;font-size:13px;opacity:.85}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--g2)}
+header .wrap{display:flex;align-items:center;gap:22px;height:80px;transition:height .3s}
+header.sm .wrap{height:66px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo .badge{width:52px;height:52px;border-radius:16px;background:var(--red);display:grid;place-items:center;transition:.3s;box-shadow:0 8px 20px -8px rgba(228,61,61,.6)}
+.logo .badge img{width:40px}
+.logo .lt{display:flex;flex-direction:column;line-height:1.05}.logo .lt b{font-size:24px;font-weight:900;letter-spacing:-.01em}.logo .lt small{font-size:12px;color:var(--mut);font-weight:500;margin-top:3px}
+header.sm .logo .badge{width:44px;height:44px;border-radius:13px}header.sm .logo .badge img{width:34px}
+.srch{flex:1;max-width:460px;display:flex;align-items:center;gap:10px;background:var(--g);border-radius:999px;padding:0 18px;min-height:46px;color:var(--mut);text-align:right}
+.srch:hover{background:var(--g2)}
+.hdr-cta{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;position:relative;transition:.2s}
+.ic:hover{background:var(--g)}
+.cnt{position:absolute;top:4px;left:4px;background:var(--red);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.cnt:empty{display:none}
+.burger{display:none}
+nav.cats{border-top:1px solid var(--g2)}
+nav.cats .wrap{height:52px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.cats a{display:flex;align-items:center;padding:0 14px;font-weight:500;font-size:15.5px;white-space:nowrap;border-radius:999px;margin-block:7px;transition:.2s}
+nav.cats a:hover,nav.cats a.on{background:var(--g)}
+nav.cats a.hot{color:var(--red);font-weight:600}
+
+/* hero */
+.hero{padding-top:18px}
+.hgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(20px,3vw,44px);align-items:stretch;min-height:min(76vh,660px)}
+.hcopy{display:flex;flex-direction:column;justify-content:center;padding:18px 0}
+.pill{align-self:flex-start;background:#ffeceb;color:var(--red);font-weight:600;font-size:14px;padding:7px 14px;border-radius:999px;margin-bottom:18px;display:inline-flex;gap:8px;align-items:center}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hcopy h1{font-size:clamp(38px,4.6vw,68px);line-height:1.02;font-weight:900;margin:0;letter-spacing:-.02em}
+.hcopy h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.hcopy h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.hcopy h1.go .w>span{transform:none}
+.hcopy h1 .w:last-child>span{color:var(--red)}
+.hcopy p{font-size:clamp(16px,1.3vw,19px);margin:16px 0 26px;color:#4a4d52;max-width:38ch;transition:opacity .5s}
+.hcopy .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hnav{display:flex;align-items:center;gap:10px;margin-top:34px}
+.hnav .t{width:62px;height:62px;border-radius:18px;overflow:hidden;position:relative;opacity:.55;transition:.3s;outline:2px solid transparent;outline-offset:3px}
+.hnav .t img{width:100%;height:100%;object-fit:cover}
+.hnav .t.on{opacity:1;outline-color:var(--red)}
+.hnav .t i{position:absolute;inset:auto 0 0 0;height:4px;background:var(--red);transform:scaleX(0);transform-origin:right}
+.hnav .t.on i{animation:prog 6s linear forwards}
+.hero.paused .hnav .t.on i{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.hnav .pp{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--g);margin-inline-start:auto}
+.hstage{position:relative;min-height:520px}
+.slides{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:#ddd}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease,transform 1.1s ease;transform:scale(1.04)}
+.slide.on{opacity:1;z-index:1;transform:none}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 7s ease-out}
+.slide.on img{transform:scale(1.01)}
+.fcard{position:absolute;z-index:4;right:-34px;bottom:34px;width:250px;background:#fff;border-radius:22px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:4px;text-align:right;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.fcard.out{opacity:0;transform:translateY(20px) rotate(-3deg)}
+.fcard img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.fcard small{color:var(--mut);font-size:12.5px}
+.fcard b{font-size:15.5px;line-height:1.25}
+.fcard .pz{font-size:18px}
+.chip{position:absolute;z-index:4;top:26px;left:26px;background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;animation:float 4s ease-in-out infinite}
+.chip b{color:#ffd54a}
+@keyframes float{50%{transform:translateY(-8px)}}
+/* usp */
+.usp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.usp div{background:var(--g);border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:center}
+.usp svg{color:var(--red);width:30px;height:30px;stroke-width:1.6}
+.usp b{display:block;font-size:15.5px}.usp small{color:var(--mut);font-size:13px}
+
+/* category circles */
+.circles{display:grid;grid-template-columns:repeat(9,1fr);gap:16px}
+.circ{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-weight:600}
+.circ .c{width:100%;aspect-ratio:1;border-radius:50%;background:var(--g);display:grid;place-items:center;overflow:hidden;transition:.35s}
+.circ .c img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.circ:hover .c{background:#ffe3e3}
+.circ:hover .c img{transform:scale(1.1) rotate(-3deg)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 60%)}
+.tile:hover img{transform:scale(1.06)}
+.tile .t{padding:22px}
+.tile h3{margin:0;font-size:clamp(22px,2.2vw,30px);font-weight:800;line-height:1.1}
+.tile span{display:inline-flex;gap:6px;align-items:center;margin-top:10px;font-weight:600;background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px}
+
+/* products */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;background:var(--g);font-weight:500;transition:.2s}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.railw{position:relative}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.rail>*{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start}
+.arr{display:flex;gap:8px}
+.arr button{width:46px;height:46px;border-radius:50%;border:1px solid var(--g2);display:grid;place-items:center;transition:.2s}
+.arr button:hover{background:var(--ink);color:#fff}
+.card{background:#fff;border:1px solid var(--g2);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;position:relative;transition:box-shadow .3s,transform .3s;animation:fin .45s both}
+.card:hover{box-shadow:0 18px 40px -22px rgba(0,0,0,.28);transform:translateY(-3px)}
+@keyframes fin{from{opacity:0;transform:translateY(12px)}}
+.card .im{position:relative;background:#F2F3F5;aspect-ratio:4/3;cursor:pointer;overflow:hidden}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .im img{transform:scale(1.07) translateX(-2%)}
+.stamp{position:absolute;top:12px;right:12px;z-index:2;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#fff}
+.stamp.real{background:var(--red);color:#fff}
+.fav{position:absolute;top:6px;left:6px;z-index:2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.fav.on svg{fill:var(--red);stroke:var(--red);animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.35)}}
+.card .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .br{font-size:12.5px;color:var(--mut)}
+.card h3{margin:0;font-size:16.5px;font-weight:700;line-height:1.3}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.specs span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;background:var(--g);border-radius:8px;padding:4px 8px}
+.specs svg{width:15px;height:15px;color:var(--red)}
+.sw{display:flex;gap:6px}
+.sw i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--g2)}
+.pr{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pr b{font-size:15.5px}.pr small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.pr button{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;transition:.2s}
+.pr button:hover{background:var(--red)}
+
+/* kids */
+.kids{background:#fff6f4}
+.kids .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:44px;align-items:start}
+.kids .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;position:sticky;top:150px}
+.kids .ph img{width:100%;height:100%;object-fit:cover}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 8px}
+.sizes button{width:66px;height:66px;border-radius:18px;background:#fff;border:1.5px solid var(--g2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:800;line-height:1;transition:.2s}
+.sizes button small{font-size:11px;font-weight:500;color:var(--mut);margin-top:3px}
+.sizes button.on{background:var(--red);border-color:var(--red);color:#fff}.sizes button.on small{color:#fff}
+.fit{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;background:#fff;border-radius:18px;padding:16px 20px;margin:14px 0 20px;font-size:15px}
+.fit dt{color:var(--mut)}.fit dd{margin:0;font-weight:600}
+.kgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.empty{background:#fff;border-radius:18px;padding:22px;grid-column:1/-1}
+
+/* ebike */
+.eb{display:grid;grid-template-columns:1.1fr 1fr;background:var(--g);border-radius:28px;overflow:hidden}
+.eb .pic{position:relative;min-height:440px}
+.eb .pic img.bg,.eb .pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eb .txt{padding:clamp(26px,4vw,56px);display:flex;flex-direction:column;gap:16px;justify-content:center}
+.eb .kick{color:var(--red);font-weight:600}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.big div{background:#fff;border-radius:16px;padding:14px 10px;text-align:center}
+.big svg{color:var(--red);margin:0 auto 6px}
+.big b{display:block;font-size:15px}.big span{font-size:12px;color:var(--mut)}
+.law{font-size:13px;color:var(--mut);border-inline-start:3px solid var(--red);padding-inline-start:10px}
+.ecol{display:flex;gap:10px;align-items:center}
+.ecol button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--g2)}
+.ecol button.on{box-shadow:0 0 0 2px var(--ink)}
+
+.rspot .bg{filter:brightness(.75)}
+.rcard{position:absolute;inset:auto 22px 22px 22px;max-width:560px;margin-inline-start:auto;background:#fff;border-radius:22px;padding:16px;display:grid;grid-template-columns:1.3fr 1fr;gap:6px 14px;align-items:center;box-shadow:0 30px 60px -25px rgba(0,0,0,.5);animation:fin .6s both}
+.rcard>img{position:static;grid-row:span 3;width:100%;aspect-ratio:4/3;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s}
+.rcard:hover>img{transform:scale(1.06) rotate(-2deg)}
+.rcard .stamp{grid-column:2}
+@media(max-width:600px){.eb .pic.rspot{min-height:470px}.rcard{grid-template-columns:1fr;inset:auto 12px 12px 12px}.rcard>img{grid-row:auto}.rcard .stamp{grid-column:auto}}
+
+.revs{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:stretch}
+.rscore{background:var(--red);color:#fff;border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.rscore .g{width:44px;height:44px;border-radius:50%;background:#fff;color:#4285F4;font-weight:800;font-size:22px;display:grid;place-items:center}
+.rscore b{font-size:76px;line-height:1;font-weight:900;margin-top:8px}
+.rscore .stars{color:#ffd54a;font-size:22px;letter-spacing:2px}
+.rscore .btn{margin-top:auto}
+.rlist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rlist figure{margin:0;background:var(--g);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.rlist .stars{color:#f5a623;letter-spacing:2px}
+.rlist blockquote{margin:0;font-size:16.5px;line-height:1.5;font-weight:500}
+.rlist figcaption{margin-top:auto;font-size:13px;color:var(--mut)}
+@media(max-width:860px){.revs{grid-template-columns:1fr}.rscore{flex-direction:row;flex-wrap:wrap;align-items:center}.rscore b{font-size:52px;margin:0}.rscore .btn{margin:0;margin-inline-start:auto}}
+@media(max-width:600px){.rlist{grid-template-columns:1fr}.rscore .btn{width:100%}}
+.meir{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-size:17px;font-weight:500;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 18px 6px 6px;width:fit-content;max-width:100%}
+.meir span{width:40px;height:40px;flex:none;border-radius:50%;background:#fff;color:var(--red);font-weight:900;font-size:20px;display:grid;place-items:center}
+@media(max-width:600px){.meir{border-radius:18px;font-size:15px}}
+
+/* reel */
+.reel{height:280vh;background:var(--ink);color:#fff;position:relative;margin-block:clamp(30px,4vw,60px)}
+.reel-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:28px;padding-top:110px}
+.reel-bg{position:absolute;inset:auto 0 8% 0;white-space:nowrap;font:900 clamp(90px,15vw,220px)/1 Rubik;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.12);direction:ltr;will-change:transform}
+.reel-head{width:100%;position:relative}
+.kk{color:var(--red);font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+.reel .kk{color:#ff8a8a}
+.reel-track{display:flex;align-items:flex-start;gap:22px;padding-inline:max(3.5vw,14px);will-change:transform;position:relative}
+.ri{flex:0 0 clamp(240px,26vw,380px);background:#fff;color:var(--ink);border-radius:26px;overflow:hidden;text-align:right;transition:transform .2s linear;cursor:pointer}
+.ri img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ri div{padding:12px 16px 16px;display:flex;justify-content:space-between;align-items:end;gap:8px}
+.ri b{font-size:16px;line-height:1.25}.ri small{display:block;color:var(--mut);font-size:12.5px}
+.ri .pz{font-size:17px;flex:none}
+.reel-bar{height:3px;position:relative}.reel-bar::before{content:"";position:absolute;inset:0 max(3.5vw,14px);background:#333;border-radius:3px}
+.reel-bar i{position:absolute;top:0;right:max(3.5vw,14px);height:3px;width:0;background:var(--red);border-radius:3px}
+/* kmtb */
+.kmtb{background:linear-gradient(180deg,#fff,#f4f7ef)}
+.kgridx{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.kpic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/4.4}
+.kpic img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.kfeat{position:absolute;inset:auto 16px 16px 16px;display:flex;flex-wrap:wrap;gap:8px}
+.kfeat span{background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
+.kfeat span:nth-child(2){animation-delay:.6s}.kfeat span:nth-child(3){animation-delay:1.2s}.kfeat span:nth-child(4){animation-delay:1.8s}
+.kfeat svg{color:var(--red);width:18px;height:18px}
+.lead{color:#444;font-size:17px;margin:12px 0 20px}
+.kmtbg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* packs */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pack{border-radius:26px;background:var(--g);padding:18px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.pack:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(0,0,0,.35)}
+.pack.dark{background:var(--ink);color:#fff}
+.pack .age{align-self:flex-start;font-size:12.5px;font-weight:600;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px}
+.pack h3{margin:0;font-size:22px;line-height:1.15}
+.fan{position:relative;height:190px}
+.fan img{position:absolute;border-radius:16px;object-fit:cover;box-shadow:0 14px 30px -16px rgba(0,0,0,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1);background:#F2F3F5}
+.fan img:nth-child(1){width:72%;aspect-ratio:4/3;right:0;top:8px;z-index:2}
+.fan img:nth-child(2){width:40%;aspect-ratio:4/3;left:0;top:0;transform:rotate(-6deg)}
+.fan img:nth-child(3){width:38%;aspect-ratio:4/3;left:8%;bottom:0;transform:rotate(5deg);z-index:3}
+.fan img:nth-child(4){width:30%;aspect-ratio:4/3;right:6%;bottom:-6px;transform:rotate(-4deg);z-index:3}
+.pack:hover .fan img:nth-child(1){transform:translateX(8px) rotate(2deg)}
+.pack:hover .fan img:nth-child(2){transform:translate(-8px,-6px) rotate(-12deg)}
+.pack:hover .fan img:nth-child(3){transform:translate(-6px,6px) rotate(10deg)}
+.pack:hover .fan img:nth-child(4){transform:translate(6px,6px) rotate(-8deg)}
+.pack ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px}
+.pack li{display:flex;gap:6px;align-items:center}.pack li svg{width:16px;height:16px;color:var(--red)}
+.pprice{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto}
+.pprice b{font-size:30px;font-weight:900}
+.pprice s{color:var(--mut)}
+.pack.dark .pprice s{color:#999}
+.save{background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 10px}
+.pack .btn{width:100%}
+/* map */
+.map{position:relative;min-height:340px;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes dash{to{stroke-dashoffset:0}}
+.pin{position:absolute;top:44%;left:52%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin span{background:var(--ink);color:#fff;padding:10px 14px;border-radius:12px;font-weight:700;white-space:nowrap}
+.pin i{width:12px;height:12px;background:var(--ink);transform:rotate(45deg);margin-top:-7px}
+.pin b{width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff;margin-top:6px;box-shadow:0 0 0 6px rgba(228,61,61,.2)}
+@keyframes ping{70%{box-shadow:0 0 0 18px rgba(228,61,61,0)}}
+.rv.in .card,.rv.in .pack,.rv.in .circ,.rv.in .sitem{animation:fin .6s both}
+.rv.in>*:nth-child(2){animation-delay:.08s}.rv.in>*:nth-child(3){animation-delay:.16s}.rv.in>*:nth-child(4){animation-delay:.24s}.rv.in>*:nth-child(5){animation-delay:.32s}.rv.in>*:nth-child(6){animation-delay:.4s}.rv.in>*:nth-child(7){animation-delay:.48s}.rv.in>*:nth-child(8){animation-delay:.56s}.rv.in>*:nth-child(9){animation-delay:.64s}
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.kgridx{grid-template-columns:1fr}.kpic{aspect-ratio:16/11}}
+@media(max-width:600px){.ri div{flex-direction:column;align-items:flex-start}.reel{height:230vh}.reel-pin{padding-top:80px;gap:18px}.ri{flex-basis:240px}.pgrid{grid-template-columns:1fr}.kmtbg{gap:10px}.circles{display:flex;overflow-x:auto;gap:12px;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.circ{flex:0 0 84px}.store .map{min-height:280px}}
+@media(prefers-reduced-motion:reduce){.reel{height:auto}.reel-pin{position:relative;height:auto;padding-block:50px}.reel-track{overflow-x:auto}}
+.mapbtns{position:absolute;inset:auto 16px 16px 16px;display:flex;gap:8px;flex-wrap:wrap;z-index:3}.mapbtns .btn{flex:1;white-space:nowrap;padding:0 14px;font-size:15px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
+/* scooters */
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.real{background:var(--ink);color:#fff;border-radius:var(--r);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.real .im{background:#fff}.real .im img{width:100%;height:100%;object-fit:cover}
+.real .tx{padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.real .tx small{color:#ff9a9a;font-weight:600}
+.real .tx h3{margin:0;font-size:28px;line-height:1.1}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.why div{border:1px solid var(--g2);border-radius:var(--r);padding:26px}
+.why .n{width:52px;height:52px;border-radius:16px;background:#ffe9e9;color:var(--red);display:grid;place-items:center;margin-bottom:14px}
+.why h3{margin:0 0 6px;font-size:20px}.why p{margin:0;color:var(--mut)}
+
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.guide{border-radius:var(--r);overflow:hidden;background:var(--g)}
+.guide .ph{aspect-ratio:16/10;overflow:hidden}
+.guide img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.guide:hover img{transform:scale(1.05)}
+.guide div.t{padding:16px 18px 20px}
+.guide small{color:var(--red);font-weight:600}
+.guide h3{margin:4px 0 0;font-size:19px;line-height:1.3}
+
+.store{background:var(--red);color:#fff;border-radius:28px;display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden}
+.store .info{padding:clamp(28px,5vw,64px)}
+.store h2{font-size:clamp(36px,5vw,64px)}
+.store .addr{font-size:21px;margin:18px 0 24px;line-height:1.55}
+.sbtn{display:flex;gap:8px;flex-wrap:wrap}
+.store .ph{position:relative;min-height:320px}
+.store .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+footer{background:var(--ink);color:#c4c4c4;padding:64px 0 22px;margin-top:clamp(44px,6vw,84px)}
+footer .cols{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+footer h5{color:#fff;font-size:15px;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+footer a:hover{color:#fff}
+.legal{border-top:1px solid #2a2a2a;margin-top:44px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
+.legal b{color:#fff}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;visibility:hidden;transition:.3s}
+.ov.on{opacity:1;visibility:visible}
+.modal{background:#fff;border-radius:26px;width:min(960px,100%);max-height:92vh;overflow:auto;position:relative;transform:translateY(20px) scale(.98);transition:.35s}
+.ov.on .modal{transform:none}
+.x{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--g);z-index:2}
+.qvb{display:grid;grid-template-columns:1.15fr 1fr}
+.qvb .g{background:var(--g)}
+.qvb .g img{width:100%;aspect-ratio:4/3.4;object-fit:contain;mix-blend-mode:multiply;padding:18px}
+.qvb .d{padding:34px 26px 26px;display:flex;flex-direction:column;gap:12px}
+.qvb h3{margin:0;font-size:26px;line-height:1.15}
+.spec{width:100%;border-collapse:collapse;font-size:14.5px}
+.spec td{padding:8px 0;border-bottom:1px solid var(--g2)}.spec td:first-child{color:var(--mut);width:42%}
+.note{background:var(--g);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#444}
+.small{width:min(460px,100%);padding:34px 26px 26px}
+.small h3{margin:0 0 10px;font-size:23px}.small p{color:#444;margin:0 0 16px}
+.search .modal{align-self:flex-start;margin-top:6vh;width:min(820px,100%)}
+.sbox{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--g2);padding:16px 64px 16px 22px}
+.sbox input{flex:1;border:0;font:500 20px Rubik;outline:none;min-height:44px;background:none}
+.sres{padding:18px 22px 26px;display:grid;grid-template-columns:190px 1fr;gap:24px}
+.sres h6{margin:0 0 10px;font-size:13px;color:var(--mut)}
+.sres ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sres li button:hover{color:var(--red)}
+.hit{display:flex;gap:12px;align-items:center;width:100%;text-align:right;padding:6px;border-radius:14px;transition:.2s}
+.hit:hover{background:var(--g)}
+.hit img{width:72px;height:56px;object-fit:contain;background:var(--g);border-radius:10px;mix-blend-mode:multiply}
+.hit small{display:block;color:var(--mut);font-size:13px}
+.toast{position:fixed;z-index:95;bottom:84px;left:50%;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;opacity:0;transition:.35s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(360px,88vw);background:#fff;z-index:91;transform:translateX(100%);transition:.35s;padding:74px 22px 22px;overflow:auto;border-radius:24px 0 0 24px}
+.drawer.on{transform:none}
+.drawer a{display:flex;justify-content:space-between;min-height:52px;align-items:center;border-bottom:1px solid var(--g2);font-size:18px;font-weight:600}
+.mob{display:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+
+.pz{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:19px;font-weight:800;color:var(--ink)}
+.pz s{font-size:14px;font-weight:400;color:var(--mut);order:2}
+.pz em{font-style:normal;font-size:13px;font-weight:500;color:var(--mut)}
+.pz small{flex-basis:100%;font-size:11.5px;font-weight:400;color:var(--mut)}
+.pz .off{flex-basis:100%;font-style:normal;font-size:12px;font-weight:600;color:var(--red);order:3}
+.stamp.sale{background:var(--ink);color:#fff}
+/* safety */
+.safe{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(26px,4vw,56px);position:relative;overflow:hidden}
+.safe::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(228,61,61,.35),transparent 65%);top:-200px;left:-160px}
+.safe .top3{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;position:relative;margin-bottom:26px}
+.safe p{color:#bdbdbd;margin:8px 0 0;max-width:52ch}
+.seg{display:flex;background:#262626;border-radius:999px;padding:5px}
+.seg button{min-height:44px;padding:0 22px;border-radius:999px;font-weight:600;color:#bbb;transition:.25s}
+.seg button.on{background:var(--red);color:#fff}
+.sgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative}
+.sitem{background:#1f1f1f;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:.3s;animation:fin .45s both;text-align:right}
+.sitem:hover{background:#2a2a2a;transform:translateY(-4px)}
+.sitem .ii{background:#fff;border-radius:14px;aspect-ratio:1}
+.sitem .ii img{width:100%;height:100%;object-fit:contain;padding:8px}
+.sitem b{font-size:14.5px;line-height:1.3}
+.sitem .pz{color:#fff;font-size:17px}.sitem .pz s{color:#888}
+.tip{margin-top:20px;position:relative;display:flex;gap:12px;align-items:center;background:#1f1f1f;border-radius:16px;padding:14px 18px;font-size:14.5px;color:#ddd}
+.tip svg{color:var(--red)}
+/* bundle */
+.bundle{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.bsteps{display:grid;gap:18px}
+.bstep h3{margin:0 0 10px;font-size:17px;display:flex;gap:10px;align-items:center}
+.bstep h3 i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}
+.opts{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.opt{flex:0 0 132px;border:2px solid var(--g2);border-radius:18px;padding:8px;text-align:center;transition:.2s;background:#fff}
+.opt img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--g);border-radius:12px;mix-blend-mode:multiply}
+.opt span{display:block;font-size:12.5px;line-height:1.25;margin-top:6px;min-height:32px}
+.opt b{font-size:14px}
+.opt.on{border-color:var(--red);box-shadow:0 0 0 3px rgba(228,61,61,.15)}
+.bsum{position:sticky;top:150px;background:var(--g);border-radius:26px;padding:24px}
+.stack{position:relative;height:220px;margin-bottom:10px}
+.stack img{position:absolute;object-fit:contain;mix-blend-mode:multiply;transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.stack .s1{inset:0 0 20px 22%;width:78%;height:85%}
+.stack .s2{width:34%;height:42%;left:0;top:0}
+.stack .s3{width:30%;height:38%;left:4%;bottom:0}
+.stack img.pop{animation:pop .5s}
+.lines{display:grid;gap:6px;font-size:14.5px;border-top:1px solid var(--g2);padding-top:12px}
+.lines div{display:flex;justify-content:space-between;gap:8px}
+.lines .disc{color:var(--red);font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0;font-size:16px}
+.tot b{font-size:34px;font-weight:900;letter-spacing:-.01em}
+@media(max-width:1100px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.bundle{grid-template-columns:1fr}.bsum{position:relative;top:0}}
+@media(max-width:600px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.safe{border-radius:22px;padding:22px 14px}.seg{width:100%}.seg button{flex:1}.pz{font-size:17px}.opt{flex-basis:118px}.tot b{font-size:28px}}
+
+@media(max-width:1100px){.rail>*{flex-basis:calc((100% - 32px)/3)}.circles{grid-template-columns:repeat(5,1fr)}.srch span{display:none}.srch{flex:0;padding:0 13px}}
+@media(max-width:860px){
+ .hgrid{grid-template-columns:1fr;min-height:0}.hstage{order:-1;min-height:420px}.fcard{right:16px;bottom:16px;width:200px}
+ .promo .soc{display:none}
+ nav.cats{display:none}.burger{display:grid}
+ .usp{grid-template-columns:1fr 1fr}
+ .tiles,.kids .wrap,.eb,.sc,.real,.why,.store,.qvb,.sres{grid-template-columns:1fr}
+ .tiles .tile{min-height:220px}.tile h3{font-size:22px}
+ .kids .ph{position:relative;top:0;aspect-ratio:16/10}
+ .guides{grid-template-columns:1fr 1fr}.guides>:last-child{display:none}
+ .eb .pic{min-height:260px}
+ .real .im{aspect-ratio:4/3}
+ html{scroll-padding-top:80px}
+}
+@media(max-width:600px){
+ body{padding-bottom:64px}
+ header .wrap{height:66px;gap:8px}.logo .badge{width:42px;height:42px;border-radius:12px}.logo .badge img{width:32px}.logo .lt b{font-size:20px}.logo .lt small{font-size:11px}.srch{display:none}
+ .hdr-cta .hm{display:none}
+ .hstage{min-height:330px}
+ .slides{border-radius:22px}
+ .hcopy{padding:6px 2px 0}
+ .hcopy h1{font-size:32px}
+ .hcopy p{margin:10px 0 18px;font-size:16px}
+ .hcopy .cta .btn{flex:1 1 100%}
+ .fcard{display:none}
+ .chip{top:12px;left:12px;font-size:12.5px;padding:7px 12px}
+ .hnav{margin-top:18px;gap:8px}.hnav .t{width:46px;height:46px;border-radius:14px}
+ .usp{display:none}
+ .circ{font-size:13px}
+ .rail>*{flex-basis:calc((100% - 12px)/2)}.rail{gap:12px}
+ .card .meta{padding:10px 12px 12px}.card h3{font-size:14.5px}.specs span:nth-child(n+3){display:none}.sw{display:none}
+ .pr button{width:38px;height:38px}
+ .big{grid-template-columns:1fr 1fr}
+ .kgrid{gap:10px}
+ .guides{grid-template-columns:1fr}.guides>:last-child{display:block}
+ footer .cols{grid-template-columns:1fr 1fr}footer .cols>:first-child{grid-column:span 2}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.tabs button{flex:none}
+ .mob{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;inset-inline:0;z-index:60;background:#fff;border-top:1px solid var(--g2);height:64px}
+ .mob button,.mob a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;position:relative}
+ .mob .cnt{top:6px;left:calc(50% - 22px)}
+ .sres{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9.2C1.7 7.5 3.8 4.5 7 4.5c2 0 3.3 1 5 3 1.7-2 3-3 5-3 3.2 0 5.3 3 4 6.3C19 15.6 12 20 12 20z"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+ <symbol id="i-family" viewBox="0 0 24 24"><circle cx="8" cy="6" r="2.5"/><circle cx="16.5" cy="8.5" r="2"/><path d="M4 21v-6a4 4 0 0 1 8 0v6M13.5 21v-4.5a3 3 0 0 1 6 0V21"/></symbol>
+ <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+ <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M7 10v4M11 10v4"/></symbol>
+ <symbol id="i-road" viewBox="0 0 24 24"><path d="M6 21 9 3M18 21 15 3M12 6v2M12 11v2M12 16v2"/></symbol>
+ <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7"/></symbol>
+ <symbol id="i-weight" viewBox="0 0 24 24"><path d="M6 8h12l2 12H4zM9 8a3 3 0 0 1 6 0"/></symbol>
+ <symbol id="i-fold" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16M8 8l-4 4 4 4M16 8l4 4-4 4"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<div class="promo"><div class="wrap">
+ <span class="soc"><a href="https://www.facebook.com/share/1F3w3McvoG/">פייסבוק</a><span>054-602-3284</span></span>
+ <div class="msgs" id="msgs"><span class="on">מגיעים לחנות, <b>מנסים לפני שקונים</b></span><span>התאמת אופניים לילדים לפי גובה, <b>במקום</b></span><span>אופני יבנה · <b>האלון 29, יבנה</b></span></div>
+ <button id="mpp" aria-label="עצירת ההודעות"><svg class="i" style="width:18px;height:18px"><use href="#i-pause"/></svg></button>
+</div></div>
+
+<header id="hdr">
+ <div class="wrap">
+  <button class="ic burger" data-act="drawer" aria-label="תפריט"><svg class="i"><use href="#i-menu"/></svg></button>
+  <a href="#top" class="logo" aria-label="אופני יבנה, לדף הבית"><span class="badge"><img src="img/logo-symbol.svg" alt=""></span><span class="lt"><b>אופני יבנה</b><small>מכירה · תיקון · אביזרים</small></span></a>
+  <button class="srch" data-act="search" aria-label="חיפוש"><svg class="i"><use href="#i-search"/></svg><span>מה מחפשים היום? אופני ילדים, קסדה...</span></button>
+  <div class="hdr-cta">
+   <button class="ic hm" data-act="favs" aria-label="מועדפים"><svg class="i"><use href="#i-heart"/></svg><span class="cnt" id="favc"></span></button>
+   <button class="btn btn-red hm" data-act="visit" style="min-height:46px;padding:0 20px">קביעת הגעה לחנות</button>
+   <button class="ic" data-act="call" aria-label="התקשרות" style="background:var(--g)"><svg class="i"><use href="#i-phone"/></svg></button>
+  </div>
+ </div>
+ <nav class="cats" aria-label="קטגוריות"><div class="wrap">
+  <a href="#shop" data-tab="kids">אופני ילדים</a><a href="#kids" data-size="12">אופני איזון</a><a href="#kmtb">אופני הרים לילדים</a><a href="#shop" data-tab="youth">אופני נוער</a><a href="#ebike">אופניים חשמליים</a><a href="#shop" data-tab="city">עיר ופנאי</a><a href="#scoot" >קורקינטים</a><a href="#safe" data-seg2="helmet">קסדות</a><a href="#safe" data-seg2="lock">מנעולים</a><a href="#packs" class="hot">חבילות</a><a href="#kids">מדריך מידות</a><a href="#store">החנות</a>
+ </div></nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero"><div class="wrap">
+ <div class="hgrid">
+  <div class="hcopy">
+   <span class="pill"><i></i><span id="htag">לילדים ולכל המשפחה</span></span>
+   <h1 id="h1"></h1>
+   <p id="hsub"></p>
+   <div class="cta"><a class="btn btn-red" href="#shop" id="hbtn">גלו את האופניים <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="#packs">חבילות מוכנות</a></div>
+   <div class="hnav" id="hnav"></div>
+  </div>
+  <div class="hstage">
+   <div class="slides" id="slides"></div>
+   <a class="chip" href="#reviews">★ <b>4.8</b> בגוגל · 23 ביקורות</a>
+   <button class="fcard" id="fcard"></button>
+  </div>
+ </div>
+ <div class="usp">
+  <div><svg class="i"><use href="#i-family"/></svg><span><b>לכל המשפחה</b><small>מאופני איזון ועד חשמליים</small></span></div>
+  <div><svg class="i"><use href="#i-ruler"/></svg><span><b>התאמה לפי גובה</b><small>הילד עולה, אנחנו מכוונים</small></span></div>
+  <div><svg class="i"><use href="#i-shield"/></svg><span><b>בטיחות קודם</b><small>קסדות, פנסים ומנעולים</small></span></div>
+  <a href="#reviews" style="background:var(--g);border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:center"><span style="font-size:26px;font-weight:900;color:var(--red)">4.8</span><span><b>★★★★★ בגוגל</b><small>23 ביקורות של לקוחות</small></span></a>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-bottom:20px"><div class="wrap">
+ <div class="head rv"><h2>מה מחפשים?</h2></div>
+ <div class="circles rv">
+  <a class="circ" href="#kids" data-size="12"><span class="c"><img src="prod/balance-mint.webp" alt=""></span>אופני איזון</a>
+  <a class="circ" href="#shop" data-tab="kids"><span class="c"><img src="prod/kids16-red.webp" alt=""></span>אופני ילדים</a>
+  <a class="circ" href="#kmtb"><span class="c"><img src="prod/kmtb24.webp" alt=""></span>הרים לילדים</a>
+  <a class="circ" href="#shop" data-tab="youth"><span class="c"><img src="prod/kids20-blue.webp" alt=""></span>אופני נוער</a>
+  <a class="circ" href="#ebike"><span class="c"><img src="prod/rider-supersport.webp" alt=""></span>חשמליים</a>
+  <a class="circ" href="#shop" data-tab="city"><span class="c"><img src="prod/city-cream.webp" alt=""></span>עיר ופנאי</a>
+  <a class="circ" href="#scoot"><span class="c"><img src="prod/kick.webp" alt=""></span>קורקינטים</a>
+  <a class="circ" href="#shop" data-tab="helmet"><span class="c"><img src="prod/helmet-dino.webp" alt=""></span>קסדות</a>
+  <a class="circ" href="#shop" data-tab="lock"><span class="c"><img src="prod/lock-cable.webp" alt=""></span>מנעולים</a>
+ </div>
+</div></section>
+
+<section class="reel" id="reel" aria-label="הקולקציה">
+ <div class="reel-pin">
+  <div class="reel-bg" aria-hidden="true"><span>RIDE YAVNE · RIDE YAVNE · RIDE YAVNE · RIDE YAVNE ·</span></div>
+  <div class="reel-head wrap"><span class="kk">הקולקציה</span><h2>מגיל שנתיים ועד הנסיעה לעבודה.</h2></div>
+  <div class="reel-track" id="rtrack"></div>
+  <div class="reel-bar wrap"><i id="rbar"></i></div>
+ </div>
+</section>
+
+<section class="sec" id="shop" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><div><h2>הנמכרים והאהובים</h2><p>מחירים להמחשה לפי מחירי שוק בישראל. מחיר ומלאי סופיים בחנות.</p></div><div class="arr"><button aria-label="הקודם" data-rail="-1"><svg class="i"><use href="#i-next"/></svg></button><button aria-label="הבא" data-rail="1"><svg class="i"><use href="#i-prev"/></svg></button></div></div>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="rail" id="rail"></div>
+</div></section>
+
+<section class="sec kids" id="kids"><div class="wrap">
+ <div class="ph rv"><img data-px src="img/learn.webp" alt="אמא מלמדת את הבת לרכוב בלי גלגלי עזר"></div>
+ <div class="rv">
+  <span style="color:var(--red);font-weight:600">מדריך מידות לילדים</span>
+  <h2 style="margin-top:6px">מהרכיבה הראשונה ועד ההרפתקה הבאה.</h2>
+  <p style="color:#444;margin:12px 0 0">בוחרים גודל גלגל ורואים מה מתאים. זו המלצה כללית, את ההתאמה הסופית עושים בחנות כשהילד יושב על האופניים.</p>
+  <div class="sizes" id="sizes" role="group" aria-label="גודל גלגל"></div>
+  <dl class="fit" id="fit"></dl>
+  <div class="kgrid" id="kgrid"></div>
+ </div>
+</div></section>
+
+<section class="sec kmtb" id="kmtb"><div class="wrap">
+ <div class="kgridx">
+  <div class="kpic rv"><img data-px src="img/mtb-sib.webp" alt="אח ואחות רוכבים על אופני הרים לילדים בשביל עפר"><div class="kfeat"><span><svg class="i"><use href="#i-shield"/></svg>בולם קדמי</span><span><svg class="i"><use href="#i-road"/></svg>הילוכים</span><span><svg class="i"><use href="#i-wheel"/></svg>צמיגי שטח</span><span><svg class="i"><use href="#i-bolt"/></svg>בלמי דיסק</span></div></div>
+  <div class="rv">
+   <span class="kk">אופני הרים לילדים</span>
+   <h2>שבילים, אבק וחיוך גדול.</h2>
+   <p class="lead">לשבילי העפר בפארק ולטיול המשפחתי בסוף השבוע. אופני הרים אמיתיים בגודל של ילדים, מגלגל 16 ועד 26.</p>
+   <div class="kmtbg" id="kmtbg"></div>
+   <a class="btn btn-red" href="#shop" data-tab="kmtb" style="margin-top:18px">לכל אופני ההרים לילדים</a>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="ebike"><div class="wrap">
+ <div class="eb rv">
+  <div class="pic rspot"><img class="bg" data-px src="img/hero-city.webp" alt=""><div class="rcard"><span class="stamp" style="position:static;align-self:flex-start">הדגם בפוקוס</span><img src="prod/rider-supersport.webp" alt="אופניים חשמליים RIDER SUPER SPORT"><div><small style="color:var(--mut)">RIDER</small><h3 style="margin:2px 0 6px;font-size:24px">SUPER SPORT</h3><div class="specs"><span><svg class="i"><use href="#i-wheel"/></svg>20" צמיג רחב</span><span><svg class="i"><use href="#i-fold"/></svg>מתקפל</span><span><svg class="i"><use href="#i-shield"/></svg>בלמי דיסק</span></div></div><div class="pr" style="padding:0"><b class="pz">2,990 ₪<small>מחיר שוק להמחשה</small></b><button data-qv="rider-super-sport" aria-label="פרטים"><svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></button></div></div></div>
+  <div class="txt">
+   <span class="kick">אופניים חשמליים עירוניים</span>
+   <h2>לעבודה, ללימודים ולסיבוב של ערב.</h2>
+   <p style="margin:0;color:#444">אופניים חשמליים לעיר: מתקפלים לבגאז', מטעינים בבית ויוצאים לדרך. בחנות נעזור לבחור לפי מרחק נסיעה, משקל ונוחות.</p>
+   <div class="big"><div><svg class="i"><use href="#i-bolt"/></svg><b>עד 250W</b><span>הספק לפי החוק</span></div><div><svg class="i"><use href="#i-road"/></svg><b>עד 25 קמ"ש</b><span>מהירות סיוע</span></div><div><svg class="i"><use href="#i-fold"/></svg><b>מתקפלים</b><span>בחלק מהדגמים</span></div><div><svg class="i"><use href="#i-shield"/></svg><b>16+</b><span>גיל רכיבה</span></div></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-red" href="#shop" data-tab="ebike">לכל החשמליים</a><button class="btn btn-line" data-act="visit">תיאום נסיעת מבחן</button></div>
+   <p class="law">הנתונים משקפים את הדרישות הכלליות בישראל לאופניים עם עזר חשמלי וטעונים אימות. מפרט כל דגם לפי היצרן.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="scoot" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><div><h2>קורקינטים לכל הגילאים</h2><p>מקורקינט מתקפל לבית הספר ועד קורקינט פעלולים לסקייטפארק.</p></div></div>
+ <div class="sc rv">
+  <a class="tile" href="#shop" data-tab="scoot" style="min-height:380px"><img src="img/life-scoot.webp" alt=""><div class="t"><h3>קורקינטים</h3><span>לכל הדגמים <svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></span></div></a>
+  <div class="real">
+   <div class="im"><img src="prod/real-leo-s6.webp" alt="קורקינט פעלולים ליאו פרו S6 בשלושה צבעים"></div>
+   <div class="tx"><small>מפרסומי החנות</small><h3>ליאו פרו S6</h3><p style="margin:0;color:#ccc">קורקינט פעלולים בשחור, זהב ולבן.</p><p style="margin:0"><b>מחיר מפרסום קודם: 499 ₪</b><br><span style="font-size:13px;color:#aaa">לא בהכרח עדכני, לבירור מול החנות</span></p><button class="btn btn-red" data-qv="scoot-leo-s6" style="align-self:flex-start">לפרטים</button></div>
+  </div>
+ </div>
+</div></section>
+
+
+<section class="sec" id="safe" style="padding-top:0"><div class="wrap">
+ <div class="safe rv">
+  <div class="top3"><div><span style="color:#ff8a8a;font-weight:600">בטיחות בדרך</span><h2 style="margin-top:6px">קסדה על הראש. מנעול על האופניים.</h2><p>קסדות בתקן לכל גיל ומנעולים לכל רמת אבטחה, באותה קנייה עם האופניים.</p></div>
+   <div class="seg" role="tablist"><button class="on" data-seg="helmet">קסדות</button><button data-seg="lock">מנעולים</button></div></div>
+  <div class="sgrid" id="sgrid"></div>
+  <div class="tip" id="stip"></div>
+ </div>
+</div></section>
+
+<section class="sec packs" id="packs"><div class="wrap">
+ <div class="head rv"><div><span class="kk">חבילות</span><h2>חבילה מוכנה, יוצאים לרכוב.</h2><p>אופניים, קסדה ומה שצריך לדרך, במחיר אחד משתלם.</p></div></div>
+ <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<section class="sec" id="bundle" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><div><h2>או שתבנו חבילה בעצמכם</h2><p>בוחרים אופניים, קסדה ומנעול ורואים מחיר סופי.</p></div></div>
+ <div class="bundle rv">
+  <div class="bsteps">
+   <div class="bstep"><h3><i>1</i>בוחרים אופניים או קורקינט</h3><div class="opts" id="o1"></div></div>
+   <div class="bstep"><h3><i>2</i>בוחרים קסדה</h3><div class="opts" id="o2"></div></div>
+   <div class="bstep"><h3><i>3</i>בוחרים מנעול</h3><div class="opts" id="o3"></div></div>
+  </div>
+  <div class="bsum" aria-live="polite">
+   <div class="stack"><img class="s1" id="b1" alt=""><img class="s2" id="b2" alt=""><img class="s3" id="b3" alt=""></div>
+   <div class="lines" id="blines"></div>
+   <div class="tot"><span>סה"כ לחבילה</span><b id="btot"></b></div>
+   <button class="btn btn-red" data-act="bundle" style="width:100%">שמירת החבילה ובדיקת זמינות</button>
+   <p class="demo" style="margin:10px 0 0">הנחת חבילה של 10% על קסדה ומנעול להמחשה בלבד.</p>
+  </div>
+ </div>
+</div></section>
+
+
+<section class="sec" id="reviews" style="padding-top:0"><div class="wrap">
+ <div class="revs rv">
+  <div class="rscore"><span class="g">G</span><b>4.8</b><span class="stars">★★★★★</span><span>23 ביקורות בגוגל</span><a class="btn btn-dark" href="https://www.google.com/maps/place/?q=place_id:ChIJZxoF4XS7AhURlIQLXKr7_Hc">לכל הביקורות</a></div>
+  <div class="rlist">
+   <figure><span class="stars">★★★★★</span><blockquote>"וואו, איזה שירות! ממליץ בחום. מאיר, הבעלים, אדם ישר ומקצועי ואדיב מאוד."</blockquote><figcaption>ביקורת בגוגל</figcaption></figure>
+   <figure><span class="stars">★★★★★</span><blockquote>"הגעתי עם בעיה קטנה באופניים של הבת שלי, ומאיר טיפל בזה מיד ובמקצועיות. שירות מהיר ואדיב עם חיוך."</blockquote><figcaption>ביקורת בגוגל</figcaption></figure>
+   <figure><span class="stars">★★★★★</span><blockquote>"אשתי הגיעה עם קורקינט שבור של הילד. מאיר תיקן וחיזק את הבלמים ולא ביקש שקל."</blockquote><figcaption>ביקורת בגוגל</figcaption></figure>
+   <figure><span class="stars">★★★★★</span><blockquote>"השירות ללא דופי. היחס באמת מספר אחת ביבנה. תודה על השירות."</blockquote><figcaption>ביקורת בגוגל</figcaption></figure>
+  </div>
+ </div>
+ <p class="demo" style="margin-top:10px">ביקורות אמיתיות מפרופיל העסק בגוגל, מתורגמות חזרה לעברית מהתרגום של גוגל. באתר החי יוצגו בנוסח המקורי.</p>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><h2>למה לקנות אצלנו</h2></div>
+ <div class="why rv">
+  <div><span class="n"><svg class="i"><use href="#i-ruler"/></svg></span><h3>התאמה אמיתית</h3><p>הילד עולה על האופניים, מכוונים מושב וכידון, ויוצאים עם הגודל הנכון.</p></div>
+  <div><span class="n"><svg class="i"><use href="#i-eye"/></svg></span><h3>רואים לפני שקונים</h3><p>כל הדגמים בחנות. נוגעים, מנסים ומשווים במקום.</p></div>
+  <div><span class="n"><svg class="i"><use href="#i-shield"/></svg></span><h3>יוצאים מוכנים</h3><p>קסדה, פנסים ומנעול בהתאמה לאופניים, באותה קנייה.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><h2>מדריכים להורים ולרוכבים</h2></div>
+ <div class="guides rv">
+  <a class="guide" href="#kmtb"><div class="ph"><img src="img/hero-family.webp" alt=""></div><div class="t"><small>ילדים</small><h3>מתי לעבור לאופני הרים לילדים?</h3></div></a>
+  <a class="guide" href="#ebike"><div class="ph"><img src="img/ebike-dark.webp" alt=""></div><div class="t"><small>חשמליים</small><h3>מה לבדוק לפני שקונים אופניים חשמליים</h3></div></a>
+  <a class="guide" href="#safe"><div class="ph"><img src="img/life-helmet.webp" alt=""></div><div class="t"><small>בטיחות</small><h3>איך בוחרים קסדה במידה הנכונה?</h3></div></a>
+ </div>
+</div></section>
+
+<section class="wrap" id="store">
+ <div class="store rv">
+  <div class="info"><h2>נתראה בחנות.</h2><p class="meir"><span>מ</span>מאיר קייקוב מחכה לכם בחנות, להתאים אופניים, לייעץ ולעזור.</p><p class="addr"><b>אופני יבנה</b><br>האלון 29, יבנה<br>054-602-3284</p>
+   <div class="sbtn"><button class="btn btn-white" data-act="nav"><svg class="i"><use href="#i-pin"/></svg>ניווט</button><button class="btn btn-white" data-act="call"><svg class="i"><use href="#i-phone"/></svg>התקשרות</button><button class="btn btn-dark" data-act="wa"><svg class="i"><use href="#i-wa"/></svg>וואטסאפ</button></div>
+   <p style="margin:20px 0 0;font-size:15px"><b>שעות פתיחה:</b> ראשון עד חמישי 10:30 עד 19:00<br>שישי ושבת סגור</p></div>
+  <div class="map" aria-label="מפת הגעה, האלון 29 יבנה"><svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice"><rect width="600" height="520" fill="#f3efe6"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-20 300 C150 270 260 330 620 250" stroke-width="26"/><path d="M290 -20 L330 540" stroke-width="20"/><path d="M-20 120 L620 170M80 -20 L40 540M500 -20 L540 540M-20 440 L620 420" stroke-width="11"/></g><g fill="#e3ddd0"><rect x="110" y="190" width="120" height="70" rx="6"/><rect x="370" y="180" width="110" height="60" rx="6"/><rect x="360" y="320" width="120" height="80" rx="6"/><rect x="100" y="340" width="140" height="70" rx="6"/></g><text x="430" y="292" font-family="Rubik" font-size="15" fill="#8a877f" text-anchor="middle">רחוב האלון</text></svg><div class="pin"><span>אופני יבנה · האלון 29</span><i></i><b></b></div><div class="mapbtns"><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=%D7%90%D7%95%D7%A4%D7%A0%D7%99+%D7%99%D7%91%D7%A0%D7%94&query_place_id=ChIJZxoF4XS7AhURlIQLXKr7_Hc"><svg class="i"><use href="#i-pin"/></svg>גוגל מפות</a><a class="btn btn-white" href="https://waze.com/ul?ll=31.876696,34.742272&navigate=yes">ניווט בוויז</a></div></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <div class="cols">
+  <div><img src="img/logo-lockup.svg" alt="אופני יבנה, מכירה, תיקון, אביזרים" style="height:110px;width:auto;margin-bottom:16px"><p style="max-width:30ch;margin:0">חנות אופניים ביבנה לילדים ולכל המשפחה: אופניים, חשמליים, קורקינטים ואביזרים.</p></div>
+  <div><h5>מחלקות</h5><ul><li><a href="#shop" data-tab="kids">אופני ילדים</a></li><li><a href="#shop" data-tab="youth">אופני נוער</a></li><li><a href="#ebike">אופניים חשמליים</a></li><li><a href="#scoot">קורקינטים</a></li><li><a href="#safe" data-seg2="helmet">קסדות</a></li><li><a href="#safe" data-seg2="lock">מנעולים</a></li></ul></div>
+  <div><h5>מידע</h5><ul><li><a href="#kids">מדריך מידות</a></li><li><a href="#store">יצירת קשר</a></li></ul></div>
+  <div><h5>החנות</h5><ul><li>האלון 29, יבנה</li><li>054-602-3284</li><li>א׳ עד ה׳ 10:30 עד 19:00</li><li><a href="https://www.facebook.com/share/1F3w3McvoG/">פייסבוק</a></li></ul></div>
+ </div>
+ <div class="legal"><span>אתר קונספט להמחשה | עיצוב ופיתוח <b>MULA DIGITAL</b></span><span>תמונות שאינן מסומנות "מפרסומי החנות" נוצרו להמחשה.</span></div>
+</div></footer>
+
+<nav class="mob" aria-label="ניווט מובייל">
+ <a href="#top"><svg class="i"><use href="#i-home"/></svg>בית</a>
+ <button data-act="drawer"><svg class="i"><use href="#i-grid"/></svg>קטגוריות</button>
+ <button data-act="search"><svg class="i"><use href="#i-search"/></svg>חיפוש</button>
+ <button data-act="favs"><svg class="i"><use href="#i-heart"/></svg>מועדפים<span class="cnt" id="favc2"></span></button>
+ <a href="#store"><svg class="i"><use href="#i-phone"/></svg>קשר</a>
+</nav>
+
+<div class="drawer" id="drawer">
+ <button class="x" data-act="close" aria-label="סגירה" style="left:auto;right:12px"><svg class="i"><use href="#i-x"/></svg></button>
+ <a href="#shop" data-tab="kids" data-close>אופני ילדים<svg class="i"><use href="#i-prev"/></svg></a>
+ <a href="#kids" data-size="12" data-close>אופני איזון<svg class="i"><use href="#i-prev"/></svg></a>
+ <a href="#kmtb" data-close>אופני הרים לילדים<svg class="i"><use href="#i-prev"/></svg></a>
+ <a href="#shop" data-tab="youth" data-close>אופני נוער<svg class="i"><use href="#i-prev"/></svg></a>
+ <a href="#ebike" data-close style="color:var(--red)">אופניים חשמליים<svg class="i"><use href="#i-prev"/></svg></a>
+ <a href="#shop" data-tab="city" data-close>עיר ופנאי<svg class="i"><use href="#i-prev"/></svg></a>
+ <a href="#scoot" data-close>קורקינטים<svg class="i"><use href="#i-prev"/></svg></a>
+ <a href="#safe" data-seg2="helmet" data-close>קסדות<svg class="i"><use href="#i-prev"/></svg></a>
+ <a href="#safe" data-seg2="lock" data-close>מנעולים<svg class="i"><use href="#i-prev"/></svg></a>
+ <a href="#packs" data-close style="color:var(--red)">חבילות<svg class="i"><use href="#i-prev"/></svg></a>
+ <a href="#kids" data-close>מדריך מידות<svg class="i"><use href="#i-prev"/></svg></a>
+ <a href="#store" data-close>החנות<svg class="i"><use href="#i-prev"/></svg></a>
+</div>
+
+<div class="ov" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C={red:'#E43D3D',lime:'#8fd63b',orange:'#f2731f',teal:'#4aa39a',black:'#1b1b1b',white:'#f4f4f4',blue:'#2e6fd6',pink:'#ef8fb8',mint:'#7fe0c4',grey:'#8d8f93',cream:'#efe6cf',lblue:'#9fd8ea',gold:'#c9a34a',neo:'linear-gradient(135deg,#6a3df0,#1fc7b0,#e8b23a)'};
+const P=[
+ {id:'kids-14-real',n:'אופני ילדים 14 אינץ\' עם גלגלי עזר',b:'מפרסומי החנות',cat:['kids'],w:14,img:'real-bmx14-pink',real:1,p:350,from:1,cl:['pink','blue'],d:'אופני ילדים עם גלגלי עזר וסבל אחורי, בורוד ובכחול, כפי שהופיעו בפרסום של החנות.',s:{'גודל גלגל':'14 אינץ\'','גלגלי עזר':'כן','צבעים':'ורוד, כחול'}},
+ {id:'youth-rider-20',n:'אופני נוער RIDER 20 אינץ\'',b:'RIDER',cat:['youth','kids'],w:20,img:'real-rider20',real:1,p:650,from:1,cl:['white','black'],d:'אופני נוער בגלגל 20 אינץ\', כפי שהופיעו בפרסום של החנות.',s:{'גודל גלגל':'20 אינץ\'','בלמים':'דיסק (לפי הפרסום)'}},
+ {id:'scoot-leo-s6',n:'קורקינט פעלולים ליאו פרו S6',b:'LEO PRO',cat:['scoot'],img:'real-leo-s6',real:1,p:499,cl:['black','gold','white'],d:'קורקינט פעלולים בשלושה צבעים, כפי שהופיע במבצע של החנות.',s:{'סוג':'פעלולים','צבעים':'שחור, זהב, לבן'}},
+ {id:'kids-balance',n:'אופני איזון אלומיניום',b:'דגם הדגמה',cat:['kids'],w:12,img:'balance-mint',p:299,was:349,cl:['mint','red'],d:'הצעד הראשון: לומדים שיווי משקל לפני הפדלים.',s:{'גודל גלגל':'12 אינץ\'','דוושות':'ללא','גיל משוער':'2.5 עד 4'}},
+ {id:'kids-14-pink',n:'אופני ילדות 14 אינץ\' עם סל',b:'דגם הדגמה',cat:['kids'],w:14,img:'kids14-pink',p:449,cl:['pink','white'],d:'גלגלי עזר, סל קדמי וסרטים בכידון.',s:{'גודל גלגל':'14 אינץ\'','גלגלי עזר':'כן'}},
+ {id:'kids-16-red',n:'אופני ילדים 16 אינץ\'',b:'דגם הדגמה',cat:['kids'],w:16,img:'kids16-red',p:479,was:549,cl:['red','blue'],d:'קלים ויציבים, מוכנים להורדת גלגלי העזר.',s:{'גודל גלגל':'16 אינץ\'','בלמים':'יד ורגל'}},
+ {id:'kids-20-blue',n:'אופני ילדים 20 אינץ\' קלים',b:'דגם הדגמה',cat:['kids','youth'],w:20,img:'kids20-blue',p:699,cl:['lblue','pink'],d:'שלדת אלומיניום קלה ובלמי יד לילדים שכבר רוכבים בביטחון.',s:{'גודל גלגל':'20 אינץ\'','שלדה':'אלומיניום'}},
+ {id:'kmtb-16',n:'אופני הרים לילדים 16 אינץ\'',b:'דגם הדגמה',cat:['kmtb','kids'],w:16,img:'kmtb16',p:549,cl:['lime'],d:'צמיגי שטח ושלדה קלה, לילדים שרוצים את השביל הראשון שלהם.',s:{'גודל גלגל':'16 אינץ\'','צמיגים':'שטח','בלמים':'בלמי יד'}},
+ {id:'kmtb-20',n:'אופני הרים לילדים 20 אינץ\'',b:'דגם הדגמה',cat:['kmtb','kids'],w:20,img:'kmtb20',p:1190,was:1390,cl:['blue'],d:'בולם קדמי, 7 הילוכים ובלמי דיסק. הרים אמיתיים בגודל של ילד.',s:{'גודל גלגל':'20 אינץ\'','בולם':'קדמי','הילוכים':'7','בלמים':'דיסק'}},
+ {id:'kmtb-24',n:'אופני הרים לילדים 24 אינץ\'',b:'דגם הדגמה',cat:['kmtb','kids','youth'],w:24,img:'kmtb24',p:1490,cl:['orange'],d:'לילדים שכבר רוכבים בביטחון בשבילים ובטיולים.',s:{'גודל גלגל':'24 אינץ\'','בולם':'קדמי','הילוכים':'8','בלמים':'דיסק'}},
+ {id:'kmtb-26',n:'אופני הרים לנוער 26 אינץ\'',b:'דגם הדגמה',cat:['kmtb','youth'],w:26,img:'kmtb26',p:1790,was:1990,cl:['teal'],d:'21 הילוכים ובלמי דיסק, השלב שלפני מידות מבוגרים.',s:{'גודל גלגל':'26 אינץ\'','בולם':'קדמי','הילוכים':'21','בלמים':'דיסק'}},
+ {id:'youth-24',n:'אופני נוער 24 אינץ\' עם הילוכים',b:'דגם הדגמה',cat:['youth'],w:24,img:'youth24',p:990,was:1190,cl:['black','red'],hide:1,d:'הילוכים ובלמי דיסק לנוער שרוכב לבית הספר ולחברים.',s:{'גודל גלגל':'24 אינץ\'','הילוכים':'21','בלמים':'דיסק'}},
+ {id:'youth-26',n:'אופני עיר לנוער 26 אינץ\'',b:'דגם הדגמה',cat:['youth','city'],w:26,img:'hybrid26',p:1290,cl:['white'],d:'קלים ומהירים לרכיבה יומיומית בעיר.',s:{'גודל גלגל':'26 אינץ\'','הילוכים':'21'}},
+ {id:'city-classic',n:'אופני עיר קלאסיים עם סל',b:'דגם הדגמה',cat:['city'],w:28,img:'city-cream',p:1290,was:1490,cl:['cream'],d:'כניסה נמוכה, מושב נוח וסל קדמי.',s:{'גודל גלגל':'28 אינץ\'','אביזרים':'סל, כנפיים'}},
+ {id:'rider-super-sport',n:'RIDER SUPER SPORT',b:'RIDER',cat:['ebike','city'],w:20,img:'rider-supersport',ri:1,p:2990,cl:['white','black'],d:'אופניים חשמליים מתקפלים עם צמיגים רחבים, פנס קדמי עגול, סבל אחורי ומושב רחב.',s:{'גודל גלגל':'20 אינץ\', צמיג רחב','קיפול':'כן','בלמים':'דיסק','סבל':'כן','סוללה וטווח':'לפי מפרט היבואן'}},
+ {id:'ebike-white',n:'אופניים חשמליים עירוניים עם סל',b:'דגם הדגמה',cat:['ebike','city'],w:26,img:'ebike-white',e:1,p:4490,was:4990,cl:['white','black'],d:'כניסה נמוכה, סוללה בשלדה וסל קדמי. לנסיעה יומית בעיר.',s:{'גודל גלגל':'26 אינץ\'','מנוע':'עד 250W','סוללה':'לפי דגם','טווח':'לפי יצרן'}},
+ {id:'ebike-fold',n:'אופניים חשמליים מתקפלים 20',b:'דגם הדגמה',cat:['ebike','city'],w:20,img:'ebike-fold',e:1,p:3490,cl:['grey','black'],d:'מתקפלים לבגאז\' או למעלית.',s:{'גודל גלגל':'20 אינץ\'','קיפול':'כן','מנוע':'עד 250W','סוללה':'לפי דגם'}},
+ {id:'ebike-fat',n:'אופניים חשמליים צמיג רחב',b:'דגם הדגמה',cat:['ebike'],w:20,img:'ebike-fat',e:1,p:3990,hide:1,cl:['black'],d:'צמיגים רחבים, ישיבה גבוהה ויציבות בעיר.',s:{'גודל גלגל':'20x4','סבל':'כן','מנוע':'עד 250W'}},
+ {id:'scoot-kick',n:'קורקינט מתקפל גלגלים גדולים',b:'דגם הדגמה',cat:['scoot'],img:'kick',p:349,cl:['red','white'],d:'גלגלים גדולים, בולם וקיפול מהיר. מעולה לבית הספר.',s:{'גלגלים':'200 מ"מ','קיפול':'כן'}},
+ {id:'scoot-stunt',n:'קורקינט פעלולים נאו-כרום',b:'דגם הדגמה',cat:['scoot'],img:'stunt',p:449,cl:['neo'],d:'מוטות וגלגלים בגימור נאו-כרום.',s:{'סוג':'פעלולים'}},
+ {id:'helmet-dino',n:'קסדת ילדים דינוזאור',b:'דגם הדגמה',cat:['helmet','acc'],img:'helmet-dino',p:129,cl:['blue'],d:'קסדה שילדים רוצים לחבוש. מתכווננת ומאווררת.',s:{'מידה':'S, 48 עד 54 ס"מ','תקן':'EN1078'}},
+ {id:'helmet-pink',n:'קסדת פעוטות כוכבים',b:'דגם הדגמה',cat:['helmet','acc'],img:'helmet-pink',p:119,cl:['pink'],d:'קלה במיוחד, עם גלגלת התאמה מאחור.',s:{'מידה':'XS-S','תקן':'EN1078'}},
+ {id:'helmet-kids',n:'קסדת ילדים מנטה',b:'דגם הדגמה',cat:['helmet','acc'],img:'helmet-kids',p:119,cl:['mint'],d:'קלה, צבעונית ומתכווננת.',s:{'מידה':'S','תקן':'EN1078'}},
+ {id:'helmet-white',n:'קסדה עירונית עם פנס LED',b:'דגם הדגמה',cat:['helmet','acc'],img:'helmet-white',p:249,was:289,cl:['white'],d:'פנס אחורי מובנה, נראות גבוהה בערב.',s:{'מידה':'M-L','תקן':'EN1078','פנס':'מובנה, נטען'}},
+ {id:'helmet-black',n:'קסדת רכיבה למבוגרים',b:'דגם הדגמה',cat:['helmet','acc'],img:'helmet',p:179,cl:['black'],d:'אוורור טוב ופס אדום בולט.',s:{'מידה':'S-L','תקן':'EN1078'}},
+ {id:'lock-cable',n:'מנעול כבל קוד',b:'דגם הדגמה',cat:['lock','acc'],img:'lock-cable',p:39,cl:['red'],d:'קל ונוח לילדים ולעצירות קצרות.',s:{'סוג':'כבל','נעילה':'קוד 4 ספרות','רמת אבטחה':'בסיסית'}},
+ {id:'lock-chain',n:'מנעול שרשרת עם שרוול',b:'דגם הדגמה',cat:['lock','acc'],img:'lock-chain',p:149,cl:['red'],d:'שרשרת פלדה בשרוול בד שלא שורט את השלדה.',s:{'סוג':'שרשרת','נעילה':'קוד 5 ספרות','רמת אבטחה':'בינונית'}},
+ {id:'lock-u',n:'מנעול U פלדה',b:'דגם הדגמה',cat:['lock','acc'],img:'ulock',p:159,cl:['black'],d:'קשת פלדה מחוסמת עם מפתח.',s:{'סוג':'U, פרסה','נעילה':'מפתח','רמת אבטחה':'גבוהה'}},
+ {id:'lock-fold',n:'מנעול חוליות מתקפל',b:'דגם הדגמה',cat:['lock','acc'],img:'lock-fold',p:269,was:349,cl:['black'],d:'מתקפל לתושבת על השלדה. מומלץ לאופניים חשמליים.',s:{'סוג':'חוליות מתקפל','נעילה':'מפתח','רמת אבטחה':'גבוהה מאוד'}},
+ {id:'acc-lights',n:'סט פנסים נטענים',b:'דגם הדגמה',cat:['acc'],img:'lights',p:99,cl:['white','red'],d:'קדמי לבן ואחורי אדום, טעינת USB.',s:{'טעינה':'USB'}}
+];
+const TABS=[['kids','ילדים'],['kmtb','הרים לילדים'],['youth','נוער'],['ebike','חשמליים'],['scoot','קורקינטים'],['helmet','קסדות'],['lock','מנעולים'],['city','עיר ופנאי']];
+let fav=[];try{fav=JSON.parse(localStorage.getItem('yb-fav')||'[]')}catch(e){}
+const saveFav=()=>{try{localStorage.setItem('yb-fav',JSON.stringify(fav))}catch(e){}const n=fav.length||'';$('#favc').textContent=n;$('#favc2').textContent=n};
+const ils=n=>n.toLocaleString('en-US')+' ₪';
+const price=p=>p.real?`<b class="pz">${p.from?'<em>החל מ-</em>':''}${ils(p.p)}<small>מחיר מפרסום החנות</small></b>`:`<b class="pz">${p.was?`<s>${ils(p.was)}</s>`:''}${ils(p.p)}${p.was?`<i class="off">חיסכון ${ils(p.was-p.p)}</i>`:''}</b>`;
+const chips=p=>{const a=[];if(p.w)a.push(['wheel',p.w+'"']);if(p.s['מידה'])a.push(['ruler',p.s['מידה'].split(',')[0]]);if(p.ri){a.push(['fold','מתקפל']);a.push(['battery','חשמלי'])}else if(p.e){a.push(['bolt','250W']);a.push(['battery','חשמלי'])}else if(p.s['גלגלי עזר'])a.push(['shield','גלגלי עזר']);else if(p.s['בולם'])a.push(['shield','בולם '+p.s['בולם']]);else if(p.s['רמת אבטחה'])a.push(['shield','אבטחה '+p.s['רמת אבטחה']]);else if(p.s['תקן'])a.push(['shield','תקן '+p.s['תקן']]);else if(/^\d+$/.test(p.s["הילוכים"]||""))a.push(['road',p.s['הילוכים']+' הילוכים']);else if(p.s['קיפול'])a.push(['fold','מתקפל']);return a.map(([i,t])=>`<span><svg class="i"><use href="#i-${i}"/></svg>${esc(t)}</span>`).join('')};
+const card=p=>`<article class="card"><div class="im" data-qv="${p.id}">${p.real?'<span class="stamp real">מפרסומי החנות</span>':p.was?'<span class="stamp sale">מבצע</span>':''}<img src="prod/${p.img}.webp" alt="${esc(p.n)}"></div><button class="fav ${fav.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="הוספה למועדפים" aria-pressed="${fav.includes(p.id)}"><svg class="i"><use href="#i-heart"/></svg></button><div class="meta"><span class="br">${esc(p.b)}</span><h3>${esc(p.n)}</h3><div class="specs">${chips(p)}</div><div class="sw">${p.cl.map(c=>`<i style="background:${C[c]}"></i>`).join('')}</div><div class="pr">${price(p)}<button data-qv="${p.id}" aria-label="פרטים"><svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></button></div></div></article>`;
+
+const tabs=$('#tabs'),rail=$('#rail');
+tabs.innerHTML=TABS.map(([k,l],i)=>`<button role="tab" aria-selected="${i==0}" data-t="${k}">${l}</button>`).join('');
+const showTab=k=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==k));rail.innerHTML=P.filter(p=>p.cat.includes(k)&&!p.hide).map(card).join('');rail.scrollTo({left:0})};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)});showTab('kids');
+$$('[data-rail]').forEach(b=>b.addEventListener('click',()=>{const w=rail.firstElementChild?.offsetWidth||300;rail.scrollBy({left:-b.dataset.rail*(w+16)*2,behavior:'smooth'})}));
+
+// promo
+let mi=0,mp=false;const ms=$$('#msgs span');setInterval(()=>{if(mp)return;ms[mi].classList.remove('on');mi=(mi+1)%ms.length;ms[mi].classList.add('on')},3800);
+$('#mpp').addEventListener('click',e=>{mp=!mp;e.currentTarget.innerHTML=`<svg class="i" style="width:18px;height:18px"><use href="#i-${mp?'play':'pause'}"/></svg>`});
+
+// hero
+const SL=[
+ {img:'yv-family',pos:'30% 60%',t:'לילדים ולכל המשפחה',h:'הרכיבה הבאה שלכם מתחילה כאן.',s:'אופניים לכל גיל ולכל דרך, מהגלגל הראשון ועד הנסיעה היומית בעיר.',b:'גלו את האופניים',tab:'kids',p:'kids-16-red'},
+ {img:'mtb-kid',pos:'30% 55%',t:'אופני הרים לילדים',h:'שבילים, אבק וחיוך גדול.',s:'אופני הרים לילדים עם בולם, הילוכים ובלמי דיסק, מגלגל 16 ועד 26.',b:'לאופני ההרים לילדים',tab:'kmtb',p:'kmtb-20'},
+ {img:'yv-ebike',pos:'25% 65%',t:'אופניים חשמליים עירוניים',h:'העיר פתוחה בפניכם.',s:'אופניים חשמליים מתקפלים לנסיעה יומית, בהתאם לדרישות החוק.',b:'לאופניים החשמליים',tab:'ebike',p:'rider-super-sport'},
+ {img:'yv-beach',pos:'30% 75%',t:'קורקינטים',h:'מהשכונה ועד הים.',s:'קורקינטים מתקפלים וקורקינטי פעלולים לכל גיל, עם קסדה תואמת.',b:'לקורקינטים',tab:'scoot',p:'scoot-kick'},
+ {img:'life-balance',pos:'50% 40%',t:'הצעד הראשון',h:'קודם איזון. אחר כך העולם.',s:'אופני איזון מגיל שנתיים וחצי, קלים ובטוחים.',b:'לאופני האיזון',tab:'kids',p:'kids-balance'}];
+const hero=$('#hero');let cur=0,paused=false,tm;
+$('#slides').innerHTML=SL.map((s,i)=>`<div class="slide ${i?'':'on'}"><img src="img/${s.img}.webp" alt="${esc(s.t)}" style="object-position:${s.pos}" ${i?'':'fetchpriority="high"'}></div>`).join('');
+$('#hnav').innerHTML=SL.map((s,i)=>`<button class="t ${i?'':'on'}" aria-label="${esc(s.t)}"><img src="img/${s.img}.webp" alt=""><i></i></button>`).join('')+`<button class="pp" id="pp" aria-label="עצירת הסליידר"><svg class="i" style="width:18px;height:18px"><use href="#i-pause"/></svg></button>`;
+const sl=$$('.slide'),th=$$('#hnav .t');
+const setH=t=>{const h=$('#h1');h.classList.remove('go');const ws=t.split(' ');h.innerHTML=ws.map((w,k)=>`<span class="w"><span style="transition-delay:${k*70}ms">${esc(w)}</span></span>`).join(' ');requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('go')))};
+const setCard=id=>{const p=P.find(x=>x.id==id),f=$('#fcard');f.classList.add('out');setTimeout(()=>{f.dataset.qv=id;f.innerHTML=`<img src="prod/${p.img}.webp" alt=""><small>בתמונה: ${esc(p.b)}</small><b>${esc(p.n)}</b>${price(p)}`;f.classList.remove('out')},380)};
+const go=i=>{cur=(i+SL.length)%SL.length;const s=SL[cur];sl.forEach((x,k)=>x.classList.toggle('on',k==cur));th.forEach((d,k)=>{d.classList.remove('on');if(k==cur){void d.offsetWidth;d.classList.add('on')}});$('#htag').textContent=s.t;setH(s.h);$('#hsub').textContent=s.s;const b=$('#hbtn');b.firstChild.textContent=s.b+' ';b.dataset.tab=s.tab;setCard(s.p);sched()};
+const sched=()=>{clearTimeout(tm);if(!paused)tm=setTimeout(()=>go(cur+1),6000)};
+$('#hnav').addEventListener('click',e=>{const d=e.target.closest('.t');if(d)go(th.indexOf(d));if(e.target.closest('#pp')){paused=!paused;hero.classList.toggle('paused',paused);$('#pp').innerHTML=`<svg class="i" style="width:18px;height:18px"><use href="#i-${paused?'play':'pause'}"/></svg>`;$('#pp').setAttribute('aria-label',paused?'הפעלת הסליידר':'עצירת הסליידר');sched()}});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){paused=true;hero.classList.add('paused')}
+go(0);
+
+const hdr=$('#hdr');addEventListener('scroll',()=>hdr.classList.toggle('sm',scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+
+// kids
+const KS=[[12,'2.5 עד 4','85 עד 100 ס"מ','אופני איזון או 12 אינץ\''],[14,'3 עד 5','95 עד 110 ס"מ','עם גלגלי עזר'],[16,'4 עד 6','105 עד 120 ס"מ','זמן טוב להוריד גלגלי עזר'],[18,'5 עד 7','110 עד 125 ס"מ','מעבר לבלמי יד'],[20,'6 עד 9','115 עד 135 ס"מ','אפשר להתחיל עם הילוכים'],[24,'8 עד 12','130 עד 150 ס"מ','אופני נוער'],[26,'11 ומעלה','145 ס"מ ומעלה','מעבר למידות מבוגרים']];
+$('#sizes').innerHTML=KS.map(k=>`<button data-k="${k[0]}" aria-pressed="false">${k[0]}<small>אינץ'</small></button>`).join('');
+const kid=w=>{$$('#sizes button').forEach(b=>{const on=+b.dataset.k==w;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const k=KS.find(x=>x[0]==w);$('#fit').innerHTML=`<dt>גיל משוער</dt><dd>${k[1]}</dd><dt>גובה משוער</dt><dd>${k[2]}</dd><dt>טיפ</dt><dd>${k[3]}</dd>`;const l=P.filter(p=>!p.hide&&p.w==w&&p.cat.some(c=>c=='kids'||c=='youth')).slice(0,4);$('#kgrid').innerHTML=l.length?l.map(card).join(''):`<div class="empty"><b>אין עדיין דגמים בגודל ${w} בקטלוג ההדגמה.</b><br>באתר החי יוצגו כאן הדגמים שבמלאי. <a href="#store" style="color:var(--red);font-weight:600">בירור בחנות</a></div>`};
+$('#sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)kid(+b.dataset.k)});kid(14);
+
+
+// safety
+const TIPS={helmet:'קסדה נכונה יושבת מעט מעל הגבות ולא זזה מצד לצד. מגיעים עם הילד ומודדים בחנות.',lock:'לאופניים חשמליים מומלץ מנעול U או חוליות. מנעול כבל מתאים לעצירות קצרות.'};
+const seg=k=>{$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.seg==k));$('#sgrid').innerHTML=P.filter(p=>p.cat.includes(k)).slice(0,6).map(p=>`<button class="sitem" data-qv="${p.id}"><span class="ii"><img src="prod/${p.img}.webp" alt=""></span><b>${esc(p.n)}</b>${price(p)}</button>`).join('');$('#stip').innerHTML=`<svg class="i"><use href="#i-shield"/></svg>${TIPS[k]}`};
+$('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)seg(b.dataset.seg)});seg('helmet');
+// bundle
+const B1=['kids-balance','kids-16-red','kids-20-blue','kmtb-20','kmtb-24','kids-14-pink','scoot-kick','rider-super-sport','city-classic'].map(id=>P.find(p=>p.id==id)),B2=P.filter(p=>p.cat.includes('helmet')),B3=P.filter(p=>p.cat.includes('lock'));
+let bs=[B1[3].id,B2[0].id,B3[0].id];
+const opt=(l,i)=>l.map(p=>`<button class="opt ${bs[i]==p.id?'on':''}" data-b="${i}" data-id="${p.id}"><img src="prod/${p.img}.webp" alt=""><span>${esc(p.n)}</span><b>${ils(p.p)}</b></button>`).join('');
+const bund=(chg)=>{[B1,B2,B3].forEach((l,i)=>$('#o'+(i+1)).innerHTML=opt(l,i));const it=bs.map(id=>P.find(p=>p.id==id));it.forEach((p,i)=>{const im=$('#b'+(i+1));im.src=`prod/${p.img}.webp`;if(chg==i){im.classList.remove('pop');void im.offsetWidth;im.classList.add('pop')}});const acc=it[1].p+it[2].p,disc=Math.round(acc*.1),tot=it[0].p+acc-disc;$('#blines').innerHTML=it.map(p=>`<div><span>${esc(p.n)}</span><span>${ils(p.p)}</span></div>`).join('')+`<div class="disc"><span>הנחת חבילה</span><span>-${ils(disc)}</span></div>`;const el=$('#btot'),from=+(el.dataset.v||tot);el.dataset.v=tot;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/450);el.textContent=ils(Math.round(from+(tot-from)*k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+$('.bsteps').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;bs[+b.dataset.b]=b.dataset.id;bund(+b.dataset.b)});bund();
+
+
+// reel
+const RL=['kids-balance','kids-14-real','kmtb-16','kids-16-red','kmtb-20','kids-20-blue','kmtb-24','scoot-leo-s6','scoot-kick','rider-super-sport','ebike-white','city-classic','helmet-dino','lock-fold'].map(id=>P.find(p=>p.id==id)).filter(Boolean);
+const rt=$('#rtrack');rt.innerHTML=RL.map(p=>`<button class="ri" data-qv="${p.id}"><img src="prod/${p.img}.webp" alt="${esc(p.n)}"><div><span><small>${esc(p.b)}</small><b>${esc(p.n)}</b></span>${price(p)}</div></button>`).join('');
+const reel=$('#reel'),rbg=$('.reel-bg'),rbar=$('#rbar'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pxs=$$('[data-px]');
+const onScroll=()=>{
+ if(!RM){const r=reel.getBoundingClientRect(),tot=reel.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));
+  const max=rt.scrollWidth-innerWidth+40;rt.style.transform=`translateX(${p*max}px)`;rbg.style.transform=`translateX(${-p*600}px)`;rbar.style.width=(p*100)+'%';
+  const cx=innerWidth/2;for(const c of rt.children){const b=c.getBoundingClientRect(),d=Math.min(1,Math.abs(b.left+b.width/2-cx)/innerWidth);c.style.transform=`scale(${1-d*.12}) rotate(${(b.left+b.width/2-cx)/innerWidth*-4}deg)`}
+  for(const im of pxs){const b=im.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)continue;const k=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${k*-40}px) scale(1.08)`}}
+};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+// kmtb grid
+$('#kmtbg').innerHTML=P.filter(p=>p.cat.includes('kmtb')).map(card).join('');
+// packs
+const PK=[
+ {n:'צעד ראשון',a:'גיל 2.5 עד 4',it:['kids-balance','helmet-pink'],p:379},
+ {n:'חוזרים לבית הספר',a:'גיל 6 עד 9',it:['kids-20-blue','helmet-dino','lock-cable','acc-lights'],p:849,dark:1},
+ {n:'שטח לילדים',a:'גיל 8 עד 12',it:['kmtb-24','helmet-kids','acc-lights'],p:1549},
+ {n:'עיר חשמלית',a:'גיל 16 ומעלה',it:['rider-super-sport','helmet-white','lock-fold'],p:3190,dark:1}];
+$('#pgrid').innerHTML=PK.map((k,i)=>{const it=k.it.map(id=>P.find(p=>p.id==id));const sum=it.reduce((a,p)=>a+p.p,0);return `<article class="pack ${k.dark?'dark':''}"><span class="age">${k.a}</span><h3>${esc(k.n)}</h3><div class="fan">${it.map(p=>`<img src="prod/${p.img}.webp" alt="">`).join('')}</div><ul>${it.map(p=>`<li><svg class="i"><use href="#i-check"/></svg>${esc(p.n)}</li>`).join('')}</ul><div class="pprice"><b>${ils(k.p)}</b><s>${ils(sum)}</s><span class="save">חוסכים ${ils(sum-k.p)}</span></div><button class="btn ${k.dark?'btn-red':'btn-dark'}" data-pack="${i}">אני רוצה את החבילה</button></article>`}).join('');
+// rating count-up
+const rs=$('.rscore b');if(rs){const ro=new IntersectionObserver(es=>{if(es[0].isIntersecting){ro.disconnect();const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);rs.textContent=(4.8*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}});ro.observe(rs)}
+
+// overlays
+const ov=$('#ov'),modal=$('#modal');let last;
+const open=(html,cls='')=>{last=document.activeElement;modal.className='modal '+cls;modal.innerHTML=`<button class="x" data-act="close" aria-label="סגירה"><svg class="i"><use href="#i-x"/></svg></button>`+html;ov.className='ov on'+(cls=='srch'?' search':'');document.body.style.overflow='hidden';setTimeout(()=>(modal.querySelector('input')||modal.querySelector('.x')).focus(),60)};
+const close=()=>{ov.classList.remove('on');$('#drawer').classList.remove('on');document.body.style.overflow='';last&&last.focus&&last.focus()};
+ov.addEventListener('click',e=>{if(e.target==ov)close()});addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2000)};
+const demo=(t,b)=>open(`<h3>${t}</h3><p>${b}</p><p class="note">מצב קונספט: שום פרט לא נשלח ושום פנייה לא מתבצעת.</p><button class="btn btn-dark" data-act="close" style="margin-top:14px;width:100%">הבנתי</button>`,'small');
+const qv=id=>{const p=P.find(x=>x.id==id);if(!p)return;open(`<div class="qvb"><div class="g"><img src="prod/${p.img}.webp" alt="${esc(p.n)}"></div><div class="d"><span class="demo">${esc(p.b)}${p.real?' · זוהה בפרסומי החנות':' · דגם הדגמה'}</span><h3>${esc(p.n)}</h3><p style="margin:0;color:#444">${esc(p.d)}</p><div class="pr" style="padding:0">${price(p)}</div><div class="sw">${p.cl.map(c=>`<i style="background:${C[c]};width:24px;height:24px"></i>`).join('')}</div><table class="spec">${Object.entries(p.s).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table><button class="btn btn-red" data-act="avail" data-name="${esc(p.n)}">בדיקת זמינות בחנות</button><button class="btn btn-line" data-fav="${p.id}">${fav.includes(p.id)?'במועדפים ♥':'הוספה למועדפים'}</button>${p.cat.includes('acc')?'':`<p class="note">כדאי לצרף קסדה ומנעול. <a href="#bundle" data-close style="font-weight:600;text-decoration:underline">בנו חבילה</a></p>`}</div></div>`)};
+const favs=()=>{const l=P.filter(p=>fav.includes(p.id));open(`<h3>המועדפים שלי</h3>${l.length?l.map(p=>`<div style="display:flex;gap:6px;align-items:center"><button class="hit" data-qv="${p.id}"><img src="prod/${p.img}.webp" alt=""><span><b>${esc(p.n)}</b><small>${esc(p.b)}</small></span></button><button class="ic" data-fav="${p.id}" aria-label="הסרה"><svg class="i"><use href="#i-x"/></svg></button></div>`).join(''):'<p>עדיין לא סימנתם מוצרים. לחצו על הלב בכל מוצר.</p>'}<p class="demo" style="margin-top:12px">נשמר בדפדפן שלכם בלבד.</p>`,'small')};
+const SYN={'מנעול':'lock','lock':'lock','קסד':'helmet','helmet':'helmet','ילד':'kids','ילדים':'kids','kids':'kids','איזון':'kids','נוער':'youth','חשמל':'ebike','ebike':'ebike','קורקינט':'scoot','scooter':'scoot','פנס':'acc','עיר':'city','city':'city'};
+const search=()=>{open(`<div class="sbox"><svg class="i"><use href="#i-search"/></svg><input id="q" placeholder="אופני ילדים, קסדה, חשמליים..." aria-label="חיפוש"></div><div class="sres" id="sres"></div>`,'srch');const q=$('#q'),r=$('#sres');
+ const run=()=>{const v=q.value.trim().toLowerCase();let hits=[];if(v){const t=Object.entries(SYN).filter(([k])=>v.includes(k)||(v.length>1&&k.includes(v))).map(e=>e[1]);hits=P.filter(p=>(p.n+p.b+p.d).toLowerCase().includes(v)||p.cat.some(c=>t.includes(c)))}
+ r.innerHTML=`<div><h6>חיפושים נפוצים</h6><ul>${['אופני ילדים','אופני איזון','קסדה','מנעול','חשמליים','קורקינט'].map(s=>`<li><button data-s="${s}">${s}</button></li>`).join('')}</ul></div><div><h6>${v?`מוצרים (${hits.length})`:'מוצרים מומלצים'}</h6>${(v?hits:P.slice(0,4)).slice(0,6).map(p=>`<button class="hit" data-qv="${p.id}"><img src="prod/${p.img}.webp" alt=""><span><b>${esc(p.n)}</b><small>${esc(p.b)}</small></span></button>`).join('')||'<p class="demo">לא נמצאו מוצרים. נסו מילה אחרת.</p>'}</div>`};
+ q.addEventListener('input',run);r.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){q.value=b.dataset.s;run();q.focus()}});run()};
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab]');if(t)showTab(t.dataset.tab);
+ const pk=e.target.closest('[data-pack]');if(pk){const k=PK[+pk.dataset.pack];demo('חבילת '+esc(k.n),'החבילה כוללת: '+k.it.map(id=>esc(P.find(p=>p.id==id).n)).join(', ')+'. באתר החי: החבילה נשלחת לחנות בוואטסאפ, ומאיר חוזר עם זמינות.');return}
+ const sg=e.target.closest('[data-seg2]');if(sg)seg(sg.dataset.seg2);
+ const sz=e.target.closest('[data-size]');if(sz)kid(+sz.dataset.size);
+ const f=e.target.closest('[data-fav]');if(f){e.preventDefault();e.stopPropagation();const id=f.dataset.fav,on=!fav.includes(id);fav=on?[...fav,id]:fav.filter(x=>x!=id);saveFav();$$(`.fav[data-fav="${id}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});toast(on?'נוסף למועדפים':'הוסר מהמועדפים');if(modal.classList.contains('small')&&modal.querySelector('h3')?.textContent=='המועדפים שלי')favs();else if(!f.classList.contains('fav'))f.textContent=on?'במועדפים ♥':'הוספה למועדפים';return}
+ const q=e.target.closest('[data-qv]');if(q){e.preventDefault();qv(q.dataset.qv);return}
+ if(e.target.closest('[data-close]'))close();
+ const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
+ if(act=='close')close();else if(act=='search')search();else if(act=='favs')favs();else if(act=='drawer')$('#drawer').classList.add('on');
+ else if(act=='avail')demo('בדיקת זמינות בחנות',`באתר החי: הבקשה על "${esc(a.dataset.name)}" תגיע לחנות בוואטסאפ, עם שם הדגם מוכן בהודעה.`);
+ else if(act=='x')0;
+ else if(act=='bundle')demo('החבילה נשמרה','באתר החי: החבילה נשלחת לחנות בוואטסאפ עם שמות הדגמים, ונציג חוזר עם זמינות ומחיר סופי.');
+ else if(act=='visit')demo('קביעת הגעה לחנות','באתר החי: בוחרים יום ושעה, ומגיעים לחנות לנסות ולהתאים אופניים בלי לחכות.');
+ else if(act=='call')demo('התקשרות לחנות','באתר החי הכפתור יחייג ישירות ל-054-602-3284.');
+ else if(act=='wa')demo('וואטסאפ','באתר החי ייפתח צ\'אט וואטסאפ עם החנות, 054-602-3284.');
+ else if(act=='nav'){window.open('https://waze.com/ul?ll=31.876696,34.742272&navigate=yes','_blank')}
+});
+saveFav();
+}
+</script>
+</body>
+</html>
