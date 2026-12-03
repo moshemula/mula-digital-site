@@ -416,6 +416,52 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  .hpin.on .cat figure{aspect-ratio:4/5}
  .hpin.on #cPrev,.hpin.on #cNext{display:none}
 }
+
+/* premium footer */
+.ft{background:var(--c);color:#fff;padding-block:clamp(56px,8vw,110px) 28px;font-size:15px;position:relative;overflow:hidden;border-radius:28px 28px 0 0;margin-top:-1px}
+.ft::before{content:"";position:absolute;inset:-40% -20% auto auto;width:70vw;height:70vw;background:radial-gradient(closest-side,rgba(201,244,66,.14),transparent 70%);pointer-events:none}
+.ft .wrap{position:relative}
+.ft-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:clamp(40px,6vw,72px);border-bottom:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.ft-cta h2{font-size:clamp(40px,6vw,84px);line-height:.98;font-weight:900;letter-spacing:-.02em;margin-top:14px}
+.ft-cta h2 em{font-style:normal;color:var(--l)}
+.ft-cta p{color:#b9bdb6;font-size:18px;margin-top:18px;max-width:46ch}
+.ft-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:260px}
+.ft-actions .pill{height:56px;justify-content:center;font-size:16px}
+.ft-ghost{border:1px solid rgba(255,255,255,.35);color:#fff;background:transparent;transition:background .25s,border-color .25s}
+.ft-ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.ft-phone{display:flex;align-items:center;justify-content:center;gap:10px;font:800 30px/1 "Barlow Condensed",sans-serif;color:#fff;margin-top:6px;letter-spacing:.02em}
+.ft-phone svg{width:22px;height:22px;color:var(--l)}
+.ft-grid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:40px;padding-block:clamp(40px,6vw,72px)}
+.ft-logo{display:inline-flex;background:#fff;border-radius:18px;padding:14px 18px}
+.ft-logo img{height:58px;width:auto}
+.ft-brand p{color:#b9bdb6;margin-top:18px;max-width:36ch;line-height:1.7}
+.ft-official{display:flex;align-items:center;gap:18px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+.ft-official span{font-size:12px;color:#8d918a;letter-spacing:.04em;white-space:nowrap}
+.ft-official{flex-wrap:nowrap}.ft-official img{height:16px;width:auto;filter:invert(1);opacity:.92}
+.ft-official img+img{height:34px}
+.ft-col h4{font-size:13px;letter-spacing:.08em;color:var(--l);font-weight:700;margin-bottom:16px}
+.ft-col li{list-style:none;margin-bottom:11px;color:#d8dbd4}
+.ft-col a{color:#d8dbd4;position:relative;transition:color .2s}
+.ft-col a::after{content:"";position:absolute;inset-inline:0;bottom:-3px;height:1px;background:var(--l);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.ft-col a:hover{color:#fff}.ft-col a:hover::after{transform:scaleX(1)}
+.ft-muted{color:#8d918a!important;font-size:13px}
+.ft-soc{display:flex;gap:10px;margin-top:16px}
+.ft-soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);color:#fff;transition:background .25s,color .25s,border-color .25s}
+.ft-soc a::after{display:none}
+.ft-soc a:hover{background:var(--l);color:var(--c);border-color:var(--l)}
+.ft-soc svg{width:18px;height:18px}
+.ft-giant{position:relative;font:italic 900 clamp(36px,12vw,200px)/.9 "Barlow Condensed",sans-serif;letter-spacing:-.01em;direction:ltr;text-align:center;white-space:nowrap;user-select:none;margin-block:10px 24px}
+.ft-giant span{display:block;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22)}
+.ft-giant .ft-fill{position:absolute;inset:0;color:var(--l);-webkit-text-stroke:0;clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0);transition:clip-path .1s linear}
+.ft-bottom{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#b9bdb6}
+.ft-credit b{color:var(--c);background:var(--l);padding:4px 10px;border-radius:999px;font-size:12px;margin-inline-start:6px}
+.ft-top{margin-inline-start:auto;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;transition:transform .25s}
+.ft-top:hover{transform:translateY(-3px)}
+.ft-top svg{width:20px;height:20px}
+@media(max-width:1000px){.ft-grid{grid-template-columns:1fr 1fr;gap:34px 20px}.ft-brand{grid-column:span 2}}
+@media(max-width:600px){.ft{border-radius:22px 22px 0 0}.ft-actions{min-width:0;width:100%}.ft-cta p{font-size:16px}.ft-phone{font-size:26px}.ft-bottom{flex-direction:column;align-items:flex-start;gap:10px}.ft-top{margin-inline-start:0;align-self:flex-end}}
+@media(prefers-reduced-motion:reduce){.ft-giant .ft-fill{clip-path:none}}
+.news{padding-bottom:calc(var(--newsPb,56px) + 28px)}.ft{margin-top:-28px;z-index:1}
 </style>
 </head>
 <body>
@@ -636,17 +682,48 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </section>
 </main>
 
-<footer id="footer">
+<footer id="footer" class="ft">
  <div class="wrap">
-  <div class="fgrid">
-   <div><a href="#top" class="logo"><img src="img/logo-bs.png" alt="בשביל האופניים" style="height:64px;width:auto"></a><p style="color:var(--s);margin-top:12px;max-width:32ch">היבואן הרשמי של GHOST ו-LAPIERRE בישראל. אופניים, סדנה, חלקים ואביזרים.</p></div>
-   <div><h4>אופניים</h4><ul id="fCats"></ul></div>
-   <div><h4>חלקים ואביזרים</h4><ul><li><a href="#parts">שיכוך</a></li><li><a href="#parts">הנעה</a></li><li><a href="#parts">גלגלים</a></li><li><a href="#parts">קסדות וביגוד</a></li></ul></div>
-   <div><h4>שירות</h4><ul><li><a href="#workshop">הסדנה</a></li><li><a href="#test">רכיבת מבחן</a></li><li><a href="#workshop">אחריות יבואן</a></li><li><a href="#finder">התאמת אופניים</a></li></ul></div>
-   <div><h4>צור קשר</h4><ul><li style="white-space:nowrap"><a href="tel:089437555">08-943-7555</a></li><li>האומן 1, יבנה</li><li><a href="https://www.facebook.com/GHOST.LAPIERRE" target="_blank" rel="noopener">פייסבוק</a> · <a href="https://www.instagram.com/lapierre_israel/" target="_blank" rel="noopener">אינסטגרם</a></li><li><a href="https://ofanaim.co.il/" target="_blank" rel="noopener">ofanaim.co.il</a></li></ul></div>
+  <div class="ft-cta reveal">
+   <div>
+    <span class="k en">SEE YOU ON THE TRAIL</span>
+    <h2>השביל הבא שלכם<br>מתחיל <em>באומן 1.</em></h2>
+    <p>בואו לשבת על האופניים, לשאול כל שאלה ולצאת לרכיבת מבחן. הקפה עלינו.</p>
+   </div>
+   <div class="ft-actions">
+    <a href="#test" class="pill p-lime">קביעת רכיבת מבחן</a>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=31.8667011,34.7426528" target="_blank" rel="noopener" class="pill ft-ghost">ניווט לחנות</a>
+    <a href="tel:089437555" class="ft-phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="en">08-943-7555</span></a>
+   </div>
   </div>
-  <div class="concept"><span>קונספט לאתר החדש של בשביל האופניים. צילומי הדגמים והתקריבים מתוך הקטלוג הרשמי של היצרנים. חלק מתמונות האווירה נוצרו להמחשה.</span><span>עיצוב ופיתוח: <b>MULA DIGITAL</b></span></div>
-  <div class="big-word" aria-hidden="true">GHOST · LAPIERRE</div>
+
+  <div class="ft-grid">
+   <div class="ft-brand">
+    <a href="#top" class="ft-logo" aria-label="בשביל האופניים, לראש העמוד"><img src="img/logo-bs.png" alt="בשביל האופניים"></a>
+    <p>היבואן הרשמי של GHOST ו-LAPIERRE בישראל. אולם תצוגה, סדנה מקצועית, חלקים ואביזרים, תחת קורת גג אחת ביבנה.</p>
+    <div class="ft-official"><span>יבואן רשמי</span><img src="img/logo-ghost.png" alt="GHOST"><img src="img/logo-lapierre.png" alt="LAPIERRE"></div>
+   </div>
+   <nav class="ft-col" aria-label="אופניים"><h4>אופניים</h4><ul id="fCats"></ul></nav>
+   <nav class="ft-col" aria-label="חלקים ואביזרים"><h4>חלקים ואביזרים</h4><ul><li><a href="#parts">שיכוך</a></li><li><a href="#parts">הנעה</a></li><li><a href="#parts">גלגלים וצמיגים</a></li><li><a href="#parts">קסדות וביגוד</a></li></ul></nav>
+   <nav class="ft-col" aria-label="שירות"><h4>שירות</h4><ul><li><a href="#workshop">הסדנה</a></li><li><a href="#test">רכיבת מבחן</a></li><li><a href="#workshop">אחריות יבואן</a></li><li><a href="#finder">התאמת אופניים</a></li></ul></nav>
+   <div class="ft-col ft-store"><h4>החנות</h4>
+    <ul><li>האומן 1, יבנה</li><li><a href="tel:089437555" class="en">08-943-7555</a></li><li class="ft-muted">שעות פתיחה עדכניות בפרופיל העסק בגוגל</li></ul>
+    <div class="ft-soc">
+     <a href="https://www.facebook.com/GHOST.LAPIERRE" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.7l.4-3.2Z"/></svg></a>
+     <a href="https://www.instagram.com/lapierre_israel/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+     <a href="https://ofanaim.co.il/" target="_blank" rel="noopener" aria-label="האתר הנוכחי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
+    </div>
+   </div>
+  </div>
+
+  <div class="ft-giant" id="ftGiant" aria-hidden="true"><span class="en">GHOST · LAPIERRE</span><span class="en ft-fill">GHOST · LAPIERRE</span></div>
+
+  <div class="ft-bottom">
+   <span>© 2026 בשביל האופניים. כל הזכויות שמורות.</span>
+   <span class="ft-muted">קונספט לאתר החדש. צילומי הדגמים, התקריבים והרכיבה מהיצרנים. חלק מתמונות האווירה נוצרו להמחשה.</span>
+   <span class="ft-credit">עיצוב ופיתוח <b class="en">MULA DIGITAL</b></span>
+   <a href="#top" class="ft-top" aria-label="חזרה לראש העמוד"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+  </div>
  </div>
 </footer>
 
@@ -815,5 +892,6 @@ const setup=()=>{if(mq.matches&&!reduce){sec.classList.add('on');rail.style.tran
 const update=()=>{if(!sec.classList.contains('on'))return;const r=sec.getBoundingClientRect(),total=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));rail.style.transform=`translate3d(${p*dist}px,0,0)`;const w=rail.clientWidth/rail.scrollWidth*100;prog.style.width=w+'%';prog.style.right=(p*(100-w))+'%'};
 addEventListener('scroll',update,{passive:true});if(lenis)lenis.on('scroll',update);addEventListener('resize',setup);addEventListener('load',setup);setTimeout(setup,300);setup()})();
 </script>
+<script>(()=>{const g=document.getElementById('ftGiant');if(!g)return;const u=()=>{const d=document.documentElement.scrollHeight-innerHeight-scrollY;const p=1-Math.min(1,Math.max(0,d/900));g.style.setProperty('--p',p.toFixed(3))};addEventListener('scroll',u,{passive:true});if(window.__lenis)window.__lenis.on('scroll',u);u()})();</script>
 </body>
 </html>
