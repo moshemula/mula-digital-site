@@ -4,6 +4,9 @@ declare(strict_types=1);
 define('DB_DIR', getenv('MULACRM_DIR') ?: '/home/muladigi/crm-data');
 const DB_FILE = DB_DIR . '/crm.sqlite';
 const ALLOWED_ORIGINS = ['https://muladigital.co.il', 'https://www.muladigital.co.il'];
+// Google sign-in settings live in DB_DIR/config.json: {"google_client_id":"...","owner_emails":["..."]}
+function cfg(): array { static $c; if ($c === null) { $f = DB_DIR . '/config.json'; $c = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : []; } return $c; }
+function google_id(): string { return (string)(cfg()['google_client_id'] ?? ''); }
 
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
@@ -98,12 +101,13 @@ session();
 // ---------- first-time setup: the first person to set up becomes the owner ----------
 if ($action === 'status') {
   $n = (int)db()->query('SELECT COUNT(*) FROM users')->fetchColumn();
-  out(['setup' => $n === 0, 'logged' => !empty($_SESSION['uid'])]);
+  out(['setup' => $n === 0, 'logged' => !empty($_SESSION['uid']), 'google' => google_id() ?: null]);
 }
 if ($action === 'setup') {
   csrf();
   $pdo = db();
   if ((int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn() > 0) out(['error' => 'done'], 409);
+  if (google_id()) out(['error' => 'google_only'], 403);
   $b = body(); $email = trim((string)($b['email'] ?? '')); $pass = (string)($b['password'] ?? '');
   if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($pass) < 10) out(['error' => 'weak'], 400);
   $uid = uuid(); $ws = uuid();
@@ -129,6 +133,35 @@ if ($action === 'login') {
     out(['error' => 'bad'], 401);
   }
   session_regenerate_id(true); $_SESSION['uid'] = $u['id'];
+  out(['ok' => true]);
+}
+// ---------- sign in with Google: only listed owner emails, or emails that already have a user ----------
+if ($action === 'google') {
+  csrf();
+  $cid = google_id(); if (!$cid) out(['error' => 'off'], 400);
+  $tok = (string)(body()['credential'] ?? '');
+  if ($tok === '' || strlen($tok) > 4096) out(['error' => 'bad'], 400);
+  $ch = curl_init('https://oauth2.googleapis.com/tokeninfo?id_token=' . urlencode($tok));
+  curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8]);
+  $raw = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+  $t = $code === 200 ? json_decode((string)$raw, true) : null;
+  if (!is_array($t) || ($t['aud'] ?? '') !== $cid || !in_array($t['iss'] ?? '', ['accounts.google.com', 'https://accounts.google.com'], true)
+      || ($t['email_verified'] ?? '') !== 'true' || (int)($t['exp'] ?? 0) < time()) out(['error' => 'bad'], 401);
+  $email = strtolower((string)$t['email']);
+  $owners = array_map('strtolower', cfg()['owner_emails'] ?? []);
+  $pdo = db();
+  $q = $pdo->prepare('SELECT id FROM users WHERE email=?'); $q->execute([$email]); $uid = $q->fetchColumn();
+  if (!$uid) {
+    if (!in_array($email, $owners, true)) out(['error' => 'not_allowed'], 403);
+    $uid = uuid();
+    $pdo->beginTransaction();
+    $pdo->prepare('INSERT INTO users(id,email,name,pass,created_at) VALUES(?,?,?,?,?)')->execute([$uid, $email, (string)($t['name'] ?? ''), password_hash(bin2hex(random_bytes(24)), PASSWORD_DEFAULT), now()]);
+    $ws = $pdo->query('SELECT id FROM workspaces LIMIT 1')->fetchColumn();
+    if (!$ws) { $ws = uuid(); $pdo->prepare('INSERT INTO workspaces(id,name,intake_key,created_at) VALUES(?,?,?,?)')->execute([$ws, 'מולה דיגיטל', bin2hex(random_bytes(18)), now()]); }
+    $pdo->prepare("INSERT INTO members(workspace_id,user_id,role) VALUES(?,?,'owner')")->execute([$ws, $uid]);
+    $pdo->commit();
+  }
+  session_regenerate_id(true); $_SESSION['uid'] = $uid;
   out(['ok' => true]);
 }
 if ($action === 'logout') { csrf(); $_SESSION = []; session_destroy(); out(['ok' => true]); }
