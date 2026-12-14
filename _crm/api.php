@@ -107,8 +107,9 @@ if ($action === 'setup') {
   csrf();
   $pdo = db();
   if ((int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn() > 0) out(['error' => 'done'], 409);
-  if (google_id()) out(['error' => 'google_only'], 403);
   $b = body(); $email = trim((string)($b['email'] ?? '')); $pass = (string)($b['password'] ?? '');
+  // Once Google sign-in is configured, only the listed owner emails may create the first user.
+  if (google_id() && !in_array(strtolower($email), array_map('strtolower', cfg()['owner_emails'] ?? []), true)) out(['error' => 'not_allowed'], 403);
   if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($pass) < 10) out(['error' => 'weak'], 400);
   $uid = uuid(); $ws = uuid();
   $pdo->beginTransaction();
@@ -170,6 +171,13 @@ if ($action === 'logout') { csrf(); $_SESSION = []; session_destroy(); out(['ok'
 $me = me(); session_write_close();
 $ws = $me['workspace_id']; $owner = $me['role'] === 'owner';
 
+if ($action === 'password') {
+  csrf();
+  $p = (string)(body()['password'] ?? '');
+  if (mb_strlen($p) < 10) out(['error' => 'weak'], 400);
+  db()->prepare('UPDATE users SET pass=? WHERE id=?')->execute([password_hash($p, PASSWORD_DEFAULT), $me['uid']]);
+  out(['ok' => true]);
+}
 if ($action === 'load') {
   $res = ['me' => ['name' => $me['name'], 'email' => $me['email'], 'role' => $me['role']]];
   foreach (['contacts', 'deals', 'tasks', 'events'] as $t) {
