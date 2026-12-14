@@ -1,0 +1,186 @@
+<?php
+// Mula CRM API. Data lives in SQLite outside the web root.
+declare(strict_types=1);
+define('DB_DIR', getenv('MULACRM_DIR') ?: '/home/muladigi/crm-data');
+const DB_FILE = DB_DIR . '/crm.sqlite';
+const ALLOWED_ORIGINS = ['https://muladigital.co.il', 'https://www.muladigital.co.il'];
+
+ini_set('display_errors', '0');
+header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+header('Cache-Control: no-store');
+
+function out($d, int $code = 200): never { http_response_code($code); echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
+function body(): array { $b = json_decode(file_get_contents('php://input') ?: '[]', true); return is_array($b) ? $b : []; }
+function now(): string { return gmdate('Y-m-d\TH:i:s\Z'); }
+function uuid(): string { $d = random_bytes(16); $d[6] = chr(ord($d[6]) & 0x0f | 0x40); $d[8] = chr(ord($d[8]) & 0x3f | 0x80); return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($d), 4)); }
+
+function db(): PDO {
+  static $pdo;
+  if ($pdo) return $pdo;
+  if (!is_dir(DB_DIR)) { mkdir(DB_DIR, 0700, true); file_put_contents(DB_DIR . '/.htaccess', "Require all denied\n"); }
+  $pdo = new PDO('sqlite:' . DB_FILE, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+  $pdo->exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=4000;');
+  $pdo->exec(<<<SQL
+  CREATE TABLE IF NOT EXISTS workspaces (id TEXT PRIMARY KEY, name TEXT NOT NULL, intake_key TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE COLLATE NOCASE, name TEXT DEFAULT '', pass TEXT NOT NULL, created_at TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS members (workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, role TEXT NOT NULL DEFAULT 'member', PRIMARY KEY (workspace_id, user_id));
+  CREATE TABLE IF NOT EXISTS contacts (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, biz TEXT NOT NULL, name TEXT DEFAULT '', phone TEXT DEFAULT '', phone_digits TEXT DEFAULT '', email TEXT DEFAULT '', city TEXT DEFAULT '', industry TEXT DEFAULT '', source TEXT DEFAULT '', type TEXT DEFAULT 'ליד', owner_id TEXT, created_at TEXT NOT NULL);
+  CREATE INDEX IF NOT EXISTS ix_c_phone ON contacts(workspace_id, phone_digits);
+  CREATE TABLE IF NOT EXISTS deals (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, contact_id TEXT NOT NULL REFERENCES contacts(id) ON DELETE CASCADE, stage INTEGER NOT NULL DEFAULT 0, service TEXT DEFAULT '', value INTEGER DEFAULT 0, next_step TEXT DEFAULT '', next_date TEXT, loss_reason TEXT DEFAULT '', owner_id TEXT, created_at TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS tasks (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, contact_id TEXT REFERENCES contacts(id) ON DELETE CASCADE, title TEXT NOT NULL, note TEXT DEFAULT '', due_date TEXT NOT NULL, due_time TEXT DEFAULT '', done INTEGER DEFAULT 0, owner_id TEXT, created_at TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, contact_id TEXT REFERENCES contacts(id) ON DELETE CASCADE, kind TEXT DEFAULT 'note', text TEXT NOT NULL, data TEXT DEFAULT '{}', created_by TEXT, created_at TEXT NOT NULL);
+  CREATE INDEX IF NOT EXISTS ix_e_ws ON events(workspace_id, created_at);
+  CREATE TABLE IF NOT EXISTS login_attempts (ip TEXT NOT NULL, at INTEGER NOT NULL);
+  SQL);
+  return $pdo;
+}
+
+// Columns the client may write, per table.
+const COLS = [
+  'contacts' => ['biz', 'name', 'phone', 'email', 'city', 'industry', 'source', 'type'],
+  'deals' => ['contact_id', 'stage', 'service', 'value', 'next_step', 'next_date', 'loss_reason'],
+  'tasks' => ['contact_id', 'title', 'note', 'due_date', 'due_time', 'done'],
+  'events' => ['contact_id', 'text', 'kind'],
+];
+
+function session(): void {
+  session_name('mulacrm');
+  session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 30, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off', 'httponly' => true, 'samesite' => 'Strict']);
+  session_start();
+}
+function me(): array {
+  if (empty($_SESSION['uid'])) out(['error' => 'auth'], 401);
+  $m = db()->prepare('SELECT m.workspace_id, m.role, u.name, u.email FROM members m JOIN users u ON u.id=m.user_id WHERE m.user_id=? LIMIT 1');
+  $m->execute([$_SESSION['uid']]);
+  $r = $m->fetch();
+  if (!$r) out(['error' => 'auth'], 401);
+  return $r + ['uid' => $_SESSION['uid']];
+}
+function csrf(): void { if (($_SERVER['HTTP_X_MULA'] ?? '') !== '1') out(['error' => 'csrf'], 403); }
+
+$action = $_GET['a'] ?? '';
+
+// ---------- public lead intake (site forms, Make) ----------
+if ($action === 'intake') {
+  $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+  if (in_array($origin, ALLOWED_ORIGINS, true)) { header("Access-Control-Allow-Origin: $origin"); header('Vary: Origin'); }
+  if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { header('Access-Control-Allow-Methods: POST'); header('Access-Control-Allow-Headers: content-type'); out(['ok' => true]); }
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(['error' => 'method'], 405);
+  $ws = db()->prepare('SELECT id FROM workspaces WHERE intake_key=?');
+  $ws->execute([$_GET['key'] ?? '']);
+  $wsid = $ws->fetchColumn();
+  if (!$wsid) out(['error' => 'key'], 401);
+  $b = str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'json') ? body() : $_POST;
+  $s = fn($k, $n = 200) => mb_substr(trim((string)($b[$k] ?? '')), 0, $n);
+  if ($s('_honey') !== '') out(['ok' => true]);
+  $phone = $s('phone', 30); $digits = preg_replace('/\D/', '', $phone);
+  $source = $s('source', 40) ?: 'טופס באתר'; $service = $s('service', 80);
+  $pdo = db(); $pdo->beginTransaction();
+  $cid = null;
+  if (strlen($digits) >= 9) { $q = $pdo->prepare('SELECT id FROM contacts WHERE workspace_id=? AND phone_digits=? LIMIT 1'); $q->execute([$wsid, $digits]); $cid = $q->fetchColumn() ?: null; }
+  $isNew = !$cid;
+  if ($isNew) {
+    $cid = uuid();
+    $pdo->prepare('INSERT INTO contacts(id,workspace_id,biz,name,phone,phone_digits,email,city,source,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)')
+      ->execute([$cid, $wsid, $s('biz') ?: ($s('name') ?: 'ליד ללא שם'), $s('name'), $phone, $digits, $s('email'), $s('city', 60), $source, now()]);
+  }
+  $pdo->prepare('INSERT INTO deals(id,workspace_id,contact_id,stage,service,value,next_step,next_date,created_at) VALUES(?,?,?,0,?,?,?,?,?)')
+    ->execute([uuid(), $wsid, $cid, $service, (int)preg_replace('/\D/', '', $s('value')), 'להתקשר ולהציג את עצמי', date('Y-m-d'), now()]);
+  $pdo->prepare('INSERT INTO events(id,workspace_id,contact_id,kind,text,data,created_at) VALUES(?,?,?,?,?,?,?)')
+    ->execute([uuid(), $wsid, $cid, 'lead_in', 'ליד נכנס מ' . $source . ($service ? ': ' . $service : '') . ($isNew ? '' : ' (לקוח קיים)'), json_encode(['page' => $s('page', 500), 'message' => $s('message', 2000)], JSON_UNESCAPED_UNICODE), now()]);
+  $pdo->commit();
+  out(['ok' => true, 'new' => $isNew]);
+}
+
+session();
+
+// ---------- first-time setup: the first person to set up becomes the owner ----------
+if ($action === 'status') {
+  $n = (int)db()->query('SELECT COUNT(*) FROM users')->fetchColumn();
+  out(['setup' => $n === 0, 'logged' => !empty($_SESSION['uid'])]);
+}
+if ($action === 'setup') {
+  csrf();
+  $pdo = db();
+  if ((int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn() > 0) out(['error' => 'done'], 409);
+  $b = body(); $email = trim((string)($b['email'] ?? '')); $pass = (string)($b['password'] ?? '');
+  if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($pass) < 10) out(['error' => 'weak'], 400);
+  $uid = uuid(); $ws = uuid();
+  $pdo->beginTransaction();
+  $pdo->prepare('INSERT INTO users(id,email,name,pass,created_at) VALUES(?,?,?,?,?)')->execute([$uid, $email, trim((string)($b['name'] ?? '')), password_hash($pass, PASSWORD_DEFAULT), now()]);
+  $pdo->prepare('INSERT INTO workspaces(id,name,intake_key,created_at) VALUES(?,?,?,?)')->execute([$ws, 'מולה דיגיטל', bin2hex(random_bytes(18)), now()]);
+  $pdo->prepare("INSERT INTO members(workspace_id,user_id,role) VALUES(?,?,'owner')")->execute([$ws, $uid]);
+  $pdo->commit();
+  session_regenerate_id(true); $_SESSION['uid'] = $uid;
+  out(['ok' => true]);
+}
+if ($action === 'login') {
+  csrf();
+  $pdo = db(); $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+  $pdo->prepare('DELETE FROM login_attempts WHERE at < ?')->execute([time() - 900]);
+  $c = $pdo->prepare('SELECT COUNT(*) FROM login_attempts WHERE ip=?'); $c->execute([$ip]);
+  if ((int)$c->fetchColumn() >= 8) out(['error' => 'locked'], 429);
+  $b = body();
+  $q = $pdo->prepare('SELECT id, pass FROM users WHERE email=?'); $q->execute([trim((string)($b['email'] ?? ''))]);
+  $u = $q->fetch();
+  if (!$u || !password_verify((string)($b['password'] ?? ''), $u['pass'])) {
+    $pdo->prepare('INSERT INTO login_attempts(ip,at) VALUES(?,?)')->execute([$ip, time()]);
+    out(['error' => 'bad'], 401);
+  }
+  session_regenerate_id(true); $_SESSION['uid'] = $u['id'];
+  out(['ok' => true]);
+}
+if ($action === 'logout') { csrf(); $_SESSION = []; session_destroy(); out(['ok' => true]); }
+
+// ---------- signed-in actions ----------
+$me = me(); session_write_close();
+$ws = $me['workspace_id']; $owner = $me['role'] === 'owner';
+
+if ($action === 'load') {
+  $res = ['me' => ['name' => $me['name'], 'email' => $me['email'], 'role' => $me['role']]];
+  foreach (['contacts', 'deals', 'tasks', 'events'] as $t) {
+    $sql = "SELECT * FROM $t WHERE workspace_id=?" . ($owner || $t === 'events' ? '' : ' AND owner_id=?') . ' ORDER BY created_at';
+    $q = db()->prepare($sql); $q->execute($owner || $t === 'events' ? [$ws] : [$ws, $me['uid']]);
+    $res[$t] = $q->fetchAll();
+  }
+  if ($owner) { $k = db()->prepare('SELECT intake_key FROM workspaces WHERE id=?'); $k->execute([$ws]); $res['intake_key'] = $k->fetchColumn(); }
+  out($res);
+}
+
+if ($action === 'sync') {
+  csrf();
+  $b = body(); $pdo = db(); $pdo->beginTransaction();
+  try {
+    foreach (COLS as $t => $cols) {
+      foreach (($b[$t]['up'] ?? []) as $row) {
+        if (!is_array($row) || !preg_match('/^[\w-]{6,40}$/', (string)($row['id'] ?? ''))) continue;
+        $vals = [];
+        foreach ($cols as $c) $vals[$c] = $row[$c] ?? null;
+        if ($t === 'contacts') { $vals['biz'] = trim((string)$vals['biz']) ?: 'ללא שם'; $vals['phone_digits'] = preg_replace('/\D/', '', (string)$vals['phone']); }
+        if ($t === 'tasks') $vals['done'] = $vals['done'] ? 1 : 0;
+        $ex = $pdo->prepare("SELECT workspace_id FROM $t WHERE id=?"); $ex->execute([$row['id']]); $wsOf = $ex->fetchColumn();
+        if ($wsOf !== false && $wsOf !== $ws) continue; // never touch another workspace
+        if ($wsOf === false) {
+          $all = $vals + ['id' => $row['id'], 'workspace_id' => $ws, 'created_at' => now()];
+          if ($t === 'events') $all['created_by'] = $me['uid']; else $all['owner_id'] = $me['uid'];
+          $k = array_keys($all);
+          $pdo->prepare("INSERT INTO $t(" . implode(',', $k) . ') VALUES(' . implode(',', array_fill(0, count($k), '?')) . ')')->execute(array_values($all));
+        } elseif ($t !== 'events') {
+          $set = implode(',', array_map(fn($c) => "$c=?", array_keys($vals)));
+          $pdo->prepare("UPDATE $t SET $set WHERE id=? AND workspace_id=?" . ($owner ? '' : ' AND owner_id=?'))
+            ->execute(array_merge(array_values($vals), [$row['id'], $ws], $owner ? [] : [$me['uid']]));
+        }
+      }
+      $del = array_values(array_filter($b[$t]['del'] ?? [], fn($id) => is_string($id) && preg_match('/^[\w-]{6,40}$/', $id)));
+      if ($del && ($owner || $t !== 'events')) {
+        $pdo->prepare("DELETE FROM $t WHERE workspace_id=? AND id IN (" . implode(',', array_fill(0, count($del), '?')) . ')' . ($owner ? '' : ' AND owner_id=?'))
+          ->execute(array_merge([$ws], $del, $owner ? [] : [$me['uid']]));
+      }
+    }
+    $pdo->commit();
+  } catch (Throwable $e) { $pdo->rollBack(); error_log('mulacrm sync: ' . $e->getMessage()); out(['error' => 'save'], 500); }
+  out(['ok' => true]);
+}
+
+out(['error' => 'unknown'], 404);
