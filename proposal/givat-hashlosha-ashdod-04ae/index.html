@@ -410,6 +410,11 @@ body,main,section,header,div,p,h1,h2,h3,li,span,label{text-align:right}
   .mini-calc{padding:20px 18px}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.combo-banner{animation:none}}
+
+/* v3 compact */
+.metrics li{flex-direction:row;align-items:center;padding:14px 16px;gap:12px}
+.metrics b{font-size:15px}
+@media (max-width:480px){.metrics{grid-template-columns:1fr 1fr}.metrics li{padding:12px}.metrics .mi{width:32px;height:32px}.strip li{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px}.strip .st-n{margin:0}.strip span:last-child{flex-basis:100%}}
 </style>
 </head>
 <body dir="rtl">
@@ -451,15 +456,14 @@ body,main,section,header,div,p,h1,h2,h3,li,span,label{text-align:right}
       </div>
 
       <ol class="strip" aria-label="מה קרה סביב השקת הסניף">
-        <li><span class="st-n">1</span><b>כ-<bdi class="num">21,000</bdi> ₪ בעיתונות</b><span>שבועיים של פרסום סביב השקת הסניף</span></li>
-        <li><span class="st-n">2</span><b>תנועה יפה בסניף</b><span>הפרסום הביא לקוחות לאולם התצוגה</span></li>
-        <li class="down"><span class="st-n">3</span><b>הפרסום נגמר, התנועה ירדה</b><span>וזה בדיוק מה שאנחנו באים לפתור</span></li>
+        <li><span class="st-n">1</span><b>כ-<bdi class="num">21,000</bdi> ₪ בעיתונות</b><span>שבועיים סביב ההשקה</span></li>
+        <li><span class="st-n">2</span><b>תנועה יפה בסניף</b><span>לקוחות הגיעו לאולם התצוגה</span></li>
+        <li class="down"><span class="st-n">3</span><b>הפרסום נגמר, התנועה ירדה</b><span>את זה אנחנו באים לפתור</span></li>
       </ol>
 
       <div class="goal">
         <span class="kicker">המטרה</span>
-        <p class="goal-main">תנועה שוטפת של לקוחות פוטנציאליים לאולם התצוגה באשדוד, ויותר הזדמנויות מכירה בסניף.</p>
-        <p class="goal-sub">לא קמפיין לעוקבים או לחשיפות. כל הפעילות בנויה כדי שלקוחות יגיעו פיזית לסניף.</p>
+        <p class="goal-main">תנועה שוטפת של לקוחות לאולם התצוגה. לא עוקבים, לא חשיפות. לקוחות שמגיעים לסניף.</p>
       </div>
     </div>
   </section>
@@ -469,56 +473,47 @@ body,main,section,header,div,p,h1,h2,h3,li,span,label{text-align:right}
     <div class="wrap">
       <div class="ch-head">
         <span class="ch-num">02</span>
-        <div><h2>מה כלול בהצעה</h2><p>שלושה רכיבים. כל אחד עם המחיר שלו.</p></div>
+        <div><h2>מה כלול בהצעה</h2><p>שלושה רכיבים, כל אחד עם המחיר שלו.</p></div>
       </div>
 
       <div class="svcs">
         <article class="svc">
           <header class="svc-top"><h3>ניהול קמפיינים בפייסבוק ובאינסטגרם</h3><span class="svc-price"><bdi class="num">3,500</bdi> ₪ <small>לחודש</small></span></header>
           <ul class="ticks">
-            <li>איתור קהלים רלוונטיים לרכישת ריהוט באשדוד ובסביבה.</li>
-            <li>חשיפת אולם התצוגה, הקולקציות והמוצרים.</li>
-            <li>קידום מבצעים והטבות המעודדים הגעה לסניף.</li>
-            <li>יצירת ביקוש בקרב לקוחות פוטנציאליים.</li>
-            <li>פרסום חוזר לקהלים שהביעו עניין.</li>
-            <li>ניהול ואופטימיזציה שוטפת.</li>
+            <li>קהלים שמחפשים ריהוט באשדוד והסביבה.</li>
+            <li>חשיפת אולם התצוגה, הקולקציות והמבצעים.</li>
+            <li>פרסום חוזר למי שהביע עניין.</li>
           </ul>
-          <p class="benefit">אנשים באשדוד והסביבה רואים את הסניף ואת המבצעים, ומקבלים סיבה טובה להגיע.</p>
+          <p class="benefit">יוצרים ביקוש ונותנים ללקוח סיבה להגיע.</p>
         </article>
 
         <article class="svc">
           <header class="svc-top"><h3>ניהול קמפיינים בגוגל</h3><span class="svc-price"><bdi class="num">2,500</bdi> ₪ <small>לחודש</small></span></header>
           <ul class="ticks">
-            <li>הגעה ללקוחות שמחפשים באופן אקטיבי ריהוט וחנויות רהיטים.</li>
-            <li>מיקוד גיאוגרפי באשדוד ובסביבה.</li>
-            <li>פרסום מקומי בשילוב גוגל מפות, בהתאם לאפשרויות הזמינות.</li>
-            <li>עידוד שיחות טלפון ובקשות ניווט לסניף.</li>
-            <li>ניהול ואופטימיזציה שוטפת.</li>
+            <li>מי שמחפש עכשיו ריהוט וחנויות רהיטים.</li>
+            <li>מיקוד באשדוד והסביבה, כולל גוגל מפות.</li>
+            <li>עידוד שיחות ובקשות ניווט לסניף.</li>
           </ul>
-          <p class="benefit">הסניף מופיע בדיוק כשמישהו באזור מחפש רהיטים, ומשם מגיעה שיחה או ניווט לאולם התצוגה.</p>
+          <p class="benefit">תופסים את הלקוח ברגע שהוא מחפש.</p>
         </article>
 
         <div class="combo-banner">
           <div>
             <span class="badge">מומלץ</span>
             <h3>חבילה משולבת: פייסבוק, אינסטגרם וגוגל</h3>
-            <p>מחיר בנפרד <s><bdi class="num">6,000</bdi> ₪</s> · חיסכון של <bdi class="num">1,000</bdi> ₪ בכל חודש</p>
+            <p>במקום <s><bdi class="num">6,000</bdi> ₪</s>. חיסכון של <bdi class="num">1,000</bdi> ₪ בחודש.</p>
           </div>
           <span class="combo-price"><bdi class="num">5,000</bdi> ₪ <small>לחודש</small></span>
         </div>
 
         <article class="svc full">
           <header class="svc-top"><h3>יצירת תוכן שיווקי מצולם</h3><span class="svc-price"><bdi class="num">4,000</bdi> ₪ <small>חד-פעמי</small></span></header>
-          <p class="svc-desc">יום צילום מקצועי באולם התצוגה באשדוד, כדי ליצור תכנים שיעודדו לקוחות להגיע לסניף.</p>
           <ul class="ticks two">
-            <li>גיבוש רעיונות וקונספט שיווקי.</li>
-            <li>צילום מקצועי בסניף.</li>
-            <li>הצגת מוצרים, קולקציות ומבצעים.</li>
-            <li>הפקת כ-8 סרטונים שיווקיים.</li>
-            <li>עריכה מקצועית, תמלול וכתוביות.</li>
-            <li>התאמת הסרטונים לקמפיינים ברשתות החברתיות.</li>
+            <li>יום צילום מקצועי באולם התצוגה.</li>
+            <li>כ-8 סרטונים מוכנים לקמפיינים.</li>
+            <li>קונספט, עריכה, תמלול וכתוביות.</li>
+            <li>מוצרים, קולקציות ומבצעים.</li>
           </ul>
-          <p class="benefit">הקמפיינים רצים עם חומר אמיתי מהסניף, שמראה ללקוח מה מחכה לו באולם התצוגה.</p>
         </article>
       </div>
     </div>
@@ -534,25 +529,11 @@ body,main,section,header,div,p,h1,h2,h3,li,span,label{text-align:right}
 
       <div class="ptable">
         <div class="pt-row"><span>ניהול חודשי משולב</span><b><bdi class="num">5,000</bdi> ₪</b></div>
-        <div class="pt-row"><span>תקציב פרסום חודשי<small>פייסבוק ואינסטגרם <bdi class="num">4,000-6,000</bdi> ₪ · גוגל <bdi class="num">2,000-4,000</bdi> ₪</small></span><b><bdi class="num">6,000-10,000</bdi> ₪</b></div>
+        <div class="pt-row"><span>תקציב פרסום חודשי<small>משולם ישירות לפלטפורמות, לא כלול בדמי הניהול</small></span><b><bdi class="num">6,000-10,000</bdi> ₪</b></div>
         <div class="pt-row sum-row"><span>סה"כ השקעה חודשית</span><b><bdi class="num">11,000-15,000</bdi> ₪</b></div>
-        <div class="pt-row"><span>יום צילום והפקת סרטונים<small>חד-פעמי</small></span><b><bdi class="num">4,000</bdi> ₪</b></div>
-        <div class="pt-row grand"><span>השקעה בחודש הראשון כולל צילום</span><b><bdi class="num">15,000-19,000</bdi> ₪</b></div>
+        <div class="pt-row"><span>יום צילום וסרטונים<small>חד-פעמי</small></span><b><bdi class="num">4,000</bdi> ₪</b></div>
+        <div class="pt-row grand"><span>חודש ראשון כולל צילום</span><b><bdi class="num">15,000-19,000</bdi> ₪</b></div>
       </div>
-
-      <div class="mini-calc">
-        <label for="media">רוצה סכום מדויק? בחר תקציב פרסום: <output id="mediaOut" class="num">6,000 ₪</output></label>
-        <input type="range" id="media" min="6000" max="10000" step="500" value="6000">
-        <div class="mc-res" aria-live="polite">
-          <div><span>חודשי</span><strong id="rMonthly" class="num">11,000 ₪</strong></div>
-          <div><span>חודש ראשון כולל צילום</span><strong id="rFirst" class="num">15,000 ₪</strong></div>
-        </div>
-      </div>
-
-      <ul class="notes">
-        <li>תקציב הפרסום משולם ישירות לפלטפורמות הפרסום ואינו כלול בדמי הניהול.</li>
-        <li>חלוקת התקציב בין הפלטפורמות תתבצע בהתאם לביצועים בפועל.</li>
-      </ul>
     </div>
   </section>
 
@@ -561,16 +542,15 @@ body,main,section,header,div,p,h1,h2,h3,li,span,label{text-align:right}
     <div class="wrap">
       <div class="ch-head">
         <span class="ch-num">04</span>
-        <div><h2>איך נמדוד הצלחה</h2><p>לא לייקים ולא חשיפות. מה שקורה בסניף.</p></div>
+        <div><h2>איך נמדוד הצלחה</h2><p>לפי מה שקורה בסניף, בשיתוף צוות המכירות.</p></div>
       </div>
       <ul class="metrics">
-        <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M10 21v-6h4v6"/></svg></span><b>הגעת לקוחות פוטנציאליים לסניף</b></li>
-        <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>בקשות ניווט לאולם התצוגה</b></li>
-        <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><b>שיחות טלפון ופניות וואטסאפ</b></li>
-        <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/><path d="m9 13 2 2 4-4"/></svg></span><b>עסקאות שמקורן בפעילות הפרסום</b></li>
-        <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>מחזור המכירות ביחס להשקעה השיווקית</b></li>
+        <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M10 21v-6h4v6"/></svg></span><b>הגעה לסניף</b></li>
+        <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>בקשות ניווט</b></li>
+        <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><b>שיחות והודעות</b></li>
+        <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/><path d="m9 13 2 2 4-4"/></svg></span><b>עסקאות מהפרסום</b></li>
+        <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>מכירות מול השקעה</b></li>
       </ul>
-      <p class="note">מדידת ההגעה והמכירות תתבצע בשיתוף צוות המכירות בסניף.</p>
     </div>
   </section>
 
@@ -625,17 +605,9 @@ body,main,section,header,div,p,h1,h2,h3,li,span,label{text-align:right}
   window.addEventListener('resize',function(){size();seed();if(reduce)draw();});
 })();
 
-(function(){
-  var r=document.getElementById('media');if(!r)return;
-  function f(n){return n.toLocaleString('en-US')+' ₪';}
-  function up(){var b=+r.value;document.getElementById('mediaOut').textContent=f(b);
-    document.getElementById('rMonthly').textContent=f(5000+b);
-    document.getElementById('rFirst').textContent=f(5000+b+4000);}
-  r.addEventListener('input',up);up();
-})();
 
 (function(){
-  var els=document.querySelectorAll('.strip li,.goal,.svc,.combo-banner,.ptable,.mini-calc,.metrics li');
+  var els=document.querySelectorAll('.strip li,.goal,.svc,.combo-banner,.ptable,.metrics li');
   if(!('IntersectionObserver' in window))return;
   els.forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=(i%3)*80+'ms';});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
