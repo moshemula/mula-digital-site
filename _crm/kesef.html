@@ -58,6 +58,7 @@ tr:last-child td{border-bottom:0}
 .cmp .l{font-size:13px;color:var(--mut)}
 .cmp .v{font-size:24px;font-weight:800;margin-top:4px}
 .note{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.6}
+.settled{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}.settled summary{cursor:pointer;color:var(--ink);font-weight:500}.settled table{margin-top:10px;background:#fff;border-radius:10px}
 .empty{color:var(--mut);padding:24px 0;text-align:center}
 .state{max-width:520px;margin:120px auto;text-align:center;font-size:17px}
 .state a{color:var(--p);font-weight:700}
@@ -67,7 +68,7 @@ tr:last-child td{border-bottom:0}
 :focus-visible{outline:3px solid #7A2BD466;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}.sk{animation:none}}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
-@media(max-width:640px){.hero{margin:0;border-radius:0 0 24px 24px;padding:18px 16px 92px}h1{font-size:26px}.wrap{padding:0 12px;margin-top:-72px}.kpis{gap:10px}.k{padding:14px 15px;border-radius:16px}.k .v{font-size:24px}.panel{padding:16px;border-radius:18px}.hide-m{display:none}.chart{height:170px;gap:4px}.bar em{display:none}.foot{padding:20px 16px 32px}}
+@media(max-width:640px){td .lnk{display:block;margin:2px 0}td{padding:10px 4px}.hero{margin:0;border-radius:0 0 24px 24px;padding:18px 16px 92px}h1{font-size:26px}.wrap{padding:0 12px;margin-top:-72px}.kpis{gap:10px}.k{padding:14px 15px;border-radius:16px}.k .v{font-size:24px}.panel{padding:16px;border-radius:18px}.hide-m{display:none}.chart{height:170px;gap:4px}.bar em{display:none}.foot{padding:20px 16px 32px}}
 </style>
 </head>
 <body>
@@ -125,7 +126,11 @@ function render(){
   const paid=DOCS.filter(d=>PAID.includes(d.type)&&inP(d)).reduce((a,d)=>a+d.val,0);
   const cred=DOCS.filter(d=>CREDIT.includes(d.type)&&inP(d)).reduce((a,d)=>a+Math.abs(d.val),0);
   const income=paid-cred;
-  const open=DOCS.filter(d=>OPEN_TYPES.includes(d.type)&&d.closed===false).sort((a,b)=>day(a.date)-day(b.date));
+  // A payment request / proforma stays "open" in SUMIT unless the receipt was issued from it.
+  // Match each open doc to a later receipt of the same customer and amount (±1%), and treat it as paid.
+  const used=new Set(), settled=[];
+  const rawOpen=DOCS.filter(d=>OPEN_TYPES.includes(d.type)&&d.closed===false).sort((a,b)=>day(a.date)-day(b.date));
+  const open=rawOpen.filter(d=>{const m=DOCS.find(x=>PAID.includes(x.type)&&!used.has(x.id)&&x.cust===d.cust&&day(x.date)>=day(d.date)&&Math.abs(x.val-d.val)<=Math.max(1,d.val*0.01));if(m){used.add(m.id);settled.push({d,m});return false}return true});
   const openSum=open.reduce((a,d)=>a+d.val,0);
   const today=new Date();
   const age=d=>Math.floor((today-day(d.due||d.date))/864e5);
@@ -162,6 +167,7 @@ function render(){
   </div>
   <section class="panel" style="margin-top:16px">
     <div class="ph"><b>ממתין לתשלום</b><span>דרישות תשלום, חשבונות עסקה וחשבוניות מס שלא נסגרו</span></div>
+    ${settled.length?`<details class="settled"><summary>${settled.length} מסמכים שסאמיט עדיין מסמן כפתוחים, אבל יש להם קבלה תואמת (אותו לקוח, אותו סכום). לא נספרו כחוב.</summary><div style="overflow-x:auto"><table><tr><th>לקוח</th><th>מסמך פתוח</th><th>קבלה תואמת</th><th>סכום</th></tr>${settled.map(({d,m})=>`<tr><td>${esc(d.cust)}</td><td><span class="tag">${TYPES[d.type]||d.type}</span> #${d.no} · ${fmt(d.date)}</td><td><span class="ok">${TYPES[m.type]||m.type} #${m.no} · ${fmt(m.date)}</span></td><td class="num">${ils(d.val)}</td></tr>`).join('')}</table></div><p class="note">אם אחד מהם לא באמת שולם, כדאי לבדוק בסאמיט. כדי שייעלמו מסאמיט עצמו, סוגרים שם את הדרישה.</p></details>`:''}
     ${open.length?`<div style="overflow-x:auto"><table><tr><th>לקוח</th><th>מסמך</th><th class="hide-m">תאריך</th><th>ממתין</th><th>סכום</th><th></th></tr>${open.map(d=>{const a=age(d);return`<tr><td><b>${esc(d.cust)}</b></td><td><span class="tag">${TYPES[d.type]||d.type}</span> <span class="hide-m" style="color:var(--mut)">#${d.no}</span></td><td class="hide-m">${fmt(d.date)}</td><td class="${a>30?'late':''}">${a>0?a+' ימים':'היום'}</td><td class="num">${ils(d.val)}</td><td>${d.pdf?`<a class="lnk" href="${esc(d.pdf)}" target="_blank" rel="noopener">מסמך</a>`:''}${d.pay?`<a class="lnk" href="${esc(d.pay)}" target="_blank" rel="noopener">קישור לתשלום</a>`:''}</td></tr>`}).join('')}</table></div>`:'<div class="empty ok">אין מסמכים פתוחים. כל מה שיצא שולם.</div>'}
   </section>
   <div class="grid">
