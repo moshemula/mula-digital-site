@@ -49,6 +49,11 @@ const COLS = [
 ];
 
 function session(): void {
+  // Keep sessions for 30 days in our own folder, so the server's default 24-minute cleanup doesn't log users out.
+  $dir = DB_DIR . '/sessions';
+  if (!is_dir($dir)) mkdir($dir, 0700, true);
+  ini_set('session.save_path', $dir);
+  ini_set('session.gc_maxlifetime', (string)(60 * 60 * 24 * 30));
   session_name('mulacrm');
   session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 30, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off', 'httponly' => true, 'samesite' => 'Strict']);
   session_start();
