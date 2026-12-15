@@ -6,6 +6,7 @@ const DB_FILE = DB_DIR . '/crm.sqlite';
 const ALLOWED_ORIGINS = ['https://muladigital.co.il', 'https://www.muladigital.co.il'];
 // Google sign-in settings live in DB_DIR/config.json: {"google_client_id":"...","owner_emails":["..."]}
 function cfg(): array { static $c; if ($c === null) { $f = DB_DIR . '/config.json'; $c = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : []; } return $c; }
+function cfg_save(array $add): void { $f = DB_DIR . '/config.json'; $c = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : []; file_put_contents($f, json_encode($add + $c, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)); @chmod($f, 0600); }
 function google_id(): string { return (string)(cfg()['google_client_id'] ?? ''); }
 
 ini_set('display_errors', '0');
@@ -189,6 +190,29 @@ if ($action === 'password') {
   if (mb_strlen($p) < 10) out(['error' => 'weak'], 400);
   db()->prepare('UPDATE users SET pass=? WHERE id=?')->execute([password_hash($p, PASSWORD_DEFAULT), $me['uid']]);
   out(['ok' => true]);
+}
+// ---------- SUMIT (owner only). The API key is typed by the owner and stays on the server. ----------
+const SUMIT_PATHS = ['accounting/documents/list', 'accounting/documents/getdebtreport', 'accounting/documents/getdetails', 'accounting/documents/getdebt', 'accounting/customers/list', 'accounting/customers/get'];
+if ($action === 'sumit_status') { out(['connected' => !empty(cfg()['sumit_key']), 'company' => cfg()['sumit_company'] ?? null]); }
+if ($action === 'sumit_save') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403);
+  $b = body(); $cid = (int)preg_replace('/\D/', '', (string)($b['company_id'] ?? '')); $key = trim((string)($b['api_key'] ?? ''));
+  if (!$cid || strlen($key) < 10) out(['error' => 'bad'], 400);
+  cfg_save(['sumit_company' => $cid, 'sumit_key' => $key]);
+  out(['ok' => true]);
+}
+if ($action === 'sumit') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403);
+  $c = cfg(); if (empty($c['sumit_key'])) out(['error' => 'not_connected'], 400);
+  $b = body(); $path = trim((string)($b['path'] ?? ''), '/');
+  if (!in_array($path, SUMIT_PATHS, true)) out(['error' => 'path'], 400);
+  $payload = is_array($b['payload'] ?? null) ? $b['payload'] : [];
+  $payload['Credentials'] = ['CompanyID' => (int)$c['sumit_company'], 'APIKey' => $c['sumit_key']];
+  $ch = curl_init('https://api.sumit.co.il/' . $path . '/');
+  curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25, CURLOPT_POST => true, CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Accept: application/json'], CURLOPT_POSTFIELDS => json_encode($payload)]);
+  $raw = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+  if ($raw === false) out(['error' => 'network'], 502);
+  http_response_code($code === 200 ? 200 : 502); echo $raw; exit;
 }
 if ($action === 'load') {
   $res = ['me' => ['name' => $me['name'], 'email' => $me['email'], 'role' => $me['role']]];
