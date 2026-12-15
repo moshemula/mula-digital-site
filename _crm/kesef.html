@@ -126,12 +126,16 @@ function render(){
   const paid=DOCS.filter(d=>PAID.includes(d.type)&&inP(d)).reduce((a,d)=>a+d.val,0);
   const cred=DOCS.filter(d=>CREDIT.includes(d.type)&&inP(d)).reduce((a,d)=>a+Math.abs(d.val),0);
   const income=paid-cred;
-  // A payment request / proforma stays "open" in SUMIT unless the receipt was issued from it.
-  // Match each open doc to a later receipt of the same customer and amount (±1%), and treat it as paid.
-  const used=new Set(), settled=[];
+  // In SUMIT a payment request / invoice stays "open" unless the receipt was issued from it.
+  // Allocate this customer's later receipts (within 180 days, installments allowed) to open docs, oldest first.
+  const settled=[], rem={};
   const rawOpen=DOCS.filter(d=>OPEN_TYPES.includes(d.type)&&d.closed===false).sort((a,b)=>day(a.date)-day(b.date));
-  const open=rawOpen.filter(d=>{const m=DOCS.find(x=>PAID.includes(x.type)&&!used.has(x.id)&&x.cust===d.cust&&day(x.date)>=day(d.date)&&Math.abs(x.val-d.val)<=Math.max(1,d.val*0.01));if(m){used.add(m.id);settled.push({d,m});return false}return true});
-  const openSum=open.reduce((a,d)=>a+d.val,0);
+  const rc={};DOCS.filter(x=>PAID.includes(x.type)).sort((a,b)=>day(a.date)-day(b.date)).forEach(x=>{(rc[x.cust]=rc[x.cust]||[]).push({x,left:x.val})});
+  const open=rawOpen.filter(d=>{let need=d.val;const got=[];const lim=day(d.date).getTime()+180*864e5;
+    for(const r of (rc[d.cust]||[])){if(need<=0.5)break;const t=day(r.x.date).getTime();if(r.left<=0.5||t<day(d.date).getTime()||t>lim)continue;const take=Math.min(r.left,need);r.left-=take;need-=take;got.push(r.x)}
+    if(need<=Math.max(1,d.val*0.01)){settled.push({d,m:got});return false}
+    if(got.length)rem[d.id]=d.val-need;return true});
+  const openSum=open.reduce((a,d)=>a+d.val-(rem[d.id]||0),0);
   const today=new Date();
   const age=d=>Math.floor((today-day(d.due||d.date))/864e5);
   const overdue=open.filter(d=>age(d)>30);
@@ -167,8 +171,8 @@ function render(){
   </div>
   <section class="panel" style="margin-top:16px">
     <div class="ph"><b>ממתין לתשלום</b><span>דרישות תשלום, חשבונות עסקה וחשבוניות מס שלא נסגרו</span></div>
-    ${settled.length?`<details class="settled"><summary>${settled.length} מסמכים שסאמיט עדיין מסמן כפתוחים, אבל יש להם קבלה תואמת (אותו לקוח, אותו סכום). לא נספרו כחוב.</summary><div style="overflow-x:auto"><table><tr><th>לקוח</th><th>מסמך פתוח</th><th>קבלה תואמת</th><th>סכום</th></tr>${settled.map(({d,m})=>`<tr><td>${esc(d.cust)}</td><td><span class="tag">${TYPES[d.type]||d.type}</span> #${d.no} · ${fmt(d.date)}</td><td><span class="ok">${TYPES[m.type]||m.type} #${m.no} · ${fmt(m.date)}</span></td><td class="num">${ils(d.val)}</td></tr>`).join('')}</table></div><p class="note">אם אחד מהם לא באמת שולם, כדאי לבדוק בסאמיט. כדי שייעלמו מסאמיט עצמו, סוגרים שם את הדרישה.</p></details>`:''}
-    ${open.length?`<div style="overflow-x:auto"><table><tr><th>לקוח</th><th>מסמך</th><th class="hide-m">תאריך</th><th>ממתין</th><th>סכום</th><th></th></tr>${open.map(d=>{const a=age(d);return`<tr><td><b>${esc(d.cust)}</b></td><td><span class="tag">${TYPES[d.type]||d.type}</span> <span class="hide-m" style="color:var(--mut)">#${d.no}</span></td><td class="hide-m">${fmt(d.date)}</td><td class="${a>30?'late':''}">${a>0?a+' ימים':'היום'}</td><td class="num">${ils(d.val)}</td><td>${d.pdf?`<a class="lnk" href="${esc(d.pdf)}" target="_blank" rel="noopener">מסמך</a>`:''}${d.pay?`<a class="lnk" href="${esc(d.pay)}" target="_blank" rel="noopener">קישור לתשלום</a>`:''}</td></tr>`}).join('')}</table></div>`:'<div class="empty ok">אין מסמכים פתוחים. כל מה שיצא שולם.</div>'}
+    ${settled.length?`<details class="settled"><summary>${settled.length} מסמכים שסאמיט עדיין מסמן כפתוחים, אבל הקבלות של אותו לקוח מכסות אותם (גם בתשלומים). לא נספרו כחוב.</summary><div style="overflow-x:auto"><table><tr><th>לקוח</th><th>מסמך פתוח</th><th>קבלות שכיסו</th><th>סכום</th></tr>${settled.map(({d,m})=>`<tr><td>${esc(d.cust)}</td><td><span class="tag">${TYPES[d.type]||d.type}</span> #${d.no} · ${fmt(d.date)}</td><td><span class="ok">${m.map(x=>(TYPES[x.type]||x.type)+' #'+x.no+' · '+fmt(x.date)).join('<br>')}</span></td><td class="num">${ils(d.val)}</td></tr>`).join('')}</table></div><p class="note">אם אחד מהם לא באמת שולם, כדאי לבדוק בסאמיט. כדי שייעלמו מסאמיט עצמו, סוגרים שם את הדרישה.</p></details>`:''}
+    ${open.length?`<div style="overflow-x:auto"><table><tr><th>לקוח</th><th>מסמך</th><th class="hide-m">תאריך</th><th>ממתין</th><th>סכום</th><th></th></tr>${open.map(d=>{const a=age(d);return`<tr><td><b>${esc(d.cust)}</b></td><td><span class="tag">${TYPES[d.type]||d.type}</span> <span class="hide-m" style="color:var(--mut)">#${d.no}</span></td><td class="hide-m">${fmt(d.date)}</td><td class="${a>30?'late':''}">${a>0?a+' ימים':'היום'}</td><td class="num">${rem[d.id]?`${ils(d.val-rem[d.id])}<br><small style="color:var(--mut);font-weight:500">מתוך ${ils(d.val)}, שולם חלקית</small>`:ils(d.val)}</td><td>${d.pdf?`<a class="lnk" href="${esc(d.pdf)}" target="_blank" rel="noopener">מסמך</a>`:''}${d.pay?`<a class="lnk" href="${esc(d.pay)}" target="_blank" rel="noopener">קישור לתשלום</a>`:''}</td></tr>`}).join('')}</table></div>`:'<div class="empty ok">אין מסמכים פתוחים. כל מה שיצא שולם.</div>'}
   </section>
   <div class="grid">
     <section class="panel">
