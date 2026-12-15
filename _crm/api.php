@@ -36,14 +36,14 @@ function db(): PDO {
   CREATE INDEX IF NOT EXISTS ix_e_ws ON events(workspace_id, created_at);
   CREATE TABLE IF NOT EXISTS login_attempts (ip TEXT NOT NULL, at INTEGER NOT NULL);
   SQL);
-  foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
+  foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
   return $pdo;
 }
 
 // Columns the client may write, per table.
 const COLS = [
   'contacts' => ['biz', 'name', 'phone', 'email', 'city', 'industry', 'source', 'type'],
-  'deals' => ['contact_id', 'stage', 'service', 'value', 'next_step', 'next_date', 'loss_reason', 'link', 'details'],
+  'deals' => ['contact_id', 'stage', 'service', 'value', 'next_step', 'next_date', 'loss_reason', 'link', 'details', 'one_time', 'monthly'],
   'tasks' => ['contact_id', 'title', 'note', 'due_date', 'due_time', 'done'],
   'events' => ['contact_id', 'text', 'kind'],
 ];
