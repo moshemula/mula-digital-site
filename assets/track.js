@@ -86,8 +86,61 @@
     return p;
   }
 
+  /* מאיפה הגיע הגולש: נשמר בכניסה הראשונה מבחוץ (30 יום), כי בזמן שליחת הטופס ההפניה כבר פנימית */
+  var SRC_KEY = 'mula_src';
+  function detectSource() {
+    var q = new URLSearchParams(location.search);
+    var us = (q.get('utm_source') || '').toLowerCase(), um = (q.get('utm_medium') || '').toLowerCase();
+    var ref = document.referrer ? document.referrer.replace(/^https?:\/\//, '').split('/')[0].toLowerCase() : '';
+    if (ref.indexOf('muladigital.co.il') > -1) ref = '';
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid') || (us === 'google' && /cpc|paid|ppc/.test(um))) return 'גוגל ממומן';
+    if (q.get('fbclid') || /facebook|instagram|^fb$|^ig$|meta/.test(us)) return 'פייסבוק ואינסטגרם';
+    if (/chatgpt|openai/.test(us) || /chatgpt\.com|chat\.openai\.com/.test(ref)) return "צ'אט ג'יפיטי";
+    if (/perplexity|gemini|claude|copilot/.test(us) || /perplexity\.ai|gemini\.google|claude\.ai|copilot\.microsoft/.test(ref)) return 'בינה מלאכותית אחרת';
+    if (/linkedin/.test(us) || /linkedin\.com|lnkd\.in/.test(ref)) return 'לינקדאין';
+    if (/(^|\.)google\./.test(ref)) return 'גוגל אורגני';
+    if (/facebook\.com|instagram\.com|fb\.me|l\.facebook/.test(ref)) return 'פייסבוק ואינסטגרם';
+    if (/bing\.com|duckduckgo|yahoo/.test(ref)) return 'מנוע חיפוש אחר';
+    if (us) return us;
+    if (ref) return ref;
+    return '';
+  }
+  try {
+    var found = detectSource(), now = Date.now(), saved = JSON.parse(localStorage.getItem(SRC_KEY) || 'null');
+    if (found) localStorage.setItem(SRC_KEY, JSON.stringify({ s: found, t: now, p: location.pathname }));
+    else if (saved && now - saved.t > 30 * 864e5) localStorage.removeItem(SRC_KEY);
+  } catch (e) {}
+  function leadSource() {
+    try { var v = JSON.parse(localStorage.getItem(SRC_KEY) || 'null'); if (v && v.s) return v.s; } catch (e) {}
+    return 'ישיר לאתר';
+  }
+
+  /* כל ליד נכנס גם למערכת ניהול הלקוחות (crm.muladigital.co.il), במקביל למייל ולגיליון */
+  var CRM_ENDPOINT = 'https://crm.muladigital.co.il/api.php?a=intake';
+  function sendToCrm(p) {
+    try {
+      var g = function (k) { return p.get(k) || ''; };
+      var msg = g('message') || g('msg') || g('details') || '';
+      var extra = [];
+      p.forEach(function (v, k) { if (v && !/^_|^(name|full_name|phone|tel|email|service|message|msg|details|bot-field|page_url|page_title|referrer|utm|business|company|biz|city)$/.test(k)) extra.push(k + ': ' + v); });
+      var data = {
+        name: g('name') || g('full_name'), phone: g('phone') || g('tel'), email: g('email'),
+        biz: g('business') || g('company') || g('biz'), city: g('city'),
+        service: g('service') || g('_subject').replace(/ - Mula Digital$/, ''),
+        source: leadSource(), page: g('page_url'),
+        message: [msg, extra.join(' | '), g('utm') ? 'פרסום: ' + g('utm') : ''].filter(Boolean).join('\n'),
+        _honey: g('bot-field') || g('_honey')
+      };
+      return origFetch(CRM_ENDPOINT, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(function () {});
+    } catch (e) { return Promise.resolve(); }
+  }
+
   function sendLead(body) {
-    return origFetch(LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body: leadParams(body) });
+    var p = leadParams(body);
+    p.set('source', leadSource());
+    var crm = sendToCrm(p);
+    var mail = origFetch(LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body: p });
+    return Promise.all([mail, Promise.race([crm, new Promise(function (r) { setTimeout(r, 2500); })])]).then(function (r) { return r[0]; });
   }
 
   if (origFetch && LEAD_ENDPOINT.indexOf('https://') === 0) {
