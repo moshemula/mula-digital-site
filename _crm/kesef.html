@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>חדר בקרה כספי | מולה דיגיטל</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:linear-gradient(90deg,#7A2BD4,#C72C7C,#F2522A);--p:#7A2BD4;--m:#C72C7C;--o:#F2522A;--bg:#F4F2F7;--ink:#16121F;--mut:#8F8AA0;--line:#EEEAF4;--soft:#F8F6FB;--red:#DC2626;--green:#15803D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.hero{margin:16px 16px 0;border-radius:26px;background:radial-gradient(1200px 400px at 85% -20%,#F2522A66,transparent 60%),radial-gradient(900px 500px at 10% 0%,#7A2BD4,transparent 70%),linear-gradient(120deg,#5A1FA8,#C72C7C 60%,#F2522A);padding:26px 36px 110px;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.5px;font-size:14px;opacity:.95}
+.back{color:#fff;text-decoration:none;font-size:14px;background:#ffffff22;padding:8px 14px;border-radius:999px}
+h1{font-size:34px;font-weight:800;margin-top:22px}
+.sub{opacity:.88;margin-top:6px;font-size:15px}
+.pills{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.pill{border:0;background:#ffffff26;color:#fff;font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s}
+.pill.on{background:#fff;color:var(--p);font-weight:700}
+.wrap{padding:0 36px;margin-top:-80px;position:relative}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.k{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 20px 40px -18px #4a1a8a55,0 2px 6px #0000000d}
+.k .l{color:var(--mut);font-size:14px;font-weight:500}
+.k .v{font-size:32px;font-weight:800;margin-top:6px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.k .v.red{background:none;color:var(--red)}
+.k .s{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px}
+.panel{background:#fff;border-radius:22px;padding:22px;box-shadow:0 2px 6px #0000000a}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;gap:10px}
+.ph b{font-size:18px}
+.ph span{color:var(--mut);font-size:13px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:210px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.bar i{display:block;width:100%;max-width:38px;border-radius:10px 10px 4px 4px;background:var(--g);min-height:3px;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.bar.cur i{box-shadow:0 0 0 3px #7A2BD433}
+.bar small{font-size:11px;color:var(--mut)}
+.bar em{font-style:normal;font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:right;color:var(--mut);font-weight:500;font-size:12.5px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:11px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--p);font-weight:600;white-space:nowrap}
+.late{color:var(--red);font-weight:700}
+.ok{color:var(--green);font-weight:600}
+.num{font-weight:700;white-space:nowrap}
+.lnk{color:var(--p);font-weight:600;text-decoration:none;font-size:13px;margin-inline-start:8px;white-space:nowrap}
+.lnk:hover{text-decoration:underline}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+.row:last-child{border-bottom:0}
+.row .n{font-weight:600}
+.row .b{height:6px;border-radius:9px;background:var(--g);margin-top:6px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp div{background:var(--soft);border-radius:16px;padding:14px 16px}
+.cmp .l{font-size:13px;color:var(--mut)}
+.cmp .v{font-size:24px;font-weight:800;margin-top:4px}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.6}
+.empty{color:var(--mut);padding:24px 0;text-align:center}
+.state{max-width:520px;margin:120px auto;text-align:center;font-size:17px}
+.state a{color:var(--p);font-weight:700}
+.sk{height:16px;border-radius:8px;background:linear-gradient(90deg,#eee 0%,#f6f6f6 50%,#eee 100%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.foot{padding:26px 36px 40px;color:var(--mut);font-size:12.5px}
+:focus-visible{outline:3px solid #7A2BD466;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}.sk{animation:none}}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:640px){.hero{margin:0;border-radius:0 0 24px 24px;padding:18px 16px 92px}h1{font-size:26px}.wrap{padding:0 12px;margin-top:-72px}.kpis{gap:10px}.k{padding:14px 15px;border-radius:16px}.k .v{font-size:24px}.panel{padding:16px;border-radius:18px}.hide-m{display:none}.chart{height:170px;gap:4px}.bar em{display:none}.foot{padding:20px 16px 32px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top"><span class="brand">MULA DIGITAL</span><a class="back" href="./">← חזרה למערכת</a></div>
+  <h1>חדר בקרה כספי</h1>
+  <p class="sub" id="sub">טוען נתונים מסאמיט ומהלוח...</p>
+  <div class="pills" role="group" aria-label="תקופה">
+    <button class="pill on" data-p="month">החודש</button>
+    <button class="pill" data-p="q">3 חודשים</button>
+    <button class="pill" data-p="year">השנה</button>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <div class="kpis">
+    <div class="k"><div class="sk"></div></div><div class="k"><div class="sk"></div></div><div class="k"><div class="sk"></div></div><div class="k"><div class="sk"></div></div>
+  </div>
+</main>
+<p class="foot">המספרים מגיעים מסאמיט (קריאה בלבד) ומלוח המכירות. סכומי המסמכים כפי שהם רשומים בסאמיט.</p>
+
+<script>
+const H={'X-Mula':'1','Content-Type':'application/json'};
+const TYPES={0:'חשבונית מס',1:'חשבונית מס קבלה',2:'קבלה',3:'חשבון עסקה',5:'חשבונית זיכוי',6:'זיכוי מס קבלה',7:'קבלת זיכוי',12:'הצעת מחיר',13:'דרישת תשלום'};
+const PAID=[1,2], CREDIT=[6,7], OPEN_TYPES=[0,3,13];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ils=n=>'<bdi>'+Math.round(n).toLocaleString('he-IL')+' ₪</bdi>';
+const MONTHS=['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
+const day=d=>new Date(d.slice(0,10)+'T00:00:00');
+const fmt=d=>{const x=day(d);return x.getDate()+'.'+(x.getMonth()+1)+'.'+x.getFullYear()};
+let DOCS=[],DEALS=[],CONTACTS=[],period='month';
+
+async function api(a,body){const r=await fetch('api.php?a='+a,{method:body?'POST':'GET',credentials:'same-origin',headers:body?H:{},body:body?JSON.stringify(body):undefined});if(r.status===401)throw{auth:1};return r.json()}
+
+async function loadSumit(){
+  const key='mula_kesef_cache', now=Date.now();
+  try{const c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&now-c.t<15*60e3)return c.d}catch(e){}
+  const from=new Date();from.setMonth(from.getMonth()-17);from.setDate(1);
+  let start=0,all=[];
+  for(let i=0;i<5;i++){
+    const j=await api('sumit',{path:'accounting/documents/list',payload:{DocumentTypes:[0,1,2,3,5,6,7,13],DateFrom:from.toISOString().slice(0,10)+'T00:00:00',DateTo:new Date(now+864e5).toISOString().slice(0,10)+'T00:00:00',Paging:{StartIndex:start,PageSize:1000}}});
+    if(j.Status!==0)throw{sumit:j.UserErrorMessage||'שגיאה מסאמיט'};
+    all=all.concat(j.Data.Documents||[]);
+    if(!j.Data.HasNextPage)break;start+=1000;
+  }
+  all=all.filter(d=>!d.IsDraft).map(d=>({id:d.DocumentID,no:d.DocumentNumber,type:d.Type,date:d.Date,due:d.DueDate,cust:d.CustomerName||'ללא שם',val:+d.DocumentValue||0,closed:d.IsClosed,pdf:d.DocumentDownloadURL,pay:d.DocumentPaymentURL}));
+  try{sessionStorage.setItem(key,JSON.stringify({t:now,d:all}))}catch(e){}
+  return all;
+}
+
+function range(p){const n=new Date();const s=new Date(n.getFullYear(),n.getMonth(),1);if(p==='q')s.setMonth(s.getMonth()-2);if(p==='year')s.setMonth(0);return s}
+
+function render(){
+  const s=range(period), inP=d=>day(d.date)>=s;
+  const paid=DOCS.filter(d=>PAID.includes(d.type)&&inP(d)).reduce((a,d)=>a+d.val,0);
+  const cred=DOCS.filter(d=>CREDIT.includes(d.type)&&inP(d)).reduce((a,d)=>a+Math.abs(d.val),0);
+  const income=paid-cred;
+  const open=DOCS.filter(d=>OPEN_TYPES.includes(d.type)&&d.closed===false).sort((a,b)=>day(a.date)-day(b.date));
+  const openSum=open.reduce((a,d)=>a+d.val,0);
+  const today=new Date();
+  const age=d=>Math.floor((today-day(d.due||d.date))/864e5);
+  const overdue=open.filter(d=>age(d)>30);
+  const sentInP=DOCS.filter(d=>d.type===13&&inP(d));
+  const openDeals=DEALS.filter(d=>+d.stage<4);
+  const mrrOffer=openDeals.reduce((a,d)=>a+(+d.monthly||0),0), otOffer=openDeals.reduce((a,d)=>a+(+d.one_time||0),0);
+  const won=DEALS.filter(d=>+d.stage===4), mrrWon=won.reduce((a,d)=>a+(+d.monthly||0),0);
+  // monthly series, last 12 months
+  const series=[];for(let i=11;i>=0;i--){const m=new Date(today.getFullYear(),today.getMonth()-i,1);const e=new Date(m.getFullYear(),m.getMonth()+1,1);const v=DOCS.filter(d=>{const x=day(d.date);return x>=m&&x<e}).reduce((a,d)=>a+(PAID.includes(d.type)?d.val:CREDIT.includes(d.type)?-Math.abs(d.val):0),0);series.push({m,v})}
+  const avg3=series.slice(-4,-1).reduce((a,x)=>a+x.v,0)/3;
+  const max=Math.max(1,...series.map(x=>x.v));
+  // top customers in period
+  const byC={};DOCS.filter(d=>PAID.includes(d.type)&&inP(d)).forEach(d=>byC[d.cust]=(byC[d.cust]||0)+d.val);
+  const top=Object.entries(byC).sort((a,b)=>b[1]-a[1]).slice(0,6);const topMax=top.length?top[0][1]:1;
+  const pl={month:'החודש',q:'ב־3 החודשים האחרונים',year:'השנה'}[period];
+  document.getElementById('sub').textContent=`נכון להיום, ${fmt(today.toISOString())} · ${DOCS.length} מסמכים מסאמיט · ${openDeals.length} עסקאות פתוחות בלוח`;
+  document.getElementById('app').innerHTML=`
+  <div class="kpis">
+    <div class="k"><div class="l">נכנס ${pl}</div><div class="v">${ils(income)}</div><span class="s">קבלות וחשבוניות מס קבלה${cred?' פחות זיכויים':''}</span></div>
+    <div class="k"><div class="l">ממתין לתשלום</div><div class="v ${overdue.length?'red':''}">${ils(openSum)}</div><span class="s">${open.length} מסמכים פתוחים${overdue.length?` · <b class="late">${overdue.length} מעל 30 יום</b>`:''}</span></div>
+    <div class="k"><div class="l">ריטיינר בהצעות פתוחות</div><div class="v">${ils(mrrOffer)}</div><span class="s">לחודש · ועוד ${ils(otOffer)} חד־פעמי</span></div>
+    <div class="k"><div class="l">ממוצע הכנסה חודשית</div><div class="v">${ils(avg3)}</div><span class="s">3 החודשים המלאים האחרונים</span></div>
+  </div>
+  <div class="grid">
+    <section class="panel">
+      <div class="ph"><b>הכנסות לפי חודש</b><span>12 חודשים אחרונים, לפי סאמיט</span></div>
+      <div class="chart" role="img" aria-label="הכנסות חודשיות ב־12 החודשים האחרונים">${series.map((x,i)=>`<div class="bar ${i===11?'cur':''}"><em>${x.v?Math.round(x.v/1000)+'K':''}</em><i style="height:${Math.max(1,x.v/max*100)}%"></i><small>${MONTHS[x.m.getMonth()]}</small></div>`).join('')}</div>
+    </section>
+    <section class="panel">
+      <div class="ph"><b>הלקוחות שהכניסו הכי הרבה</b><span>${pl}</span></div>
+      ${top.length?top.map(([n,v])=>`<div class="row"><div style="flex:1"><div class="n">${esc(n)}</div><div class="b" style="width:${v/topMax*100}%"></div></div><span class="num">${ils(v)}</span></div>`).join(''):'<div class="empty">אין הכנסות בתקופה הזו</div>'}
+    </section>
+  </div>
+  <section class="panel" style="margin-top:16px">
+    <div class="ph"><b>ממתין לתשלום</b><span>דרישות תשלום, חשבונות עסקה וחשבוניות מס שלא נסגרו</span></div>
+    ${open.length?`<div style="overflow-x:auto"><table><tr><th>לקוח</th><th>מסמך</th><th class="hide-m">תאריך</th><th>ממתין</th><th>סכום</th><th></th></tr>${open.map(d=>{const a=age(d);return`<tr><td><b>${esc(d.cust)}</b></td><td><span class="tag">${TYPES[d.type]||d.type}</span> <span class="hide-m" style="color:var(--mut)">#${d.no}</span></td><td class="hide-m">${fmt(d.date)}</td><td class="${a>30?'late':''}">${a>0?a+' ימים':'היום'}</td><td class="num">${ils(d.val)}</td><td>${d.pdf?`<a class="lnk" href="${esc(d.pdf)}" target="_blank" rel="noopener">מסמך</a>`:''}${d.pay?`<a class="lnk" href="${esc(d.pay)}" target="_blank" rel="noopener">קישור לתשלום</a>`:''}</td></tr>`}).join('')}</table></div>`:'<div class="empty ok">אין מסמכים פתוחים. כל מה שיצא שולם.</div>'}
+  </section>
+  <div class="grid">
+    <section class="panel">
+      <div class="ph"><b>דרישות תשלום ${pl}</b><span>${sentInP.length} מסמכים</span></div>
+      ${sentInP.length?`<div style="overflow-x:auto"><table><tr><th>לקוח</th><th class="hide-m">תאריך</th><th>סכום</th><th>מצב</th></tr>${sentInP.sort((a,b)=>day(b.date)-day(a.date)).map(d=>`<tr><td>${esc(d.cust)}</td><td class="hide-m">${fmt(d.date)}</td><td class="num">${ils(d.val)}</td><td>${d.closed?'<span class="ok">שולם</span>':d.closed===false?'<span class="late">פתוח</span>':'—'}</td></tr>`).join('')}</table></div>`:'<div class="empty">לא יצאו דרישות תשלום בתקופה הזו</div>'}
+    </section>
+    <section class="panel">
+      <div class="ph"><b>מה בדרך מהלוח</b><span>לפי ההצעות הפתוחות</span></div>
+      <div class="cmp">
+        <div><div class="l">חד־פעמי בהצעות</div><div class="v">${ils(otOffer)}</div></div>
+        <div><div class="l">ריטיינר בהצעות</div><div class="v">${ils(mrrOffer)}</div></div>
+        <div><div class="l">ריטיינר מעסקאות שנסגרו</div><div class="v">${ils(mrrWon)}</div></div>
+        <div><div class="l">הצעות פתוחות</div><div class="v">${openDeals.length}</div></div>
+      </div>
+      <p class="note">כשתסמן עסקה כ"נסגר" בלוח, הריטיינר שלה יעבור לשורה "מעסקאות שנסגרו", ואפשר יהיה להשוות אותו למה שנגבה בפועל בסאמיט.</p>
+    </section>
+  </div>`;
+}
+
+document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');period=b.dataset.p;render()});
+
+(async()=>{
+  try{
+    const [l,docs]=await Promise.all([api('load'),loadSumit()]);
+    DEALS=l.deals||[];CONTACTS=l.contacts||[];DOCS=docs;render();
+  }catch(e){
+    document.getElementById('app').innerHTML=`<div class="panel state">${e&&e.auth?'צריך להתחבר למערכת. <a href="./">לכניסה</a>':e&&e.sumit?'סאמיט החזיר שגיאה: '+esc(e.sumit):'לא הצלחתי לטעון את הנתונים. נסו לרענן.'}</div>`;
+  }
+})();
+</script>
+</body>
+</html>
