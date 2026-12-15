@@ -248,7 +248,7 @@ const API='api.php';
 let S,ME={},INTAKE='',snap={};
 const T=['contacts','deals','tasks','events'];
 const OT=d=>d.oneTime!=null?(+d.oneTime||0):(d.monthly?0:(+d.value||0)),MO=d=>+d.monthly||0,sOT=ds=>ds.reduce((a,d)=>a+OT(d),0),sMO=ds=>ds.reduce((a,d)=>a+MO(d),0);
-function money(o,m,short){if(!o&&!m)return'—';return[o?ils(o)+(short?'':' חד־פעמי'):'',m?ils(m)+(short?'/ח׳':' לחודש'):''].filter(Boolean).join(' + ')}
+function money(o,m,short){if(!o&&!m)return'—';const n=x=>'<bdi>'+(+x).toLocaleString('he-IL')+' ₪</bdi>';return[o?n(o)+(short?'':' חד־פעמי'):'',m?n(m)+' לחודש':''].filter(Boolean).join(' + ')}
 const toDb={
  contacts:c=>({id:c.id,biz:c.biz,name:c.name||'',phone:c.phone||'',email:c.email||'',city:c.city||'',industry:c.industry||'',source:c.source||'',type:c.type||'ליד'}),
  deals:d=>({id:d.id,contact_id:d.cid,stage:d.stage,service:d.service||'',value:d.value||0,next_step:d.next||'',next_date:d.nextDate||null,loss_reason:d.loss||'',link:d.link||'',details:d.details||'',one_time:OT(d),monthly:MO(d),value:OT(d)+MO(d)}),
