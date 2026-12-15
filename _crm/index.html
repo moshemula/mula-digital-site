@@ -204,7 +204,7 @@ tr:last-child td{border:0}
 <div class="toast" id="toast"></div>
 <script>
 const STAGES=['ליד חדש','נוצר קשר','פגישה או אבחון','הצעה נשלחה','נסגר','לא רלוונטי'];
-const SOURCES=['טופס באתר','פייסבוק','וואטסאפ','טלפון','הפניה'];
+const SOURCES=['טופס באתר','גוגל אורגני','גוגל ממומן',"צ'אט ג'יפיטי",'בינה מלאכותית אחרת','פייסבוק ואינסטגרם','לינקדאין','וואטסאפ','שיחת טלפון','המלצה','פנייה יזומה','אחר'];
 const SERVICES=['אתר תדמית','קידום אורגני','קמפיין גוגל','קמפיין פייסבוק','מיתוג','וידאו','לינקדאין','אוטומציה','אבחון דיגיטלי'];
 const ICON={
  home:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
@@ -349,7 +349,7 @@ function leadTable(ds,short){if(!ds.length)return'<div class="empty">לא נמצ
 
 function boardV(){const open=S.deals.filter(d=>d.stage<4);return hero('לוח מכירות',`${open.length} עסקאות פתוחות בשווי ${ils(open.reduce((a,d)=>a+d.value,0))} · מעבירים עסקה לשלב הבא בגרירה או מהרשימה בכרטיס`,1)+`<div class="wrap"><div class="panel">${boardHTML(6)}</div></div>`}
 function leadsV(){let ds=[...S.deals].sort((a,b)=>b.created-a.created);if(leadF.src)ds=ds.filter(d=>C(d.cid).source===leadF.src);if(leadF.q)ds=ds.filter(d=>(C(d.cid).biz+C(d.cid).name+C(d.cid).phone).includes(leadF.q));
- return hero('לידים',`${S.deals.length} לידים מכל המקורות · ${newLeads().length} חדשים מהיממה האחרונה`,1)+`<div class="wrap"><div class="panel"><div class="bar"><input class="inp" style="width:240px" placeholder="חיפוש בלידים" value="${esc(leadF.q)}" oninput="leadF.q=this.value;document.getElementById('lt').innerHTML=leadTable(filterLeads())"><div class="pills">${['',...SOURCES].map(s=>`<button class="pill ${leadF.src===s?'on':''}" onclick="leadF.src='${s}';render()">${s||'כל המקורות'}</button>`).join('')}</div></div><div id="lt">${leadTable(ds)}</div></div></div>`}
+ return hero('לידים',`${S.deals.length} לידים מכל המקורות · ${newLeads().length} חדשים מהיממה האחרונה`,1)+`<div class="wrap"><div class="panel"><div class="bar"><input class="inp" style="width:240px" placeholder="חיפוש בלידים" value="${esc(leadF.q)}" oninput="leadF.q=this.value;document.getElementById('lt').innerHTML=leadTable(filterLeads())"><div class="pills">${(window.PILLS=['',...new Set(S.contacts.map(c=>c.source).filter(Boolean))]).map((s,i)=>`<button class="pill ${leadF.src===s?'on':''}" onclick="leadF.src=PILLS[${i}];render()">${esc(s)||'כל המקורות'}</button>`).join('')}</div></div><div id="lt">${leadTable(ds)}</div></div></div>`}
 function filterLeads(){let ds=[...S.deals].sort((a,b)=>b.created-a.created);if(leadF.src)ds=ds.filter(d=>C(d.cid).source===leadF.src);if(leadF.q)ds=ds.filter(d=>(C(d.cid).biz+C(d.cid).name+C(d.cid).phone).includes(leadF.q));return ds}
 
 function peopleV(){return hero('אנשי קשר',`${S.contacts.length} אנשי קשר · ${S.contacts.filter(c=>c.type==='לקוח פעיל').length} לקוחות פעילים`,1)+`<div class="wrap"><div class="cgrid ${sel?'open':''}" id="cg"><div class="panel clistp"><input class="inp" style="width:100%;margin-bottom:10px" placeholder="חיפוש לפי שם, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;drawPeople()"><div class="clist" id="cl"></div></div><div class="cdet" id="cd"></div></div></div>`}

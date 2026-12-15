@@ -70,9 +70,15 @@ if ($action === 'intake') {
   if (in_array($origin, ALLOWED_ORIGINS, true)) { header("Access-Control-Allow-Origin: $origin"); header('Vary: Origin'); }
   if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { header('Access-Control-Allow-Methods: POST'); header('Access-Control-Allow-Headers: content-type'); out(['ok' => true]); }
   if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(['error' => 'method'], 405);
-  $ws = db()->prepare('SELECT id FROM workspaces WHERE intake_key=?');
-  $ws->execute([$_GET['key'] ?? '']);
-  $wsid = $ws->fetchColumn();
+  // Make and other servers send the secret key. The site's own forms run in the visitor's browser, where any key
+  // would be public anyway, so they are accepted by origin and land in the main workspace.
+  if (($_GET['key'] ?? '') === '' && in_array($origin, ALLOWED_ORIGINS, true)) {
+    $wsid = db()->query('SELECT id FROM workspaces ORDER BY created_at LIMIT 1')->fetchColumn();
+  } else {
+    $ws = db()->prepare('SELECT id FROM workspaces WHERE intake_key=?');
+    $ws->execute([$_GET['key'] ?? '']);
+    $wsid = $ws->fetchColumn();
+  }
   if (!$wsid) out(['error' => 'key'], 401);
   $b = str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'json') ? body() : $_POST;
   $s = fn($k, $n = 200) => mb_substr(trim((string)($b[$k] ?? '')), 0, $n);
