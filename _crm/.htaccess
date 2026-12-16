@@ -1,0 +1,8 @@
+Options -Indexes
+Header always set X-Frame-Options DENY
+Header always set Referrer-Policy strict-origin-when-cross-origin
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+RewriteEngine On
+RewriteRule ^q/([a-f0-9]{24})/?$ q.html [L]
