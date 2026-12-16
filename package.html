@@ -595,7 +595,7 @@
             <span style="color:rgba(255,255,255,.7)">בונה החבילה</span>
           </nav>
           <h1><span class="accent">בונים</span> את החבילה של העסק שלכם</h1>
-          <p class="subtitle">בוחרים מה העסק צריך, רואים מה כל שירות נותן לכם, ושולחים. אני חוזר אליכם עם הצעה מסודרת שבנויה בדיוק לעסק שלכם.</p>
+          <p class="subtitle">בוחרים מה העסק צריך, רואים מחיר פתיחה שקוף לכל שירות, ושולחים. אני חוזר אליכם עם הצעה מסודרת אחרי שיחת אבחון חינם.</p>
           <div class="hero-actions">
             <a href="#pk" class="btn btn-primary">מתחילים לבנות</a>
             <a href="https://wa.me/972508249824" class="btn btn-white" target="_blank" rel="noopener">
@@ -651,7 +651,14 @@
 #pk .pk-svc.on .pk-tog::after{right:21px}
 #pk .pk-feat{font-size:14.5px;color:var(--pk-soft);line-height:1.5}
 #pk .pk-ben{font-family:'Heebo',sans-serif;font-size:15px;font-weight:800;color:var(--pk-ink);line-height:1.45;border-right:3px solid #E8003D;padding-right:9px;margin-top:2px}
-#pk .pk-tags{margin-top:auto;padding-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+#pk .pk-price{margin-top:auto;padding-top:8px;font-size:14px;color:var(--pk-mut)}
+#pk .pk-price b{font-family:'Heebo',sans-serif;color:var(--pk-ink);font-size:18px;font-weight:900}
+#pk .pk-tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+#pk .pk-tot div{background:rgba(255,255,255,.07);border-radius:14px;padding:12px}
+#pk .pk-tot small{display:block;color:rgba(255,255,255,.6);font-size:12.5px}
+#pk .pk-tot b{display:block;font-family:'Heebo',sans-serif;font-size:23px;font-weight:900;line-height:1.25;color:#fff}
+#pk .pk-tot em{font-style:normal;font-size:13px;font-weight:500;color:rgba(255,255,255,.6)}
+#pk .pk-tags{padding-top:6px;display:flex;gap:6px;flex-wrap:wrap}
 #pk .pk-tag{font-family:'Heebo',sans-serif;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#F4F4F5;color:var(--pk-soft)}
 #pk .pk-tag.rec{background:var(--pk-g);color:#fff}
 #pk .pk-tag[hidden]{display:none}
@@ -709,14 +716,15 @@
       </div>
       <div class="pk-blk">
         <h2 class="pk-h"><span class="pk-n">2</span>מה נכנס לחבילה?</h2>
-        <p class="pk-sub">לחיצה על כרטיס מוסיפה או מורידה שירות. בסוף שולחים, ואני בונה לכם הצעה מותאמת.</p>
+        <p class="pk-sub">לחיצה על כרטיס מוסיפה או מורידה שירות. המחירים הם מחירי פתיחה מהמחירון.</p>
         <div class="pk-lay">
           <div id="pkCats"></div>
           <aside class="pk-sum" id="pkSum">
             <h4>החבילה שלכם</h4>
             <p class="pk-cnt" id="pkCnt">עוד לא נבחרו שירותים</p>
             <div class="pk-list" id="pkList"><div class="pk-empty">בחרו מטרה או שירות ותראו כאן את החבילה</div></div>
-            <p class="pk-note">כל עסק שונה, ולכן אין כאן מחירון אחיד. אחרי שיחת אבחון חינם תקבלו הצעה מסודרת שבנויה לפי העסק, המטרות והתקציב שלכם.</p>
+            <div class="pk-tot"><div><small>חד פעמי, החל מ</small><b id="pkOnce">0 ₪</b></div><div><small>חודשי, החל מ</small><b id="pkMon">0 ₪<em> לחודש</em></b></div></div>
+            <p class="pk-note">אלה מחירי פתיחה. המחיר הסופי נקבע אחרי שיחת אבחון חינם, וההצעה תפרט אם המע״מ כלול. בקמפיינים מדובר בדמי ניהול בלבד, תקציב הפרסום משולם ישירות לפלטפורמה.</p>
             <div class="pk-f" id="pkForm">
               <input type="text" id="pkName" placeholder="שם מלא" autocomplete="name" />
               <input type="tel" id="pkPhone" placeholder="טלפון" autocomplete="tel" inputmode="tel" />
@@ -732,7 +740,7 @@
         </div>
       </div>
     </div>
-    <div class="pk-mbar" id="pkBar"><div class="v">בחבילה שלכם<br><b id="pkBarCnt">0 שירותים</b></div><a href="#pkSum">לסיכום ושליחה</a></div>
+    <div class="pk-mbar" id="pkBar"><div class="v">חד פעמי מ <b id="pkBarOnce">0 ₪</b><br>חודשי מ <b id="pkBarMon">0 ₪</b></div><a href="#pkSum">לסיכום ושליחה</a></div>
   </section>
   <script>
   (function(){
@@ -754,56 +762,60 @@
     ];
     var CATS=[
       {t:'אתרים ונוכחות',items:[
-        {id:'site',n:'אתר תדמית לעסק',m:0,f:'עד כ־5 עמודים, עיצוב ייחודי, מותאם למובייל, קידום בסיסי',b:'לקוח שנכנס מבין מיד שהגיע למקום הנכון'},
-        {id:'cms',n:'אתר עם מערכת ניהול תוכן',m:0,f:'וורדפרס ואלמנטור, בלוג, עריכה עצמית',b:'אתם מעדכנים תוכן בעצמכם, בלי לחכות לאף אחד'},
-        {id:'store',n:'חנות אונליין',m:0,f:'קטלוג מוצרים, סליקה, ניהול מלאי',b:'מכירות מסביב לשעון, גם מחוץ לשעות הפעילות'},
-        {id:'lp',n:'דף נחיתה',m:0,f:'דף ממוקד לקמפיין עם טופס לידים',b:'כל שקל פרסום מגיע לדף אחד שבנוי להביא פנייה'},
-        {id:'hosting',n:'אחסון ותחזוקה',m:1,f:'שרת ישראלי, גיבויים, תעודת אבטחה, תוספים ותחזוקה',b:'האתר מהיר, מגובה ומאובטח, ואתם לא צריכים לחשוב על זה'}
+        {id:'site',n:'אתר תדמית לעסק',p:5000,m:0,f:'עד כ־5 עמודים, עיצוב ייחודי, מותאם למובייל, קידום בסיסי',b:'לקוח שנכנס מבין מיד שהגיע למקום הנכון'},
+        {id:'cms',n:'אתר עם מערכת ניהול תוכן',p:8000,m:0,f:'וורדפרס ואלמנטור, בלוג, עריכה עצמית',b:'אתם מעדכנים תוכן בעצמכם, בלי לחכות לאף אחד'},
+        {id:'store',n:'חנות אונליין',p:12000,m:0,f:'קטלוג מוצרים, סליקה, ניהול מלאי',b:'מכירות מסביב לשעון, גם מחוץ לשעות הפעילות'},
+        {id:'lp',n:'דף נחיתה',p:2500,m:0,f:'דף ממוקד לקמפיין עם טופס לידים',b:'כל שקל פרסום מגיע לדף אחד שבנוי להביא פנייה'},
+        {id:'hosting',n:'אחסון ותחזוקה',p:120,m:1,vat:1,f:'שרת ישראלי, גיבויים, תעודת אבטחה, תוספים ותחזוקה',b:'האתר מהיר, מגובה ומאובטח, ואתם לא צריכים לחשוב על זה'}
       ]},
       {t:'גוגל וקידום מקומי',items:[
-        {id:'gbp',n:'שיפוץ פרופיל העסק בגוגל',m:0,f:'עדכון מלא של הפרופיל במפות',b:'הפרופיל שלכם נראה טוב יותר מזה של המתחרה ליד'},
-        {id:'localSetup',n:'הקמת נוכחות מקומית',m:0,f:'תשתית מלאה להופעה בחיפושים באזור',b:'מתחילים להופיע כשמחפשים את השירות שלכם בעיר'},
-        {id:'localMgmt',n:'ניהול קידום מקומי',m:1,f:'עיר אחת: פרופיל גוגל, ביקורות ותוכן',b:'נוכחות שמתחזקת כל חודש, לא נבנית ונשכחת'},
-        {id:'localWide',n:'קידום מקומי באזור רחב',m:1,f:'כמה ערים או אזור שלם',b:'נוכחות בכל האזור שאתם משרתים'}
+        {id:'gbp',n:'שיפוץ פרופיל העסק בגוגל',p:500,m:0,f:'עדכון מלא של הפרופיל במפות',b:'הפרופיל שלכם נראה טוב יותר מזה של המתחרה ליד'},
+        {id:'localSetup',n:'הקמת נוכחות מקומית',p:2000,m:0,f:'תשתית מלאה להופעה בחיפושים באזור',b:'מתחילים להופיע כשמחפשים את השירות שלכם בעיר'},
+        {id:'localMgmt',n:'ניהול קידום מקומי',p:1500,m:1,f:'עיר אחת: פרופיל גוגל, ביקורות ותוכן',b:'נוכחות שמתחזקת כל חודש, לא נבנית ונשכחת'},
+        {id:'localWide',n:'קידום מקומי באזור רחב',p:2500,m:1,f:'כמה ערים או אזור שלם',b:'נוכחות בכל האזור שאתם משרתים'}
       ]},
       {t:'קמפיינים',items:[
-        {id:'gads',n:'קמפיינים בגוגל',m:1,f:'הקמה וניהול שוטף של הקמפיינים',b:'מגיעים למי שמחפש אתכם ברגע זה'},
-        {id:'meta',n:'פרסום בפייסבוק ובאינסטגרם',m:1,f:'הקמה וניהול שוטף של הקמפיינים',b:'יוצרים ביקוש אצל קהל שעוד לא מכיר אתכם'},
-        {id:'gpt',n:'פרסום בצ׳אט ג׳י פי טי',m:1,f:'הקמה ואז ניהול חודשי שוטף',b:'נוכחות בערוץ חדש לפני שהמתחרים מגיעים אליו'},
-        {id:'linkedin',n:'לינקדאין לעסקים',m:1,f:'אורגני, פניות יזומות או ממומן',b:'פגישות עם מקבלי החלטות בחברות'}
+        {id:'gads',n:'קמפיינים בגוגל',p:2000,m:1,f:'דמי ניהול, בלי תקציב הפרסום',b:'מגיעים למי שמחפש אתכם ברגע זה'},
+        {id:'meta',n:'פרסום בפייסבוק ובאינסטגרם',p:2500,m:1,f:'דמי ניהול, בלי תקציב הפרסום',b:'יוצרים ביקוש אצל קהל שעוד לא מכיר אתכם'},
+        {id:'gpt',n:'פרסום בצ׳אט ג׳י פי טי',p:2500,m:0,pm:2000,f:'הקמה חד פעמית, ואז ניהול חודשי מ־2,000 ₪',b:'נוכחות בערוץ חדש לפני שהמתחרים מגיעים אליו'},
+        {id:'linkedin',n:'לינקדאין לעסקים',p:3000,m:1,f:'אורגני, פניות יזומות או ממומן',b:'פגישות עם מקבלי החלטות בחברות'}
       ]},
       {t:'תוכן, מיתוג וצילום',items:[
-        {id:'article',n:'מאמר קידום מקצועי',m:0,f:'מאמר מעמיק לגוגל ולמנועי הבינה המלאכותית',b:'עונים על השאלה של הלקוח לפני שהוא שואל את המתחרה'},
-        {id:'content',n:'חבילת תוכן חודשית',m:1,f:'מאמרים ופוסטים',b:'העסק נשאר בתודעה כל חודש, בלי שתצטרכו לכתוב'},
-        {id:'logo',n:'עיצוב לוגו',m:0,f:'לוגו מקורי ושפה בסיסית',b:'מותג שזוכרים, לא עוד לוגו גנרי'},
-        {id:'brand',n:'אסטרטגיית מותג',m:0,f:'מיצוב, מסרים ושפה',b:'יודעים בדיוק מה להגיד ולמי'},
-        {id:'shoot',n:'יום צילום תדמית',m:0,f:'צילום מקצועי לעסק',b:'תמונות אמיתיות שבונות אמון, במקום תמונות מאגר'},
-        {id:'video',n:'סרטון תדמית',m:0,f:'30 עד 90 שניות',b:'מספרים את הסיפור של העסק בחצי דקה'}
+        {id:'article',n:'מאמר קידום מקצועי',p:1500,m:0,f:'מאמר מעמיק לגוגל ולמנועי הבינה המלאכותית',b:'עונים על השאלה של הלקוח לפני שהוא שואל את המתחרה'},
+        {id:'content',n:'חבילת תוכן חודשית',p:4000,m:1,f:'מאמרים ופוסטים',b:'העסק נשאר בתודעה כל חודש, בלי שתצטרכו לכתוב'},
+        {id:'logo',n:'עיצוב לוגו',p:2500,m:0,f:'לוגו מקורי ושפה בסיסית',b:'מותג שזוכרים, לא עוד לוגו גנרי'},
+        {id:'brand',n:'אסטרטגיית מותג',p:5000,m:0,f:'מיצוב, מסרים ושפה',b:'יודעים בדיוק מה להגיד ולמי'},
+        {id:'shoot',n:'יום צילום תדמית',p:1500,m:0,f:'צילום מקצועי לעסק',b:'תמונות אמיתיות שבונות אמון, במקום תמונות מאגר'},
+        {id:'video',n:'סרטון תדמית',p:5000,m:0,f:'30 עד 90 שניות',b:'מספרים את הסיפור של העסק בחצי דקה'}
       ]},
       {t:'מערכות ואוטומציה',items:[
-        {id:'crm',n:'הטמעת מערכת ניהול לקוחות',m:0,f:'הקמה בסיסית',b:'אף ליד לא נופל בין הכיסאות'},
-        {id:'wa',n:'אוטומציות וואטסאפ',m:0,f:'בוט מענה ותגובות אוטומטיות',b:'עונים ללקוח תוך שניות, גם כשאתם בעבודה'},
-        {id:'ai',n:'אוטומציות בינה מלאכותית',m:0,f:'תהליך אחד, למשל ניתוב לידים או התראות',b:'משימה שחוזרת כל יום עוברת למכונה'},
-        {id:'analytics',n:'הקמת מערכת מדידה',m:0,f:'אנליטיקס, מנהל תגיות ומעקב המרות',b:'יודעים מאיפה מגיע כל ליד'},
-        {id:'cro',n:'ניתוח המרות והמלצות',m:0,f:'בדיקת האתר ומשפך ההמרה',b:'מגלים איפה הלקוחות נוטשים, ומתקנים'}
+        {id:'crm',n:'הטמעת מערכת ניהול לקוחות',p:3000,m:0,f:'הקמה בסיסית',b:'אף ליד לא נופל בין הכיסאות'},
+        {id:'wa',n:'אוטומציות וואטסאפ',p:3000,m:0,f:'בוט מענה ותגובות אוטומטיות',b:'עונים ללקוח תוך שניות, גם כשאתם בעבודה'},
+        {id:'ai',n:'אוטומציות בינה מלאכותית',p:3000,m:0,f:'תהליך אחד, למשל ניתוב לידים או התראות',b:'משימה שחוזרת כל יום עוברת למכונה'},
+        {id:'analytics',n:'הקמת מערכת מדידה',p:2500,m:0,f:'אנליטיקס, מנהל תגיות ומעקב המרות',b:'יודעים מאיפה מגיע כל ליד וכמה הוא עלה'},
+        {id:'cro',n:'ניתוח המרות והמלצות',p:3000,m:0,f:'בדיקת האתר ומשפך ההמרה',b:'מגלים איפה הלקוחות נוטשים, ומתקנים'}
       ]}
     ];
     var ALL={};CATS.forEach(function(c){c.items.forEach(function(i){ALL[i.id]=i})});
     var sel=new Set(),goals=new Set();
     function $(id){return document.getElementById(id)}
+    function fmt(n){return n.toLocaleString('he-IL')+' ₪'}
     function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>'}
     $('pkGoals').innerHTML=GOALS.map(function(g){return '<button type="button" class="pk-goal" data-g="'+g.id+'" aria-pressed="false"><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="pk-ic">'+svg(g.ic)+'</span><strong>'+g.t+'</strong><small>'+g.s+'</small></button>'}).join('');
     $('pkCats').innerHTML=CATS.map(function(c){return '<div class="pk-cat"><h3>'+c.t+'</h3><div class="pk-svcs">'+c.items.map(function(i){
-      return '<div class="pk-svc" data-s="'+i.id+'" role="button" tabindex="0" aria-pressed="false"><div class="pk-top"><span class="pk-name">'+i.n+'</span><span class="pk-tog" aria-hidden="true"></span></div><span class="pk-feat">'+i.f+'</span><span class="pk-ben">'+i.b+'</span><span class="pk-tags"><span class="pk-tag">'+(i.m?'ליווי חודשי':'הקמה חד פעמית')+'</span><span class="pk-tag rec" hidden>מומלץ</span></span></div>'}).join('')+'</div></div>'}).join('');
+      return '<div class="pk-svc" data-s="'+i.id+'" role="button" tabindex="0" aria-pressed="false"><div class="pk-top"><span class="pk-name">'+i.n+'</span><span class="pk-tog" aria-hidden="true"></span></div><span class="pk-feat">'+i.f+'</span><span class="pk-ben">'+i.b+'</span><span class="pk-price">החל מ <b>'+fmt(i.p)+'</b>'+(i.m?' לחודש':'')+(i.vat?' + מע״מ':'')+'</span><span class="pk-tags"><span class="pk-tag">'+(i.m?'ליווי חודשי':'הקמה חד פעמית')+'</span><span class="pk-tag rec" hidden>מומלץ</span></span></div>'}).join('')+'</div></div>'}).join('');
     function rec(){var r=new Set();goals.forEach(function(g){GOALS.filter(function(x){return x.id===g})[0].svc.forEach(function(s){r.add(s)})});return r}
     function render(){
       var r=rec();
       document.querySelectorAll('#pk .pk-goal').forEach(function(b){var on=goals.has(b.dataset.g);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
       document.querySelectorAll('#pk .pk-svc').forEach(function(el){var on=sel.has(el.dataset.s);el.classList.toggle('on',on);el.setAttribute('aria-pressed',on);el.querySelector('.rec').hidden=!r.has(el.dataset.s)});
-      var rows=[];sel.forEach(function(id){var i=ALL[id];rows.push('<div class="pk-it"><span>'+i.n+'</span><span>'+(i.m?'חודשי':'חד פעמי')+'</span></div>')});
+      var rows=[],once=0,mon=0;sel.forEach(function(id){var i=ALL[id];if(i.m)mon+=i.p;else once+=i.p;if(i.pm)mon+=i.pm;rows.push('<div class="pk-it"><span>'+i.n+'</span><span>מ '+fmt(i.p)+(i.m?' לחודש':'')+'</span></div>')});
       $('pkList').innerHTML=rows.length?rows.join(''):'<div class="pk-empty">בחרו מטרה או שירות ותראו כאן את החבילה</div>';
       $('pkCnt').textContent=sel.size?sel.size+' שירותים בחבילה':'עוד לא נבחרו שירותים';
-      var c=$('pkBarCnt');c.textContent=sel.size+' שירותים';c.classList.remove('pk-pop');void c.offsetWidth;c.classList.add('pk-pop');
+      $('pkOnce').textContent=fmt(once);$('pkMon').innerHTML=fmt(mon)+'<em> לחודש</em>';
+      $('pkBarOnce').textContent=fmt(once);$('pkBarMon').textContent=fmt(mon)+' לחודש';
+      ['pkOnce','pkMon'].forEach(function(k){var e=$(k);e.classList.remove('pk-pop');void e.offsetWidth;e.classList.add('pk-pop')});
+      window.__pkTot={once:once,mon:mon};
       $('pkBar').classList.toggle('show',sel.size>0);
       $('pkSend').disabled=!sel.size;
     }
@@ -830,11 +842,12 @@
       var fd=new FormData();
       fd.append('name',nm);fd.append('phone',ph);
       fd.append('service','בונה החבילה');
-      fd.append('message',(goalTxt.length?'מטרה: '+goalTxt.join(', ')+'\n':'')+'שירותים: '+names.join(', '));
+      var T=window.__pkTot||{once:0,mon:0};
+      fd.append('message',(goalTxt.length?'מטרה: '+goalTxt.join(', ')+'\n':'')+'שירותים: '+names.join(', ')+'\nחד פעמי החל מ '+fmt(T.once)+' | חודשי החל מ '+fmt(T.mon));
       fd.append('_subject','חבילה חדשה מבונה החבילה - Mula Digital');
       fd.append('_template','table');fd.append('_captcha','false');
       var done=function(){
-        var msg='היי משה, בניתי חבילה באתר:\n\nשם: '+nm+'\nטלפון: '+ph+'\n'+(goalTxt.length?'מטרה: '+goalTxt.join(', ')+'\n':'')+'\nשירותים:\n'+names.map(function(n){return '• '+n}).join('\n')+'\n\nאשמח להצעה מסודרת';
+        var msg='היי משה, בניתי חבילה באתר:\n\nשם: '+nm+'\nטלפון: '+ph+'\n'+(goalTxt.length?'מטרה: '+goalTxt.join(', ')+'\n':'')+'\nשירותים:\n'+names.map(function(n){return '• '+n}).join('\n')+'\n\nחד פעמי החל מ '+fmt(T.once)+'\nחודשי החל מ '+fmt(T.mon)+'\n\nאשמח להצעה מסודרת';
         $('pkWa').href='https://wa.me/972508249824?text='+encodeURIComponent(msg);
         $('pkForm').style.display='none';$('pkDone').classList.add('show');
         try{if(window.gtag)gtag('event','package_builder_submit',{items:names.length})}catch(e){}
