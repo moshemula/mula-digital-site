@@ -39,8 +39,9 @@ function db(): PDO {
   CREATE TABLE IF NOT EXISTS login_attempts (ip TEXT NOT NULL, at INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS quotes (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, contact_id TEXT REFERENCES contacts(id) ON DELETE SET NULL, deal_id TEXT, number INTEGER NOT NULL, token TEXT NOT NULL UNIQUE, status TEXT NOT NULL DEFAULT 'draft', title TEXT DEFAULT '', intro TEXT DEFAULT '', items TEXT DEFAULT '[]', discount INTEGER DEFAULT 0, terms TEXT DEFAULT '', valid_until TEXT, one_time INTEGER DEFAULT 0, monthly INTEGER DEFAULT 0, views INTEGER DEFAULT 0, first_view TEXT, last_view TEXT, sent_at TEXT, signed_at TEXT, signer_name TEXT DEFAULT '', signer_ip TEXT DEFAULT '', signature TEXT DEFAULT '', owner_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
   CREATE INDEX IF NOT EXISTS ix_q_ws ON quotes(workspace_id, number);
+  CREATE TABLE IF NOT EXISTS catalog (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, type TEXT NOT NULL DEFAULT 'item', name TEXT NOT NULL, descr TEXT DEFAULT '', price INTEGER DEFAULT 0, kind TEXT DEFAULT 'once', items TEXT DEFAULT '[]', sort INTEGER DEFAULT 0, created_at TEXT NOT NULL);
   SQL);
-  foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
+  foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
   return $pdo;
 }
 
@@ -137,7 +138,9 @@ function notify_owner(string $subject, string $line, string $url): void {
     . '<div style="background:linear-gradient(120deg,#5A1FA8,#C72C7C,#F2522A);color:#fff;padding:18px 22px;font-weight:bold;letter-spacing:1px">MULA DIGITAL</div>'
     . '<div style="padding:22px;font-size:16px;line-height:1.7;color:#16121F">' . htmlspecialchars($line) . '<br><br><a href="' . htmlspecialchars($url) . '" style="color:#7A2BD4;font-weight:bold">לפתוח את המערכת</a></div>'
     . '<div style="padding:14px 22px;background:#F8F6FB;font-size:13px;color:#8F8AA0">muladigital.co.il · 050-8249824</div></div></div>';
-  @mail(implode(',', $to), '=?UTF-8?B?' . base64_encode($subject) . '?=', $h, "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: =?UTF-8?B?" . base64_encode('מולה דיגיטל') . "?= <crm@muladigital.co.il>");
+  // Envelope sender = the From address, so SPF (which lists this server) passes and aligns. Gmail is strict about this.
+  $hdr = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\nFrom: =?UTF-8?B?" . base64_encode('מולה דיגיטל') . "?= <crm@muladigital.co.il>\r\nReply-To: moshe@muladigital.co.il\r\nDate: " . date('r') . "\r\nMessage-ID: <" . bin2hex(random_bytes(8)) . "@muladigital.co.il>\r\nX-Mailer: Mula CRM";
+  foreach ($to as $rcpt) @mail($rcpt, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode($h)), $hdr, '-f crm@muladigital.co.il');
 }
 function base_url(): string { return 'https://' . preg_replace('/[^a-z0-9.:-]/i', '', $_SERVER['HTTP_HOST'] ?? 'crm.muladigital.co.il'); }
 
@@ -299,6 +302,7 @@ function q_next(PDO $pdo, string $ws): int {
   $pdo->prepare('UPDATE workspaces SET quote_seq=? WHERE id=?')->execute([$n, $ws]);
   return $n;
 }
+function cfg_ws_seeded(string $ws): bool { $q = db()->prepare('SELECT COALESCE(catalog_seeded,0) FROM workspaces WHERE id=?'); $q->execute([$ws]); return (bool)$q->fetchColumn(); }
 function q_clean_items($items): array {
   $out = [];
   foreach (is_array($items) ? array_slice($items, 0, 60) : [] as $it) {
@@ -314,7 +318,16 @@ if ($action === 'q_list') {
   $q = db()->prepare('SELECT * FROM quotes WHERE workspace_id=?' . ($owner ? '' : ' AND owner_id=?') . ' ORDER BY number DESC');
   $q->execute($owner ? [$ws] : [$ws, $me['uid']]);
   $c = db()->prepare('SELECT id, biz, name, phone, email FROM contacts WHERE workspace_id=? ORDER BY biz'); $c->execute([$ws]);
-  out(['quotes' => array_map('q_row', $q->fetchAll()), 'contacts' => $c->fetchAll(), 'base' => base_url() . '/q/']);
+  $pdo = db(); $cn = $pdo->prepare('SELECT COUNT(*) FROM catalog WHERE workspace_id=?'); $cn->execute([$ws]);
+  if (!(int)$cn->fetchColumn() && !cfg_ws_seeded($ws)) {
+    $seed = [['אחסון ותחזוקה שוטפת לאתר', 'שרת ישראלי מהיר ומאובטח, גיבויים קבועים, תעודת אבטחה, תוספים בתשלום כלולים, ותחזוקה שוטפת.', 120, 'month'], ['אבחון דיגיטלי', '', 1200, 'once'], ['צילום תדמית לעסק', '', 1500, 'once'], ['צילום מרפאה וצוות', '', 1990, 'once']];
+    $ins = $pdo->prepare("INSERT INTO catalog(id,workspace_id,type,name,descr,price,kind,sort,created_at) VALUES(?,?,'item',?,?,?,?,?,?)");
+    foreach ($seed as $i => $x) $ins->execute([uuid(), $ws, $x[0], $x[1], $x[2], $x[3], $i, now()]);
+    $pdo->prepare('UPDATE workspaces SET catalog_seeded=1 WHERE id=?')->execute([$ws]);
+  }
+  $cat = $pdo->prepare('SELECT id,type,name,descr,price,kind,items,sort FROM catalog WHERE workspace_id=? ORDER BY type, sort, name'); $cat->execute([$ws]);
+  $catalog = array_map(function ($r) { $r['items'] = json_decode($r['items'], true) ?: []; $r['price'] = (int)$r['price']; return $r; }, $cat->fetchAll());
+  out(['quotes' => array_map('q_row', $q->fetchAll()), 'contacts' => $c->fetchAll(), 'base' => base_url() . '/q/', 'catalog' => $catalog]);
 }
 if ($action === 'q_save') {
   csrf();
@@ -363,6 +376,21 @@ if ($action === 'q_save') {
   }
   $pdo->commit();
   out(['ok' => true, 'quote' => q_row($row)]);
+}
+if ($action === 'cat_save') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403);
+  $b = body(); $type = ($b['type'] ?? '') === 'pkg' ? 'pkg' : 'item';
+  $name = trim(mb_substr((string)($b['name'] ?? ''), 0, 140)); if ($name === '') out(['error' => 'name'], 400);
+  $f = ['type' => $type, 'name' => $name, 'descr' => trim(mb_substr((string)($b['descr'] ?? ''), 0, 600)), 'price' => max(0, min(10000000, (int)($b['price'] ?? 0))),
+    'kind' => ($b['kind'] ?? '') === 'month' ? 'month' : 'once', 'items' => json_encode($type === 'pkg' ? q_clean_items($b['items'] ?? []) : [], JSON_UNESCAPED_UNICODE), 'sort' => (int)($b['sort'] ?? 0)];
+  $id = (string)($b['id'] ?? ''); $pdo = db();
+  if ($id !== '') { $u = $pdo->prepare('UPDATE catalog SET ' . implode(',', array_map(fn($k) => "$k=?", array_keys($f))) . ' WHERE id=? AND workspace_id=?'); $u->execute([...array_values($f), $id, $ws]); }
+  else { $id = uuid(); $f += ['id' => $id, 'workspace_id' => $ws, 'created_at' => now()]; $pdo->prepare('INSERT INTO catalog(' . implode(',', array_keys($f)) . ') VALUES(' . implode(',', array_fill(0, count($f), '?')) . ')')->execute(array_values($f)); }
+  out(['ok' => true, 'id' => $id]);
+}
+if ($action === 'cat_del') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403);
+  db()->prepare('DELETE FROM catalog WHERE id=? AND workspace_id=?')->execute([(string)(body()['id'] ?? ''), $ws]); out(['ok' => true]);
 }
 if ($action === 'q_del') {
   csrf(); if (!$owner) out(['error' => 'owner'], 403);

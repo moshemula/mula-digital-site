@@ -95,6 +95,8 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.55}
 .chip{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;padding:6px 11px;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s;text-align:right}
 .chip:hover{border-color:var(--p);background:#FAF6FF}
 .chip small{color:var(--mut);margin-inline-start:4px}
+.chip i.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#C72C7C;margin-inline-end:6px;vertical-align:middle}
+.chip.pkg{border-color:#7A2BD4;background:linear-gradient(120deg,#FAF6FF,#FFF4EE);font-weight:600}
 .chip.sug{border-color:#E9D9FB;background:#FAF6FF}
 .sumbox{position:sticky;top:16px}
 .tl{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -140,7 +142,7 @@ const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice
 const VAT=18;
 const STN={draft:'טיוטה',sent:'נשלחה',viewed:'נצפתה',signed:'נחתמה',imported:'מהלוח'};
 // The owner's own standing prices. Everything else is learned from past quotes.
-const BASE=[
+const BASE_UNUSED=[
  {name:'אחסון ותחזוקה שוטפת לאתר',desc:'שרת ישראלי מהיר ומאובטח, גיבויים קבועים, תעודת אבטחה, תוספים בתשלום כלולים, ותחזוקה שוטפת.',price:120,kind:'month'},
  {name:'אבחון דיגיטלי',desc:'',price:1200,kind:'once'},
  {name:'צילום תדמית לעסק',desc:'',price:1500,kind:'once'},
@@ -149,7 +151,7 @@ const TERMS=`המחירים לא כוללים מע"מ.
 ההקמה משולמת במלואה בסגירה, ואז אני מתחיל לעבוד.
 הליווי החודשי משולם מראש, החל מהחודש שבו העבודה עולה לאוויר.
 מומלץ להתחיל ב־3 חודשים לפחות. זו המלצה, לא חובה.`;
-let Q=[],CT=[],BASEURL='',F='open',E=null,SQ='',DIRTY=false;
+let Q=[],CT=[],CAT=[],BASEURL='',F='open',E=null,SQ='',DIRTY=false;
 const TODAY=()=>iso(new Date());const isExp=q=>['sent','viewed'].includes(q.status)&&q.valid_until&&q.valid_until<TODAY();
 addEventListener('beforeunload',e=>{if(E&&DIRTY){e.preventDefault();e.returnValue=''}});
 document.addEventListener('input',e=>{if(E&&e.target.closest('.ed'))DIRTY=true});
@@ -157,14 +159,15 @@ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.cla
 function closeM(){document.getElementById('mod').classList.remove('on')}
 function modal(h){document.getElementById('mbox').innerHTML=h;document.getElementById('mod').classList.add('on')}
 const C=id=>CT.find(c=>c.id===id)||{biz:'ללא איש קשר',name:'',phone:'',email:''};
-async function load(){const d=await api('q_list');Q=d.quotes;CT=d.contacts;BASEURL=d.base}
+async function load(){const d=await api('q_list');Q=d.quotes;CT=d.contacts;BASEURL=d.base;CAT=d.catalog||[]}
 
 // ----- learning: what you charge for each item, and what goes together -----
 function learn(){const st=new Map(),pair=new Map();
  const all=[...Q].sort((a,b)=>a.created_at.localeCompare(b.created_at));
  for(const q of all){const names=[];for(const it of q.items){const k=it.name.trim();if(!k)continue;const s=st.get(k)||{name:k,n:0,price:0,kind:it.kind,desc:''};s.n++;s.price=it.price;s.kind=it.kind;if(it.desc)s.desc=it.desc;s.won=(s.won||0)+(q.status==='signed'?1:0);st.set(k,s);names.push(k)}
   for(const a of names)for(const b of names)if(a!==b){const m=pair.get(a)||new Map();m.set(b,(m.get(b)||0)+1);pair.set(a,m)}}
- for(const b of BASE)if(!st.has(b.name))st.set(b.name,{...b,n:0});else{const s=st.get(b.name);if(!s.desc)s.desc=b.desc}
+ for(const s of st.values())s.learned=true;
+ for(const c of CAT.filter(x=>x.type==='item')){const s=st.get(c.name)||{name:c.name,n:0};st.set(c.name,{...s,name:c.name,price:c.price,kind:c.kind,desc:c.descr||s.desc||'',learned:false,last:s.price,cid:c.id})}
  return{cat:[...st.values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,'he')),pair}}
 
 // ----- list -----
@@ -176,16 +179,49 @@ function kpis(){const open=Q.filter(q=>q.status==='sent'||q.status==='viewed');c
  <div class="k"><div class="l">נחתמו החודש</div><div class="v">${sigM.length}</div><span class="s">${money(sigM.reduce((a,q)=>a+q.one_time,0),sigM.reduce((a,q)=>a+q.monthly,0))}</span></div>
  <div class="k"><div class="l">אחוז סגירה</div><div class="v">${base?Math.round(sig.length/base*100)+'%':'—'}</div><span class="s">${sig.length} נחתמו מתוך ${base} שנשלחו</span></div></div>`}
 function list(){const y=scrollY;list0();if(!E)scrollTo({top:y,behavior:'instant'})}
-function list0(){
- const flt={open:q=>['draft','sent','viewed'].includes(q.status),signed:q=>q.status==='signed',imported:q=>q.status==='imported',all:q=>q.status!=='imported'}[F];
+function list0(){if(F==='cat')return catV();
+ const flt={cat:q=>false,open:q=>['draft','sent','viewed'].includes(q.status),signed:q=>q.status==='signed',imported:q=>q.status==='imported',all:q=>q.status!=='imported'}[F];
  const sq=SQ.trim();const rows=Q.filter(flt).filter(q=>!sq||(C(q.contact_id).biz+' '+q.title+' '+q.number).includes(sq));const imp=Q.some(q=>q.status==='imported');
- document.getElementById('pills').innerHTML=[['open','פתוחות'],['signed','נחתמו'],['all','הכל'],['imported','מהלוח (ללמידה)']].map(([k,t])=>`<button class="pill ${F===k?'on':''}" onclick="F='${k}';list()">${t}</button>`).join('');
+ document.getElementById('pills').innerHTML=[['open','פתוחות'],['signed','נחתמו'],['all','הכל'],['imported','מהלוח (ללמידה)'],['cat','קטלוג וחבילות']].map(([k,t])=>`<button class="pill ${F===k?'on':''}" onclick="F='${k}';list()">${t}</button>`).join('');
  const real=Q.filter(q=>q.status!=='imported').length;
  document.getElementById('sub').textContent=real?`${real} הצעות במערכת`:'עוד אין הצעות. מתחילים מ"הצעה חדשה".';
  document.getElementById('main').innerHTML=kpis()+`<div class="panel" style="margin-top:16px">
  <input class="inp" type="search" placeholder="חיפוש לפי לקוח, נושא או מספר הצעה" value="${esc(SQ)}" oninput="SQ=this.value;clearTimeout(list.t);list.t=setTimeout(()=>{list();const i=document.querySelector('input[type=search]');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)" style="margin:0 0 14px" aria-label="חיפוש הצעות">
  ${!imp?`<div class="learn"><span>כדי שהבונה ילמד מהמחירים האמיתיים שלך, אפשר להכניס את העסקאות שכבר בלוח כהצעות ארכיון. הן לא נשלחות לאף אחד.</span><button class="ib" onclick="imp()">ללמוד מהעסקאות בלוח</button></div>`:''}
  ${rows.length?`<div style="overflow-x:auto"><table><tr><th>מס׳</th><th>לקוח</th><th class="hide-m">נושא</th><th>סכום</th><th>מצב</th><th class="hide-m">תאריך</th><th></th></tr>${rows.map(q=>{const c=C(q.contact_id);return`<tr class="r" onclick="edit('${q.id}')"><td class="num">${q.number}</td><td><b style="font-weight:600">${esc(c.biz)}</b></td><td class="hide-m">${esc(q.title)}</td><td class="num">${money(q.one_time,q.monthly)}</td><td><span class="st ${isExp(q)?'draft':q.status}">${isExp(q)?'פג תוקף':STN[q.status]}</span>${q.views&&q.status!=='imported'?`<span class="viewed-i">${q.views} צפיות · אחרונה ${heDate(q.last_view)}</span>`:''}</td><td class="hide-m mut">${heDate(q.sent_at||q.created_at)}</td><td onclick="event.stopPropagation()">${q.status!=='imported'&&q.status!=='draft'?`<button class="ib" onclick="sendM('${q.id}')">שליחה</button>`:''}${q.status!=='imported'?`<a class="ib" href="${BASEURL+q.token}" target="_blank" rel="noopener">צפייה</a>`:''}${q.status==='signed'?`<button class="ib" onclick="sigM('${q.id}')">חתימה</button>`:''}<button class="ib" onclick="dup('${q.id}')">שכפול</button></td></tr>`}).join('')}</table></div>`:'<div class="empty">אין הצעות בתצוגה הזאת</div>'}</div>`}
+// ----- catalog & packages -----
+let PK=null;
+function catV(){
+ document.getElementById('pills').innerHTML=[['open','פתוחות'],['signed','נחתמו'],['all','הכל'],['imported','מהלוח (ללמידה)'],['cat','קטלוג וחבילות']].map(([k,t])=>`<button class="pill ${F===k?'on':''}" onclick="F='${k}';PK=null;list()">${t}</button>`).join('');
+ document.getElementById('sub').textContent='המחירים הקבועים שלך, וחבילות שנכנסות להצעה בלחיצה';
+ const items=CAT.filter(c=>c.type==='item'),pk=CAT.filter(c=>c.type==='pkg');const L=learn();
+ const lrn=L.cat.filter(c=>c.learned&&c.n>0).slice(0,12);
+ const row=c=>`<div class="li" data-cid="${c.id}"><div class="r1"><input class="inp n" value="${esc(c.name)}" aria-label="שם השירות"><select class="inp k" aria-label="סוג"><option value="once" ${c.kind!=='month'?'selected':''}>חד־פעמי</option><option value="month" ${c.kind==='month'?'selected':''}>חודשי</option></select><span class="q"></span><input class="inp p" inputmode="numeric" value="${c.price}" aria-label="מחיר"><button class="x" type="button" aria-label="מחיקה" onclick="catDel('${c.id}')">×</button></div><textarea class="inp" rows="1" placeholder="מה כלול (מופיע ללקוח)">${esc(c.descr||'')}</textarea><button class="ib" style="margin-top:8px" onclick="catSave(this)">שמירה</button></div>`;
+ const pkTot=p=>money(p.items.filter(i=>i.kind!=='month').reduce((a,i)=>a+i.qty*i.price,0),p.items.filter(i=>i.kind==='month').reduce((a,i)=>a+i.qty*i.price,0));
+ document.getElementById('main').innerHTML=`<div class="ed"><div class="panel f">
+ <b style="font-size:18px">השירותים שלך</b><p class="note" style="margin:4px 0 14px">המחיר כאן הוא מה שנכנס להצעה כברירת מחדל. אפשר תמיד לשנות בתוך ההצעה עצמה.</p>
+ <div class="lh hide-m"><span>שירות</span><span>סוג</span><span></span><span>מחיר (₪)</span><span></span></div>
+ ${items.map(row).join('')||'<div class="empty">עוד אין שירותים בקטלוג</div>'}
+ <button class="ib" onclick="catNew()">+ שירות חדש</button>
+ ${lrn.length?`<div style="margin-top:22px"><b>הופיעו בהצעות שלך ועוד לא בקטלוג</b><p class="note" style="margin:4px 0 8px">לחיצה מוסיפה לקטלוג עם המחיר האחרון שגבית.</p><div class="chips">${lrn.map(c=>`<button class="chip" onclick='catFrom(${JSON.stringify(c.name).replace(/'/g,"&#39;")})'>+ ${esc(c.name)} <small>${nis(c.price)}${c.kind==='month'?' לחודש':''} · ${c.n}×</small></button>`).join('')}</div></div>`:''}
+ </div><div class="panel"><b style="font-size:18px">חבילות</b><p class="note" style="margin:4px 0 14px">חבילה נכנסת להצעה בלחיצה אחת, עם כל השורות שלה.</p>
+ ${pk.map(p=>`<div class="li"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${esc(p.name)}</b><span class="num">${pkTot(p)}</span></div><div class="note" style="margin:4px 0 8px">${p.items.map(i=>esc(i.name)).join(' · ')}</div><button class="ib" onclick="pkEdit('${p.id}')">עריכה</button><button class="ib" style="color:#B91C1C" onclick="catDel('${p.id}')">מחיקה</button></div>`).join('')||'<div class="empty" style="padding:8px 0">עוד אין חבילות</div>'}
+ <button class="ib" onclick="pkEdit('')">+ חבילה חדשה</button><div id="pked"></div></div></div>`;
+ if(PK)pkDraw()}
+async function catSave(btn){const r=btn.closest('.li'),id=r.dataset.cid,n=r.querySelector('.n').value.trim();if(!n)return toast('צריך שם לשירות');
+ try{await api('cat_save',{id,type:'item',name:n,kind:r.querySelector('.k').value,price:+r.querySelector('.p').value.replace(/\D/g,'')||0,descr:r.querySelector('textarea').value});await load();list();toast('נשמר בקטלוג')}catch(e){if(e!==0)toast('השמירה לא הצליחה')}}
+async function catNew(){try{await api('cat_save',{type:'item',name:'שירות חדש',price:0,kind:'once',sort:999});await load();list();const ns=document.querySelectorAll('.li[data-cid] .n');const last=[...ns].find(i=>i.value==='שירות חדש');if(last){last.focus({preventScroll:true});last.select();last.scrollIntoView({block:'center'})}}catch(e){if(e!==0)toast('לא הצלחתי להוסיף')}}
+async function catFrom(name){const c=learn().cat.find(x=>x.name===name);try{await api('cat_save',{type:'item',name:c.name,price:c.price,kind:c.kind,descr:c.desc||''});await load();list();toast('נוסף לקטלוג')}catch(e){if(e!==0)toast('לא הצלחתי להוסיף')}}
+function catDel(id){const c=CAT.find(x=>x.id===id);modal(`<h3>למחוק את "${esc(c.name)}"?</h3><p>הצעות שכבר נשלחו לא משתנות.</p><button class="b1" style="background:#B91C1C" onclick="catDel2('${id}')">מחיקה</button><button class="b2" onclick="closeM()">ביטול</button>`)}
+async function catDel2(id){try{await api('cat_del',{id});closeM();await load();list();toast('נמחק')}catch(e){toast('המחיקה לא הצליחה')}}
+function pkEdit(id){const p=CAT.find(c=>c.id===id);PK=p?{id:p.id,name:p.name,items:p.items.map(i=>({...i}))}:{id:'',name:'',items:[]};pkDraw();document.getElementById('pked').scrollIntoView({block:'nearest'})}
+function pkDraw(){const items=CAT.filter(c=>c.type==='item');const w=document.getElementById('pked');if(!w)return;
+ w.innerHTML=`<div class="li" style="margin-top:12px;border-color:#E9D9FB"><label style="font-size:13.5px;font-weight:600;color:var(--mut)">שם החבילה<input class="inp" value="${esc(PK.name)}" placeholder="למשל: אתר תדמית + אחסון" oninput="PK.name=this.value"></label>
+ ${PK.items.map((i,k)=>`<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span style="flex:1">${esc(i.name)}</span><input class="inp" style="width:110px;margin:0" inputmode="numeric" value="${i.price}" aria-label="מחיר" oninput="PK.items[${k}].price=+this.value.replace(/\D/g,'')||0"><span class="mut" style="font-size:13px;width:44px">${i.kind==='month'?'לחודש':''}</span><button class="x" type="button" aria-label="הסרה" onclick="PK.items.splice(${k},1);pkDraw()">×</button></div>`).join('')}
+ <select class="inp" style="margin-top:10px" onchange="if(this.value){const c=CAT.find(x=>x.id===this.value);PK.items.push({name:c.name,desc:c.descr||'',qty:1,price:c.price,kind:c.kind});pkDraw()}"><option value="">+ הוספת שירות לחבילה</option>${items.map(c=>`<option value="${c.id}">${esc(c.name)} · ${Math.round(c.price).toLocaleString('he-IL')} ₪${c.kind==='month'?' לחודש':''}</option>`).join('')}</select>
+ <button class="b1" onclick="pkSave()">שמירת החבילה</button><button class="b2" onclick="PK=null;document.getElementById('pked').innerHTML=''">ביטול</button></div>`}
+async function pkSave(){if(!PK.name.trim())return toast('צריך שם לחבילה');if(!PK.items.length)return toast('צריך לפחות שירות אחד בחבילה');
+ try{await api('cat_save',{id:PK.id,type:'pkg',name:PK.name,items:PK.items});PK=null;await load();list();toast('החבילה נשמרה')}catch(e){if(e!==0)toast('השמירה לא הצליחה')}}
 async function imp(){try{const r=await api('q_import',{});await load();F='imported';list();toast(`נכנסו ${r.imported} עסקאות מהלוח ללמידה`)}catch(e){if(e!==0)toast('הייבוא לא הצליח')}}
 async function sigM(id){const q=Q.find(x=>x.id===id);try{const s=await api('q_sig',null,'&id='+id);modal(`<h3>החתימה על הצעה #${q.number}</h3><p>נחתם על ידי ${esc(s.signer_name)} ב־${heDate(s.signed_at)} מכתובת ${esc(s.signer_ip)}</p>${s.sign_hash?`<p style="font-size:12px;direction:ltr;text-align:left;word-break:break-all">${esc(s.sign_hash)}</p><p style="font-size:12.5px">טביעת אצבע של הנוסח שנחתם. אם מישהו יטען שההצעה שונתה, אפשר להוכיח מה בדיוק נחתם.</p>`:''}<img src="${s.signature}" alt="חתימה" style="max-width:100%;border:1px solid var(--line);border-radius:12px;display:block"><button class="b2" onclick="closeM()">סגירה</button>`)}catch(e){toast('לא הצלחתי לטעון את החתימה')}}
 function dup(id){const q=Q.find(x=>x.id===id);edit(null,{...q,id:'',status:'draft',title:q.title,valid_until:''})}
@@ -203,7 +239,7 @@ function drawEd0(){const locked=E.status==='signed';const L=learn();
  document.getElementById('pills').innerHTML=`<button class="pill" onclick="if(DIRTY&&!confirmLeave())return;history.replaceState(null,'',location.pathname);E=null;DIRTY=false;list();scrollTo(0,0)">← לכל ההצעות</button>`;
  const used=new Set(E.items.map(i=>i.name));const sug=new Map();for(const it of E.items){for(const[b,n]of(L.pair.get(it.name)||[]))if(!used.has(b))sug.set(b,(sug.get(b)||0)+n)}
  const sugL=[...sug].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n])=>L.cat.find(c=>c.name===n)).filter(Boolean);
- const chip=(c,cls='')=>`<button type="button" class="chip ${cls}" onclick='addItem(${JSON.stringify(c.name).replace(/'/g,"&#39;")})'>${esc(c.name)} <small>${nis(c.price)}${c.kind==='month'?' לחודש':''}${c.n?' · '+c.n+'×':''}</small></button>`;
+ const chip=(c,cls='')=>`<button type="button" class="chip ${cls}" onclick='addItem(${JSON.stringify(c.name).replace(/'/g,"&#39;")})'>${c.learned?'<i class="dot" title="נלמד מהצעות קודמות"></i>':''}${esc(c.name)} <small>${nis(c.price)}${c.kind==='month'?' לחודש':''}${c.n?' · '+c.n+'×':''}</small></button>`;
  const dis=locked?'disabled':'';
  document.getElementById('main').innerHTML=`<div class="ed"><div class="panel f">
  <div class="two"><label>לקוח<select class="inp" id="e_c" ${dis} onchange="E.contact_id=this.value"><option value="">בחירת איש קשר...</option>${CT.map(c=>`<option value="${c.id}" ${c.id===E.contact_id?'selected':''}>${esc(c.biz)}${c.name&&c.name!==c.biz?' · '+esc(c.name):''}</option>`).join('')}</select></label>
@@ -212,11 +248,13 @@ function drawEd0(){const locked=E.status==='signed';const L=learn();
  <label style="margin-bottom:4px">שורות בהצעה</label>${E.items.length?'<div class="lh hide-m"><span>שירות</span><span>סוג</span><span>כמות</span><span>מחיר ליחידה (₪)</span><span></span></div>':''}
  <div id="lines">${E.items.map((it,i)=>`<div class="li"><div class="r1"><input class="inp n" ${dis} value="${esc(it.name)}" aria-label="שם השירות" oninput="E.items[${i}].name=this.value"><select class="inp k" ${dis} aria-label="סוג" onchange="E.items[${i}].kind=this.value;tot()"><option value="once" ${it.kind!=='month'?'selected':''}>חד־פעמי</option><option value="month" ${it.kind==='month'?'selected':''}>חודשי</option></select><input class="inp q" ${dis} inputmode="numeric" value="${it.qty}" aria-label="כמות" oninput="E.items[${i}].qty=Math.max(1,+this.value.replace(/\\D/g,'')||1);tot()"><input class="inp p" ${dis} inputmode="numeric" value="${it.price}" aria-label="מחיר" oninput="E.items[${i}].price=+this.value.replace(/\\D/g,'')||0;tot()"><button class="x" ${dis} type="button" aria-label="מחיקת שורה" onclick="E.items.splice(${i},1);DIRTY=true;drawEd()">×</button></div><textarea class="inp" ${dis} rows="1" placeholder="מה כלול (לא חובה)" oninput="E.items[${i}].desc=this.value">${esc(it.desc)}</textarea></div>`).join('')||'<div class="empty" style="padding:12px 0">עוד אין שורות. בוחרים מהקטלוג למטה, או שורה חופשית.</div>'}</div>
  ${locked?'':`${sugL.length?`<div style="font-size:13px;color:var(--mut);margin-top:6px">בדרך כלל הולך יחד עם מה שבחרת:</div><div class="chips">${sugL.map(c=>chip(c,'sug')).join('')}</div>`:''}
- <div style="font-size:13px;color:var(--mut);margin-top:6px">הקטלוג שלך (המחיר האחרון שגבית, וכמה פעמים הופיע):</div><div class="chips">${L.cat.filter(c=>!used.has(c.name)).slice(0,24).map(c=>chip(c)).join('')}<button type="button" class="chip" style="border-style:dashed" onclick="E.items.push({name:'',desc:'',qty:1,price:0,kind:'once'});drawEd();document.querySelectorAll('#lines .n')[E.items.length-1].focus({preventScroll:true})">+ שורה חופשית</button></div>`}
+ ${CAT.some(c=>c.type==='pkg')?`<div style="font-size:13px;color:var(--mut);margin-top:6px">חבילות מוכנות (נכנסות בלחיצה אחת):</div><div class="chips">${CAT.filter(c=>c.type==='pkg').map(p=>`<button type="button" class="chip pkg" onclick="addPkg('${p.id}')">${esc(p.name)} <small>${money(p.items.filter(i=>i.kind!=='month').reduce((a,i)=>a+i.qty*i.price,0),p.items.filter(i=>i.kind==='month').reduce((a,i)=>a+i.qty*i.price,0))}</small></button>`).join('')}</div>`:''}
+ <div style="font-size:13px;color:var(--mut);margin-top:6px">הקטלוג שלך (שירותים מסומנים בנקודה נלמדו מהצעות קודמות, עם המחיר האחרון שגבית):</div><div class="chips">${L.cat.filter(c=>!used.has(c.name)).slice(0,24).map(c=>chip(c)).join('')}<button type="button" class="chip" style="border-style:dashed" onclick="E.items.push({name:'',desc:'',qty:1,price:0,kind:'once'});drawEd();document.querySelectorAll('#lines .n')[E.items.length-1].focus({preventScroll:true})">+ שורה חופשית</button></div>`}
  <div class="two"><label>הנחה על ההקמה (₪)<input class="inp" ${dis} inputmode="numeric" value="${E.discount||''}" oninput="E.discount=+this.value.replace(/\\D/g,'')||0;tot()"></label><label>בתוקף עד<input class="inp" ${dis} type="date" value="${E.valid_until||''}" onchange="E.valid_until=this.value"></label></div>
  <label>מה לא כלול (לא חובה)<textarea class="inp" ${dis} rows="2" placeholder="למשל: תקציב הפרסום עצמו משולם ישירות לגוגל" oninput="E.excluded=this.value">${esc(E.excluded||'')}</textarea></label>
  <label>תנאים<textarea class="inp" ${dis} rows="5" oninput="E.terms=this.value">${esc(E.terms)}</textarea></label>
  </div><div class="panel sumbox" id="sum"></div></div>`;tot()}
+function addPkg(id){const p=CAT.find(c=>c.id===id);if(!p)return;for(const i of p.items)E.items.push({...i});if(!E.title)E.title=p.name;DIRTY=true;drawEd();toast('החבילה נוספה: '+p.name)}
 function confirmLeave(){return window.confirm('יש שינויים שלא נשמרו. לצאת בלי לשמור?')}
 function addItem(name){const c=learn().cat.find(x=>x.name===name);E.items.push({name:c.name,desc:c.desc||'',qty:1,price:c.price,kind:c.kind||'once'});DIRTY=true;drawEd()}
 function totals(){let o=0,m=0;for(const i of E.items){const v=(i.qty||1)*(i.price||0);i.kind==='month'?m+=v:o+=v}const disc=Math.min(o,E.discount||0);return{o:o-disc,m,disc}}
