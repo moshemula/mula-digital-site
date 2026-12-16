@@ -175,7 +175,8 @@ function kpis(){const open=Q.filter(q=>q.status==='sent'||q.status==='viewed');c
  <div class="k"><div class="l">נצפו ועדיין לא נחתמו</div><div class="v">${seen.length}</div><span class="s">${seen.length?'זה הרגע להרים טלפון':'אין כרגע'}</span></div>
  <div class="k"><div class="l">נחתמו החודש</div><div class="v">${sigM.length}</div><span class="s">${money(sigM.reduce((a,q)=>a+q.one_time,0),sigM.reduce((a,q)=>a+q.monthly,0))}</span></div>
  <div class="k"><div class="l">אחוז סגירה</div><div class="v">${base?Math.round(sig.length/base*100)+'%':'—'}</div><span class="s">${sig.length} נחתמו מתוך ${base} שנשלחו</span></div></div>`}
-function list(){
+function list(){const y=scrollY;list0();if(!E)scrollTo({top:y,behavior:'instant'})}
+function list0(){
  const flt={open:q=>['draft','sent','viewed'].includes(q.status),signed:q=>q.status==='signed',imported:q=>q.status==='imported',all:q=>q.status!=='imported'}[F];
  const sq=SQ.trim();const rows=Q.filter(flt).filter(q=>!sq||(C(q.contact_id).biz+' '+q.title+' '+q.number).includes(sq));const imp=Q.some(q=>q.status==='imported');
  document.getElementById('pills').innerHTML=[['open','פתוחות'],['signed','נחתמו'],['all','הכל'],['imported','מהלוח (ללמידה)']].map(([k,t])=>`<button class="pill ${F===k?'on':''}" onclick="F='${k}';list()">${t}</button>`).join('');
@@ -194,11 +195,12 @@ function edit(id,from){if(E&&DIRTY&&!confirmLeave())return;DIRTY=false;const q=f
  const d=new Date();d.setDate(d.getDate()+14);
  E=q?{...q,items:q.items.map(i=>({...i}))}:{id:'',contact_id:(location.hash.match(/new=([\w-]+)/)||[])[1]||'',title:'',intro:'',items:[],discount:0,terms:TERMS,valid_until:iso(d),status:'draft'};
  if(!E.valid_until)E.valid_until=iso(d);if(!E.terms&&E.status==='imported')E.terms=TERMS;
- drawEd();scrollTo(0,0)}
-function drawEd(){const locked=E.status==='signed';const L=learn();
+ drawEd0();scrollTo(0,0)}
+function drawEd(){const y=scrollY,ae=document.activeElement,aeIdx=ae&&ae.closest&&ae.closest('.ed')?[...document.querySelectorAll('.ed input,.ed textarea,.ed select')].indexOf(ae):-1;drawEd0();scrollTo({top:y,behavior:'instant'});if(aeIdx>=0){const f=document.querySelectorAll('.ed input,.ed textarea,.ed select')[aeIdx];if(f)f.focus({preventScroll:true})}}
+function drawEd0(){const locked=E.status==='signed';const L=learn();
  document.getElementById('h1').textContent=E.id?`הצעה #${E.number}`:'הצעה חדשה';
  document.getElementById('sub').textContent=E.id?`${STN[E.status]}${E.views?` · ${E.views} צפיות`:''}${locked?' · נחתמה, אי אפשר לערוך. אפשר לשכפל.':''}`:'בוחרים לקוח, מוסיפים שורות, ושולחים קישור';
- document.getElementById('pills').innerHTML=`<button class="pill" onclick="if(DIRTY&&!confirmLeave())return;history.replaceState(null,'',location.pathname);E=null;DIRTY=false;list()">← לכל ההצעות</button>`;
+ document.getElementById('pills').innerHTML=`<button class="pill" onclick="if(DIRTY&&!confirmLeave())return;history.replaceState(null,'',location.pathname);E=null;DIRTY=false;list();scrollTo(0,0)">← לכל ההצעות</button>`;
  const used=new Set(E.items.map(i=>i.name));const sug=new Map();for(const it of E.items){for(const[b,n]of(L.pair.get(it.name)||[]))if(!used.has(b))sug.set(b,(sug.get(b)||0)+n)}
  const sugL=[...sug].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n])=>L.cat.find(c=>c.name===n)).filter(Boolean);
  const chip=(c,cls='')=>`<button type="button" class="chip ${cls}" onclick='addItem(${JSON.stringify(c.name).replace(/'/g,"&#39;")})'>${esc(c.name)} <small>${nis(c.price)}${c.kind==='month'?' לחודש':''}${c.n?' · '+c.n+'×':''}</small></button>`;
@@ -210,7 +212,7 @@ function drawEd(){const locked=E.status==='signed';const L=learn();
  <label style="margin-bottom:4px">שורות בהצעה</label>${E.items.length?'<div class="lh hide-m"><span>שירות</span><span>סוג</span><span>כמות</span><span>מחיר ליחידה (₪)</span><span></span></div>':''}
  <div id="lines">${E.items.map((it,i)=>`<div class="li"><div class="r1"><input class="inp n" ${dis} value="${esc(it.name)}" aria-label="שם השירות" oninput="E.items[${i}].name=this.value"><select class="inp k" ${dis} aria-label="סוג" onchange="E.items[${i}].kind=this.value;tot()"><option value="once" ${it.kind!=='month'?'selected':''}>חד־פעמי</option><option value="month" ${it.kind==='month'?'selected':''}>חודשי</option></select><input class="inp q" ${dis} inputmode="numeric" value="${it.qty}" aria-label="כמות" oninput="E.items[${i}].qty=Math.max(1,+this.value.replace(/\\D/g,'')||1);tot()"><input class="inp p" ${dis} inputmode="numeric" value="${it.price}" aria-label="מחיר" oninput="E.items[${i}].price=+this.value.replace(/\\D/g,'')||0;tot()"><button class="x" ${dis} type="button" aria-label="מחיקת שורה" onclick="E.items.splice(${i},1);DIRTY=true;drawEd()">×</button></div><textarea class="inp" ${dis} rows="1" placeholder="מה כלול (לא חובה)" oninput="E.items[${i}].desc=this.value">${esc(it.desc)}</textarea></div>`).join('')||'<div class="empty" style="padding:12px 0">עוד אין שורות. בוחרים מהקטלוג למטה, או שורה חופשית.</div>'}</div>
  ${locked?'':`${sugL.length?`<div style="font-size:13px;color:var(--mut);margin-top:6px">בדרך כלל הולך יחד עם מה שבחרת:</div><div class="chips">${sugL.map(c=>chip(c,'sug')).join('')}</div>`:''}
- <div style="font-size:13px;color:var(--mut);margin-top:6px">הקטלוג שלך (המחיר האחרון שגבית, וכמה פעמים הופיע):</div><div class="chips">${L.cat.filter(c=>!used.has(c.name)).slice(0,24).map(c=>chip(c)).join('')}<button type="button" class="chip" style="border-style:dashed" onclick="E.items.push({name:'',desc:'',qty:1,price:0,kind:'once'});drawEd();document.querySelectorAll('#lines .n')[E.items.length-1].focus()">+ שורה חופשית</button></div>`}
+ <div style="font-size:13px;color:var(--mut);margin-top:6px">הקטלוג שלך (המחיר האחרון שגבית, וכמה פעמים הופיע):</div><div class="chips">${L.cat.filter(c=>!used.has(c.name)).slice(0,24).map(c=>chip(c)).join('')}<button type="button" class="chip" style="border-style:dashed" onclick="E.items.push({name:'',desc:'',qty:1,price:0,kind:'once'});drawEd();document.querySelectorAll('#lines .n')[E.items.length-1].focus({preventScroll:true})">+ שורה חופשית</button></div>`}
  <div class="two"><label>הנחה על ההקמה (₪)<input class="inp" ${dis} inputmode="numeric" value="${E.discount||''}" oninput="E.discount=+this.value.replace(/\\D/g,'')||0;tot()"></label><label>בתוקף עד<input class="inp" ${dis} type="date" value="${E.valid_until||''}" onchange="E.valid_until=this.value"></label></div>
  <label>מה לא כלול (לא חובה)<textarea class="inp" ${dis} rows="2" placeholder="למשל: תקציב הפרסום עצמו משולם ישירות לגוגל" oninput="E.excluded=this.value">${esc(E.excluded||'')}</textarea></label>
  <label>תנאים<textarea class="inp" ${dis} rows="5" oninput="E.terms=this.value">${esc(E.terms)}</textarea></label>
