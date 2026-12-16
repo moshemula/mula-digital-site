@@ -617,113 +617,194 @@
   </section>
 
   <style id="pk-css">
-#pk{--pk-g:linear-gradient(120deg,#E8003D,#7B2FBE);--pk-ink:#111;--pk-soft:#3f3f46;--pk-mut:#8A8A92;--pk-line:#ECECEC;--pk-sf:#FAFAFA;padding:64px 0 40px;background:#fff}
-#pk .pk-w{max-width:1200px;margin:0 auto;padding:0 20px}
-#pk .pk-h{display:flex;align-items:center;gap:12px;font-family:'Heebo',sans-serif;font-weight:900;font-size:clamp(22px,2.6vw,30px);color:var(--pk-ink);margin:0 0 6px}
-#pk .pk-n{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:var(--pk-g);color:#fff;display:grid;place-items:center;font-size:17px;line-height:1}
-#pk .pk-sub{color:var(--pk-soft);font-size:16.5px;margin:0 0 22px}
-#pk .pk-blk+.pk-blk{margin-top:52px}
-#pk .pk-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#pk .pk-goal{position:relative;background:#fff;border:1.5px solid var(--pk-line);border-radius:18px;padding:18px;cursor:pointer;text-align:right;font-family:'Assistant',sans-serif;color:var(--pk-ink);transition:transform .25s,border-color .25s,box-shadow .25s}
-#pk .pk-goal:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(123,47,190,.45)}
-#pk .pk-goal:focus-visible,#pk .pk-svc:focus-visible,#pk .pk-btn:focus-visible{outline:3px solid rgba(123,47,190,.45);outline-offset:2px}
-#pk .pk-ic{width:42px;height:42px;border-radius:12px;background:#F6F3FA;color:#7B2FBE;display:grid;place-items:center;margin-bottom:10px;transition:.25s}
-#pk .pk-ic svg{width:22px;height:22px}
-#pk .pk-goal strong{display:block;font-family:'Heebo',sans-serif;font-size:16.5px;font-weight:800}
-#pk .pk-goal small{display:block;color:var(--pk-mut);font-size:14px;margin-top:2px}
-#pk .pk-goal.on{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--pk-g) border-box}
-#pk .pk-goal.on .pk-ic{background:var(--pk-g);color:#fff}
-#pk .pk-ck{position:absolute;top:14px;left:14px;width:24px;height:24px;border-radius:50%;background:var(--pk-g);color:#fff;display:none;align-items:center;justify-content:center}
-#pk .pk-ck svg{width:13px;height:13px}
-#pk .pk-goal.on .pk-ck{display:flex}
-#pk .pk-lay{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
-#pk .pk-cat{margin-bottom:26px}
-#pk .pk-cat h3{font-family:'Heebo',sans-serif;font-size:15px;font-weight:800;color:var(--pk-soft);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--pk-line)}
-#pk .pk-svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-#pk .pk-svc{background:#fff;border:1.5px solid var(--pk-line);border-radius:18px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color .25s,box-shadow .25s,background .25s}
-#pk .pk-svc:hover{border-color:#d9d3e4}
-#pk .pk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-#pk .pk-name{font-family:'Heebo',sans-serif;font-weight:800;font-size:16px;color:var(--pk-ink)}
-#pk .pk-tog{flex:0 0 42px;width:42px;height:24px;border-radius:999px;background:#E4E4E7;position:relative;transition:.25s}
-#pk .pk-tog::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.25s}
-#pk .pk-svc.on{border-color:rgba(123,47,190,.5);background:#FCFAFE;box-shadow:0 12px 28px -18px rgba(123,47,190,.6)}
-#pk .pk-svc.on .pk-tog{background:var(--pk-g)}
-#pk .pk-svc.on .pk-tog::after{right:21px}
-#pk .pk-feat{font-size:14.5px;color:var(--pk-soft);line-height:1.5}
-#pk .pk-ben{font-family:'Heebo',sans-serif;font-size:15px;font-weight:800;color:var(--pk-ink);line-height:1.45;border-right:3px solid #E8003D;padding-right:9px;margin-top:2px}
-#pk .pk-price{margin-top:auto;padding-top:8px;font-size:14px;color:var(--pk-mut)}
-#pk .pk-price b{font-family:'Heebo',sans-serif;color:var(--pk-ink);font-size:18px;font-weight:900}
-#pk .pk-tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
-#pk .pk-tot div{background:rgba(255,255,255,.07);border-radius:14px;padding:12px}
-#pk .pk-tot small{display:block;color:rgba(255,255,255,.6);font-size:12.5px}
-#pk .pk-tot b{display:block;font-family:'Heebo',sans-serif;font-size:23px;font-weight:900;line-height:1.25;color:#fff}
-#pk .pk-tot em{font-style:normal;font-size:13px;font-weight:500;color:rgba(255,255,255,.6)}
-#pk .pk-tags{padding-top:6px;display:flex;gap:6px;flex-wrap:wrap}
-#pk .pk-tag{font-family:'Heebo',sans-serif;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#F4F4F5;color:var(--pk-soft)}
-#pk .pk-tag.rec{background:var(--pk-g);color:#fff}
+/* ---------- בונה החבילה: פרימיום כהה ---------- */
+.pk-clients{position:relative;overflow:hidden;background:#0B0B0F;padding:clamp(44px,6vw,80px) 0 clamp(40px,5vw,70px);border-top:1px solid rgba(255,255,255,.06)}
+.pk-clients::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:radial-gradient(40% 50% at 70% 50%,rgba(232,0,61,.16),transparent 70%),radial-gradient(40% 50% at 30% 50%,rgba(123,47,190,.2),transparent 70%);pointer-events:none}
+.pk-clients .pk-cl-h{position:relative;text-align:center;font-family:'Heebo',sans-serif;font-weight:900;font-size:clamp(22px,3vw,34px);color:#fff;margin:0 0 8px;letter-spacing:-.01em}
+.pk-clients .pk-cl-h span{background:linear-gradient(120deg,#FF3B6B,#B56CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pk-clients .pk-cl-s{position:relative;text-align:center;color:rgba(255,255,255,.62);font-size:16px;margin:0 0 clamp(26px,4vw,44px)}
+.pk-clients .logo-rows{position:relative;display:flex;flex-direction:column;gap:16px;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.pk-clients .logo-row{display:flex;direction:ltr;align-items:center;gap:18px;width:max-content;will-change:transform}
+.pk-clients .logo-row.scroll-right{animation:pkmr 110s linear infinite}
+.pk-clients .logo-row.scroll-left{animation:pkml 120s linear infinite}
+.pk-clients .logo-rows:hover .logo-row{animation-play-state:paused}
+@keyframes pkmr{to{transform:translateX(calc(-100% / 3))}}
+@keyframes pkml{from{transform:translateX(calc(-100% / 3))}to{transform:translateX(0)}}
+.pk-clients .brand{flex:none;width:clamp(128px,12.5vw,176px);height:clamp(60px,6vw,80px);display:flex;align-items:center;justify-content:center;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 30px -12px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.pk-clients .brand:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 0 0 2px rgba(181,108,255,.55),0 18px 40px -14px rgba(232,0,61,.55)}
+.pk-clients .brand img{max-height:clamp(34px,3.8vw,50px);max-width:clamp(96px,10.5vw,140px);width:auto;object-fit:contain}
+#pk{--g:linear-gradient(120deg,#E8003D,#7B2FBE);--gl:linear-gradient(120deg,#FF3B6B,#B56CFF);--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.075);--ln:rgba(255,255,255,.1);--mut:rgba(255,255,255,.62);position:relative;overflow:hidden;background:#0B0B0F;color:#fff;padding:clamp(56px,7vw,96px) 0 clamp(60px,7vw,100px);isolation:isolate}
+#pk .pk-aur{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#pk .pk-aur i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5}
+#pk .pk-aur i:nth-child(1){width:46vw;height:46vw;top:-12vw;right:-10vw;background:#E8003D;opacity:.22;animation:pkf1 22s ease-in-out infinite}
+#pk .pk-aur i:nth-child(2){width:50vw;height:50vw;top:30%;left:-18vw;background:#7B2FBE;opacity:.28;animation:pkf2 26s ease-in-out infinite}
+#pk .pk-aur i:nth-child(3){width:30vw;height:30vw;bottom:-10vw;right:25%;background:#B0127A;opacity:.18;animation:pkf1 30s ease-in-out infinite reverse}
+@keyframes pkf1{50%{transform:translate(-6vw,8vh) scale(1.12)}}
+@keyframes pkf2{50%{transform:translate(7vw,-6vh) scale(.92)}}
+#pk .pk-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+#pk .pk-mark{position:absolute;z-index:-1;width:min(60vw,720px);top:8%;left:-6%;opacity:.035;filter:grayscale(1) brightness(3);pointer-events:none;transform:rotate(-8deg)}
+#pk .pk-w{max-width:1340px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+#pk .pk-steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 46px}
+#pk .pk-st{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 18px;border-radius:999px;background:var(--card);border:1px solid var(--ln);font-family:'Heebo',sans-serif;font-weight:700;font-size:14.5px;color:var(--mut);transition:.4s}
+#pk .pk-st b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;font-size:13px;line-height:1;transition:.4s}
+#pk .pk-st.on{color:#fff;border-color:rgba(181,108,255,.45);background:rgba(123,47,190,.14)}
+#pk .pk-st.on b{background:var(--g);box-shadow:0 0 18px rgba(232,0,61,.5)}
+#pk .pk-st-ln{width:34px;height:2px;align-self:center;border-radius:2px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+#pk .pk-st-ln::after{content:"";position:absolute;inset:0;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .6s}
+#pk .pk-st-ln.on::after{transform:scaleX(1)}
+#pk .pk-h{display:flex;align-items:center;gap:14px;font-family:'Heebo',sans-serif;font-weight:900;font-size:clamp(24px,3vw,36px);letter-spacing:-.01em;color:#fff;margin:0 0 8px;line-height:1.15}
+#pk .pk-n{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--g);display:grid;place-items:center;font-size:18px;line-height:1;box-shadow:0 10px 26px -8px rgba(232,0,61,.6)}
+#pk .pk-sub{color:var(--mut);font-size:17px;margin:0 0 26px;max-width:640px}
+#pk .pk-blk+.pk-blk{margin-top:72px}
+#pk .pk-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#pk .pk-goal{position:relative;overflow:hidden;text-align:right;font-family:'Assistant',sans-serif;color:#fff;background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:20px 20px 18px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s,box-shadow .35s}
+#pk .pk-goal::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(181,108,255,.18),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+#pk .pk-goal:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22)}
+#pk .pk-goal:hover::before{opacity:1}
+#pk .pk-goal.on{background:rgba(123,47,190,.16);border-color:rgba(255,59,107,.6);box-shadow:0 20px 50px -24px rgba(232,0,61,.7),inset 0 0 0 1px rgba(181,108,255,.35)}
+#pk .pk-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:#E9D8FF;margin-bottom:12px;transition:.35s}
+#pk .pk-ic svg{width:23px;height:23px}
+#pk .pk-goal.on .pk-ic{background:var(--g);color:#fff;box-shadow:0 0 24px rgba(232,0,61,.45)}
+#pk .pk-goal strong{display:block;font-family:'Heebo',sans-serif;font-size:17.5px;font-weight:800}
+#pk .pk-goal small{display:block;color:var(--mut);font-size:14.5px;margin-top:3px}
+#pk .pk-ck{position:absolute;top:16px;left:16px;width:26px;height:26px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#pk .pk-ck svg{width:14px;height:14px}
+#pk .pk-goal.on .pk-ck{transform:scale(1)}
+#pk .pk-lay{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:32px;align-items:start}
+#pk .pk-cat{margin-bottom:34px}
+#pk .pk-cat h3{display:flex;align-items:center;gap:10px;font-family:'Heebo',sans-serif;font-size:15.5px;font-weight:800;color:#fff;margin:0 0 14px}
+#pk .pk-cat h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14))}
+#pk .pk-cat h3 i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 12px #E8003D}
+#pk .pk-svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+#pk .pk-svc{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:18px;cursor:pointer;display:flex;flex-direction:column;gap:7px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s,box-shadow .35s}
+#pk .pk-svc::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(255,59,107,.13),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+#pk .pk-svc:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22)}
+#pk .pk-svc:hover::before{opacity:1}
+#pk .pk-svc.on{background:rgba(123,47,190,.13);border-color:rgba(181,108,255,.55);box-shadow:0 18px 44px -24px rgba(123,47,190,.9)}
+#pk .pk-svc.on::after{content:"";position:absolute;top:0;right:0;left:0;height:2px;background:var(--gl)}
+#pk .pk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#pk .pk-name{font-family:'Heebo',sans-serif;font-weight:800;font-size:16.5px;color:#fff;line-height:1.35}
+#pk .pk-tog{flex:0 0 44px;width:44px;height:25px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;transition:.3s}
+#pk .pk-tog::after{content:"";position:absolute;top:3px;right:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:right .35s cubic-bezier(.3,1.5,.5,1)}
+#pk .pk-svc.on .pk-tog{background:var(--g);box-shadow:0 0 16px rgba(232,0,61,.5)}
+#pk .pk-svc.on .pk-tog::after{right:22px}
+#pk .pk-feat{font-size:14.5px;color:var(--mut);line-height:1.5}
+#pk .pk-ben{font-family:'Heebo',sans-serif;font-size:15px;font-weight:800;color:#fff;line-height:1.45;border-right:3px solid #FF3B6B;padding-right:10px;margin-top:2px}
+#pk .pk-price{margin-top:auto;padding-top:10px;font-size:14px;color:var(--mut)}
+#pk .pk-price b{font-family:'Heebo',sans-serif;color:#fff;font-size:20px;font-weight:900}
+#pk .pk-tags{display:flex;gap:6px;flex-wrap:wrap;padding-top:4px}
+#pk .pk-tag{font-family:'Heebo',sans-serif;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75)}
+#pk .pk-tag.rec{background:var(--g);color:#fff}
 #pk .pk-tag[hidden]{display:none}
-#pk .pk-sum{position:sticky;top:96px;background:#0B0B0F;color:#fff;border-radius:24px;padding:24px;box-shadow:0 24px 50px -24px rgba(11,11,15,.55)}
-#pk .pk-sum h4{font-family:'Heebo',sans-serif;font-size:20px;font-weight:900;margin:0 0 2px;color:#fff}
-#pk .pk-cnt{font-size:14px;color:rgba(255,255,255,.6);margin:0 0 14px}
-#pk .pk-list{max-height:240px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-#pk .pk-it{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;background:rgba(255,255,255,.06);padding:9px 12px;border-radius:11px}
-#pk .pk-it span:last-child{color:rgba(255,255,255,.55);white-space:nowrap;font-size:13px}
-#pk .pk-empty{font-size:14.5px;color:rgba(255,255,255,.6);background:rgba(255,255,255,.06);padding:16px;border-radius:12px;text-align:center}
-#pk .pk-note{font-size:13.5px;color:rgba(255,255,255,.65);line-height:1.6;margin:0 0 16px}
-#pk .pk-f input[type=text],#pk .pk-f input[type=tel]{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:12px 14px;font-family:'Assistant',sans-serif;font-size:16px;margin-bottom:8px;text-align:right;direction:rtl}
+#pk .pk-sum{position:sticky;top:96px;max-height:calc(100vh - 116px);display:flex;flex-direction:column;border-radius:26px;padding:24px;background:linear-gradient(180deg,rgba(28,22,40,.92),rgba(14,12,20,.95)) padding-box,linear-gradient(160deg,rgba(255,59,107,.7),rgba(181,108,255,.25) 40%,rgba(255,255,255,.06)) border-box;border:1.5px solid transparent;box-shadow:0 30px 80px -30px rgba(123,47,190,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#pk .pk-sum-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+#pk .pk-sum h4{font-family:'Heebo',sans-serif;font-size:21px;font-weight:900;margin:0;color:#fff}
+#pk .pk-cnt{font-family:'Heebo',sans-serif;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);padding:4px 12px;border-radius:999px;margin:0}
+#pk .pk-list{flex:1 1 auto;min-height:60px;overflow:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:14px;padding-left:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+#pk .pk-it{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;background:rgba(255,255,255,.06);padding:10px 12px;border-radius:12px;animation:pkin .45s cubic-bezier(.2,.8,.2,1)}
+#pk .pk-it span:last-child{color:var(--mut);white-space:nowrap;font-size:13px}
+@keyframes pkin{from{opacity:0;transform:translateX(-14px)}}
+#pk .pk-empty{font-size:14.5px;color:var(--mut);background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.15);padding:18px;border-radius:14px;text-align:center}
+#pk .pk-tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+#pk .pk-tot div{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:16px;padding:13px 14px}
+#pk .pk-tot div::before{content:"";position:absolute;top:0;right:0;width:40%;height:2px;background:var(--gl)}
+#pk .pk-tot small{display:block;color:var(--mut);font-size:12.5px}
+#pk .pk-tot b{display:block;font-family:'Heebo',sans-serif;font-size:26px;font-weight:900;line-height:1.25;color:#fff;font-variant-numeric:tabular-nums}
+#pk .pk-tot em{display:block;font-style:normal;font-size:12.5px;font-weight:500;color:var(--mut)}
+#pk .pk-note{font-size:13px;color:var(--mut);line-height:1.6;margin:0 0 14px}
+#pk .pk-f input[type=text],#pk .pk-f input[type=tel]{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:13px;padding:12px 14px;font-family:'Assistant',sans-serif;font-size:16px;margin-bottom:8px;text-align:right;direction:rtl;transition:border-color .25s,box-shadow .25s}
 #pk .pk-f input::placeholder{color:rgba(255,255,255,.45)}
-#pk .pk-f input:focus{outline:none;border-color:#E8003D}
-#pk .pk-chk{display:flex;gap:8px;align-items:center;font-size:13.5px;color:rgba(255,255,255,.7);margin:4px 0 10px;cursor:pointer}
+#pk .pk-f input:focus{outline:none;border-color:#FF3B6B;box-shadow:0 0 0 4px rgba(232,0,61,.18)}
+#pk .pk-chk{display:flex;gap:8px;align-items:center;font-size:13.5px;color:rgba(255,255,255,.72);margin:2px 0 8px;cursor:pointer}
 #pk .pk-chk input{accent-color:#E8003D;width:18px;height:18px;flex:0 0 18px}
-#pk .pk-err{color:#FF8A9E;font-size:13.5px;min-height:20px;margin-bottom:6px}
-#pk .pk-btn{width:100%;border:0;background:var(--pk-g);color:#fff;font-family:'Heebo',sans-serif;font-weight:800;font-size:16.5px;padding:15px;border-radius:14px;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s}
-#pk .pk-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(232,0,61,.6)}
-#pk .pk-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
-#pk .pk-done{display:none;text-align:center}
-#pk .pk-done.show{display:block}
+#pk .pk-err{color:#FF8A9E;font-size:13.5px;min-height:20px;margin-bottom:4px}
+#pk .pk-btn{position:relative;overflow:hidden;width:100%;border:0;background:var(--g);color:#fff;font-family:'Heebo',sans-serif;font-weight:800;font-size:17px;padding:15px;border-radius:15px;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+#pk .pk-btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;right:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:pkshine 3.2s ease-in-out infinite}
+@keyframes pkshine{60%,100%{right:120%}}
+#pk .pk-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(232,0,61,.7)}
+#pk .pk-btn:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
+#pk .pk-btn:disabled::after{display:none}
+#pk .pk-goal:focus-visible,#pk .pk-svc:focus-visible,#pk .pk-btn:focus-visible{outline:3px solid rgba(181,108,255,.7);outline-offset:3px}
+#pk .pk-done{display:none;text-align:center;padding-top:4px}
+#pk .pk-done.show{display:block;animation:pkin .5s}
+#pk .pk-done-ic{width:54px;height:54px;border-radius:50%;margin:0 auto 10px;background:var(--g);display:grid;place-items:center;box-shadow:0 0 30px rgba(232,0,61,.55)}
+#pk .pk-done-ic svg{width:26px;height:26px}
 #pk .pk-done p{font-family:'Heebo',sans-serif;font-weight:800;font-size:17px;margin:0 0 12px}
 #pk .pk-wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#06210f;text-decoration:none;font-family:'Heebo',sans-serif;font-weight:800;font-size:15.5px;padding:13px;border-radius:14px}
 #pk .pk-wa svg{width:18px;height:18px}
-#pk .pk-pop{animation:pkpop .35s ease}
-@keyframes pkpop{40%{transform:scale(1.12)}}
+#pk .pk-pop{animation:pkpop .45s ease}
+@keyframes pkpop{40%{transform:scale(1.1);color:#FFB3C6}}
+#pk .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+#pk .rv.in{opacity:1;transform:none}
 #pk .pk-mbar{display:none}
+@media (max-width:1080px){#pk .pk-lay{grid-template-columns:minmax(0,1fr) 360px}}
 @media (max-width:960px){
   #pk .pk-lay{grid-template-columns:minmax(0,1fr)}
-  #pk .pk-sum{position:static}
-  #pk .pk-mbar{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:60;background:rgba(11,11,15,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px 16px;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s}
+  #pk .pk-sum{position:static;max-height:none}
+  #pk .pk-list{max-height:260px}
+  #pk .pk-goals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pk .pk-mbar{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:60;background:rgba(11,11,15,.94);border-top:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 16px;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .35s}
   #pk .pk-mbar.show{transform:none}
-  #pk .pk-mbar .v{font-size:13px;color:rgba(255,255,255,.65);line-height:1.35}
+  #pk .pk-mbar .v{font-size:13px;color:var(--mut);line-height:1.35}
   #pk .pk-mbar .v b{color:#fff;font-size:16px;font-family:'Heebo',sans-serif}
-  #pk .pk-mbar a{background:var(--pk-g);color:#fff;text-decoration:none;font-family:'Heebo',sans-serif;font-weight:800;font-size:14.5px;padding:11px 18px;border-radius:12px;white-space:nowrap}
+  #pk .pk-mbar a{background:var(--g);color:#fff;text-decoration:none;font-family:'Heebo',sans-serif;font-weight:800;font-size:14.5px;padding:11px 18px;border-radius:12px;white-space:nowrap}
 }
 @media (max-width:560px){
-  #pk{padding:44px 0 30px}
-  #pk .pk-w{padding:0 16px}
-  #pk .pk-goals{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #pk .pk-steps{gap:6px;margin-bottom:34px}
+  #pk .pk-st{padding:7px 10px;font-size:13px;gap:7px}
+  #pk .pk-st b{width:22px;height:22px;font-size:12px}
+  #pk .pk-st-ln{display:none}
+  #pk .pk-h{font-size:23px}
+  #pk .pk-n{width:34px;height:34px;flex-basis:34px;font-size:16px}
+  #pk .pk-sub{font-size:15.5px}
+  #pk .pk-goals{gap:10px}
   #pk .pk-goal{padding:14px}
   #pk .pk-goal strong{font-size:15px}
   #pk .pk-goal small{font-size:13px}
+  #pk .pk-ic{width:40px;height:40px}
   #pk .pk-svcs{grid-template-columns:minmax(0,1fr)}
+  #pk .pk-tot b{font-size:22px}
+  #pk .pk-blk+.pk-blk{margin-top:54px}
 }
-@media (prefers-reduced-motion:reduce){#pk *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){#pk *,#pk *::before,#pk *::after,.pk-clients *{animation:none!important;transition:none!important}#pk .rv{opacity:1;transform:none}}
+/* הירו: פאנל שלושת הצעדים מתעורר */
+.srv-hero .hs-row{animation:pkrow .7s cubic-bezier(.2,.8,.2,1) both}
+.srv-hero .hs-row:nth-of-type(2){animation-delay:.35s}
+.srv-hero .hs-row:nth-of-type(3){animation-delay:.6s}
+.srv-hero .hs-row:nth-of-type(4){animation-delay:.85s}
+@keyframes pkrow{from{opacity:0;transform:translateY(16px)}}
 </style>
+  <section class="pk-clients" aria-label="עסקים שכבר עובדים איתי">
+    <h2 class="pk-cl-h">לא מתחילים מאפס. ליוויתי כבר <span>126 עסקים</span></h2>
+    <p class="pk-cl-s">מעסקים מקומיים ועד חברות תעשייה וארגונים</p>
+    <div class="logo-rows">
+      <div class="logo-row scroll-right"><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/harel.webp" alt="הראל ביטוח" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/erplogic.webp" alt="ERP Logic" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/tamuz.webp" alt="Tamuz FTK" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/abp.webp" alt="ABP Consultancy" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/iteam.webp" alt="i-team" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/cloudbeam.webp" alt="CloudBeam" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/athletics.webp" alt="אתלטיקה ראשון לציון" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/mizug.webp" alt="רשת בית המיזוג" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/keter.webp" alt="מוצרי כתר" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/silvi.webp" alt="סילבי ויסוצקי" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/amirbracha.webp" alt="אמיר ברכה" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/eldadlevi.webp" alt="אלדד לוי שמאי" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/ray.webp" alt="ריי נכסים" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/shaiatid.webp" alt="שי לעתיד" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/finansee.webp" alt="Finansee" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/yuval.webp" alt="Yuval Assaf" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/nitzan.webp" alt="ניצן פרץ" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/shaihaim.webp" alt="שי חיים" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/atal.webp" alt="אטל אחזקות" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/amitmatan.webp" alt="עמית מתן" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/burgersaloon.webp" alt="Burger Saloon" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/danirun.webp" alt="דני רון" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/elisasson.webp" alt="אלי ששון" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/harela.webp" alt="הראל א." /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/idantamar.webp" alt="עידן תמר" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/shalomsamya.webp" alt="שלום סמיה" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/shlomi.webp" alt="שלומי" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/talpiot.webp" alt="תלפיות" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/toast.webp" alt="Toast" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/up.webp" alt="UP" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/yatzivim.webp" alt="יציבים" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/yochai.webp" alt="יוחאי" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/quickfit.webp" alt="QuickFit" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/comutech.webp" alt="COMUTech" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/hibur.webp" alt="חיבור ביטוח" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/haderech.webp" alt="הדרך הנכונה" /></span><span class="brand"><img loading="lazy" decoding="async" src="assets/logos/menora.webp" alt="מנורה מבטחים" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/harel.webp" data-a="הראל ביטוח" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/erplogic.webp" data-a="ERP Logic" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/tamuz.webp" data-a="Tamuz FTK" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/abp.webp" data-a="ABP Consultancy" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/iteam.webp" data-a="i-team" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/cloudbeam.webp" data-a="CloudBeam" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/athletics.webp" data-a="אתלטיקה ראשון לציון" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/mizug.webp" data-a="רשת בית המיזוג" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/keter.webp" data-a="מוצרי כתר" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/silvi.webp" data-a="סילבי ויסוצקי" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/amirbracha.webp" data-a="אמיר ברכה" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/eldadlevi.webp" data-a="אלדד לוי שמאי" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/ray.webp" data-a="ריי נכסים" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/shaiatid.webp" data-a="שי לעתיד" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/finansee.webp" data-a="Finansee" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/yuval.webp" data-a="Yuval Assaf" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/nitzan.webp" data-a="ניצן פרץ" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/shaihaim.webp" data-a="שי חיים" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/atal.webp" data-a="אטל אחזקות" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/amitmatan.webp" data-a="עמית מתן" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/burgersaloon.webp" data-a="Burger Saloon" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/danirun.webp" data-a="דני רון" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/elisasson.webp" data-a="אלי ששון" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/harela.webp" data-a="הראל א." /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/idantamar.webp" data-a="עידן תמר" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/shalomsamya.webp" data-a="שלום סמיה" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/shlomi.webp" data-a="שלומי" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/talpiot.webp" data-a="תלפיות" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/toast.webp" data-a="Toast" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/up.webp" data-a="UP" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/yatzivim.webp" data-a="יציבים" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/yochai.webp" data-a="יוחאי" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/quickfit.webp" data-a="QuickFit" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/comutech.webp" data-a="COMUTech" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/hibur.webp" data-a="חיבור ביטוח" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/haderech.webp" data-a="הדרך הנכונה" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/menora.webp" data-a="מנורה מבטחים" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/harel.webp" data-a="הראל ביטוח" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/erplogic.webp" data-a="ERP Logic" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/tamuz.webp" data-a="Tamuz FTK" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/abp.webp" data-a="ABP Consultancy" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/iteam.webp" data-a="i-team" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/cloudbeam.webp" data-a="CloudBeam" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/athletics.webp" data-a="אתלטיקה ראשון לציון" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/mizug.webp" data-a="רשת בית המיזוג" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/keter.webp" data-a="מוצרי כתר" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/silvi.webp" data-a="סילבי ויסוצקי" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/amirbracha.webp" data-a="אמיר ברכה" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/eldadlevi.webp" data-a="אלדד לוי שמאי" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/ray.webp" data-a="ריי נכסים" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/shaiatid.webp" data-a="שי לעתיד" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/finansee.webp" data-a="Finansee" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/yuval.webp" data-a="Yuval Assaf" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/nitzan.webp" data-a="ניצן פרץ" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/shaihaim.webp" data-a="שי חיים" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/atal.webp" data-a="אטל אחזקות" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/amitmatan.webp" data-a="עמית מתן" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/burgersaloon.webp" data-a="Burger Saloon" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/danirun.webp" data-a="דני רון" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/elisasson.webp" data-a="אלי ששון" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/harela.webp" data-a="הראל א." /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/idantamar.webp" data-a="עידן תמר" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/shalomsamya.webp" data-a="שלום סמיה" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/shlomi.webp" data-a="שלומי" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/talpiot.webp" data-a="תלפיות" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/toast.webp" data-a="Toast" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/up.webp" data-a="UP" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/yatzivim.webp" data-a="יציבים" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/yochai.webp" data-a="יוחאי" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/quickfit.webp" data-a="QuickFit" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/comutech.webp" data-a="COMUTech" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/hibur.webp" data-a="חיבור ביטוח" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/haderech.webp" data-a="הדרך הנכונה" /></span><span class="brand" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/logos/menora.webp" data-a="מנורה מבטחים" /></span></div>
+      <div class="logo-row scroll-left" data-wall-row="3"></div>
+    </div>
+  </section>
   <section id="pk" aria-label="בונה החבילה">
+    <div class="pk-aur" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="pk-grid" aria-hidden="true"></div>
     <div class="pk-w">
-      <div class="pk-blk">
-        <h2 class="pk-h"><span class="pk-n">1</span>מה הכי חשוב לכם עכשיו?</h2>
-        <p class="pk-sub">בחרו מטרה אחת או יותר. אסמן לכם את השירותים שמתאימים לה, ואפשר לשנות הכל.</p>
-        <div class="pk-goals" id="pkGoals"></div>
+      <div class="pk-steps rv" aria-hidden="true">
+        <span class="pk-st on" id="pkS1"><b>1</b>מטרה</span><span class="pk-st-ln" id="pkL1"></span>
+        <span class="pk-st" id="pkS2"><b>2</b>שירותים</span><span class="pk-st-ln" id="pkL2"></span>
+        <span class="pk-st" id="pkS3"><b>3</b>שליחה</span>
       </div>
       <div class="pk-blk">
-        <h2 class="pk-h"><span class="pk-n">2</span>מה נכנס לחבילה?</h2>
-        <p class="pk-sub">לחיצה על כרטיס מוסיפה או מורידה שירות. המחירים הם מחירי פתיחה מהמחירון.</p>
+        <h2 class="pk-h rv"><span class="pk-n">1</span>מה הכי חשוב לכם עכשיו?</h2>
+        <p class="pk-sub rv">בחרו מטרה אחת או יותר. אסמן לכם את השירותים שמתאימים לה, ואפשר לשנות הכל.</p>
+        <div class="pk-goals" id="pkGoals"></div>
+      </div>
+      <div class="pk-blk" id="pkStep2">
+        <h2 class="pk-h rv"><span class="pk-n">2</span>מה נכנס לחבילה?</h2>
+        <p class="pk-sub rv">לחיצה על כרטיס מוסיפה או מורידה שירות. המחירים הם מחירי פתיחה מהמחירון.</p>
         <div class="pk-lay">
           <div id="pkCats"></div>
-          <aside class="pk-sum" id="pkSum">
-            <h4>החבילה שלכם</h4>
-            <p class="pk-cnt" id="pkCnt">עוד לא נבחרו שירותים</p>
-            <div class="pk-list" id="pkList"><div class="pk-empty">בחרו מטרה או שירות ותראו כאן את החבילה</div></div>
-            <div class="pk-tot"><div><small>חד פעמי, החל מ</small><b id="pkOnce">0 ₪</b></div><div><small>חודשי, החל מ</small><b id="pkMon">0 ₪<em> לחודש</em></b></div></div>
+          <aside class="pk-sum rv" id="pkSum">
+            <div class="pk-sum-hd"><h4>החבילה שלכם</h4><p class="pk-cnt" id="pkCnt">0 שירותים</p></div>
+            <div class="pk-list" id="pkList"><div class="pk-empty">בחרו מטרה או שירות ותראו כאן את החבילה נבנית</div></div>
+            <div class="pk-tot"><div><small>חד פעמי, החל מ</small><b id="pkOnce">0 ₪</b></div><div><small>חודשי, החל מ</small><b id="pkMon">0 ₪</b><em>לחודש</em></div></div>
             <p class="pk-note">אלה מחירי פתיחה. המחיר הסופי נקבע אחרי שיחת אבחון חינם, וההצעה תפרט אם המע״מ כלול. בקמפיינים מדובר בדמי ניהול בלבד, תקציב הפרסום משולם ישירות לפלטפורמה.</p>
             <div class="pk-f" id="pkForm">
               <input type="text" id="pkName" placeholder="שם מלא" autocomplete="name" />
@@ -733,6 +814,7 @@
               <button type="button" class="pk-btn" id="pkSend" disabled>שלחו לי הצעה מסודרת</button>
             </div>
             <div class="pk-done" id="pkDone">
+              <div class="pk-done-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
               <p>קיבלתי את החבילה שלכם. אחזור אליכם בהקדם.</p>
               <a class="pk-wa" id="pkWa" href="https://wa.me/972508249824" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24z"/></svg>רוצים מהר יותר? שלחו לי את החבילה בוואטסאפ</a>
             </div>
@@ -797,27 +879,38 @@
       ]}
     ];
     var ALL={};CATS.forEach(function(c){c.items.forEach(function(i){ALL[i.id]=i})});
-    var sel=new Set(),goals=new Set();
+    var sel=new Set(),goals=new Set(),prevSel=new Set(),cur={once:0,mon:0};
+    var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     function $(id){return document.getElementById(id)}
-    function fmt(n){return n.toLocaleString('he-IL')+' ₪'}
+    function fmt(n){return Math.round(n).toLocaleString('he-IL')+' ₪'}
     function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>'}
-    $('pkGoals').innerHTML=GOALS.map(function(g){return '<button type="button" class="pk-goal" data-g="'+g.id+'" aria-pressed="false"><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="pk-ic">'+svg(g.ic)+'</span><strong>'+g.t+'</strong><small>'+g.s+'</small></button>'}).join('');
-    $('pkCats').innerHTML=CATS.map(function(c){return '<div class="pk-cat"><h3>'+c.t+'</h3><div class="pk-svcs">'+c.items.map(function(i){
-      return '<div class="pk-svc" data-s="'+i.id+'" role="button" tabindex="0" aria-pressed="false"><div class="pk-top"><span class="pk-name">'+i.n+'</span><span class="pk-tog" aria-hidden="true"></span></div><span class="pk-feat">'+i.f+'</span><span class="pk-ben">'+i.b+'</span><span class="pk-price">החל מ <b>'+fmt(i.p)+'</b>'+(i.m?' לחודש':'')+(i.vat?' + מע״מ':'')+'</span><span class="pk-tags"><span class="pk-tag">'+(i.m?'ליווי חודשי':'הקמה חד פעמית')+'</span><span class="pk-tag rec" hidden>מומלץ</span></span></div>'}).join('')+'</div></div>'}).join('');
+    $('pkGoals').innerHTML=GOALS.map(function(g){return '<button type="button" class="pk-goal rv" data-g="'+g.id+'" aria-pressed="false"><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="pk-ic">'+svg(g.ic)+'</span><strong>'+g.t+'</strong><small>'+g.s+'</small></button>'}).join('');
+    $('pkCats').innerHTML=CATS.map(function(c){return '<div class="pk-cat"><h3 class="rv"><i></i>'+c.t+'</h3><div class="pk-svcs">'+c.items.map(function(i){
+      return '<div class="pk-svc rv" data-s="'+i.id+'" role="button" tabindex="0" aria-pressed="false"><div class="pk-top"><span class="pk-name">'+i.n+'</span><span class="pk-tog" aria-hidden="true"></span></div><span class="pk-feat">'+i.f+'</span><span class="pk-ben">'+i.b+'</span><span class="pk-price">החל מ <b>'+fmt(i.p)+'</b>'+(i.m?' לחודש':'')+(i.vat?' + מע״מ':'')+'</span><span class="pk-tags"><span class="pk-tag">'+(i.m?'ליווי חודשי':'הקמה חד פעמית')+'</span><span class="pk-tag rec" hidden>מומלץ</span></span></div>'}).join('')+'</div></div>'}).join('');
+    /* הופעה בגלילה עם השהייה מדורגת */
+    var rvs=[].slice.call(document.querySelectorAll('#pk .rv'));
+    if('IntersectionObserver' in window&&!RM){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,sib=[].slice.call(el.parentNode.children).filter(function(x){return x.classList.contains('rv')}),k=Math.max(0,sib.indexOf(el));el.style.transitionDelay=Math.min(k,8)*60+'ms';el.classList.add('in');io.unobserve(el)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+      rvs.forEach(function(el){io.observe(el)});
+    }else rvs.forEach(function(el){el.classList.add('in')});
+    /* אור שעוקב אחרי העכבר */
+    document.querySelectorAll('#pk .pk-goal,#pk .pk-svc').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+    function tween(el,from,to){if(RM||from===to){el.textContent=fmt(to);return}var t0=performance.now(),d=650;(function st(t){var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(st)})(t0);el.classList.remove('pk-pop');void el.offsetWidth;el.classList.add('pk-pop')}
     function rec(){var r=new Set();goals.forEach(function(g){GOALS.filter(function(x){return x.id===g})[0].svc.forEach(function(s){r.add(s)})});return r}
     function render(){
       var r=rec();
       document.querySelectorAll('#pk .pk-goal').forEach(function(b){var on=goals.has(b.dataset.g);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
       document.querySelectorAll('#pk .pk-svc').forEach(function(el){var on=sel.has(el.dataset.s);el.classList.toggle('on',on);el.setAttribute('aria-pressed',on);el.querySelector('.rec').hidden=!r.has(el.dataset.s)});
-      var rows=[],once=0,mon=0;sel.forEach(function(id){var i=ALL[id];if(i.m)mon+=i.p;else once+=i.p;if(i.pm)mon+=i.pm;rows.push('<div class="pk-it"><span>'+i.n+'</span><span>מ '+fmt(i.p)+(i.m?' לחודש':'')+'</span></div>')});
-      $('pkList').innerHTML=rows.length?rows.join(''):'<div class="pk-empty">בחרו מטרה או שירות ותראו כאן את החבילה</div>';
-      $('pkCnt').textContent=sel.size?sel.size+' שירותים בחבילה':'עוד לא נבחרו שירותים';
-      $('pkOnce').textContent=fmt(once);$('pkMon').innerHTML=fmt(mon)+'<em> לחודש</em>';
+      var rows=[],once=0,mon=0;
+      sel.forEach(function(id){var i=ALL[id];if(i.m)mon+=i.p;else once+=i.p;if(i.pm)mon+=i.pm;rows.push('<div class="pk-it"'+(prevSel.has(id)?' style="animation:none"':'')+'><span>'+i.n+'</span><span>מ '+fmt(i.p)+(i.m?' לחודש':'')+'</span></div>')});
+      $('pkList').innerHTML=rows.length?rows.join(''):'<div class="pk-empty">בחרו מטרה או שירות ותראו כאן את החבילה נבנית</div>';
+      $('pkCnt').textContent=sel.size+' שירותים';
+      tween($('pkOnce'),cur.once,once);tween($('pkMon'),cur.mon,mon);cur={once:once,mon:mon};
       $('pkBarOnce').textContent=fmt(once);$('pkBarMon').textContent=fmt(mon)+' לחודש';
-      ['pkOnce','pkMon'].forEach(function(k){var e=$(k);e.classList.remove('pk-pop');void e.offsetWidth;e.classList.add('pk-pop')});
-      window.__pkTot={once:once,mon:mon};
       $('pkBar').classList.toggle('show',sel.size>0);
       $('pkSend').disabled=!sel.size;
+      $('pkS2').classList.toggle('on',sel.size>0);$('pkL1').classList.toggle('on',sel.size>0);
+      prevSel=new Set(sel);
     }
     document.querySelectorAll('#pk .pk-goal').forEach(function(b){b.addEventListener('click',function(){
       var g=b.dataset.g,G=GOALS.filter(function(x){return x.id===g})[0];
@@ -830,6 +923,7 @@
       el.addEventListener('click',t);
       el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
     });
+    ['pkName','pkPhone'].forEach(function(id){$(id).addEventListener('focus',function(){$('pkS3').classList.add('on');$('pkL2').classList.add('on')})});
     $('pkSend').addEventListener('click',function(){
       var nm=$('pkName').value.trim(),ph=$('pkPhone').value.replace(/\D/g,''),err=$('pkErr');
       if(nm.length<2){err.textContent='נשמח לשם, כדי שנדע איך לפנות אליכם';return}
@@ -838,14 +932,11 @@
       err.textContent='';
       var goalTxt=[];goals.forEach(function(g){goalTxt.push(GOALS.filter(function(x){return x.id===g})[0].t)});
       var names=[];sel.forEach(function(id){names.push(ALL[id].n)});
-      var btn=$('pkSend');btn.disabled=true;btn.textContent='שולח...';
+      var T=cur,btn=$('pkSend');btn.disabled=true;btn.textContent='שולח...';
       var fd=new FormData();
-      fd.append('name',nm);fd.append('phone',ph);
-      fd.append('service','בונה החבילה');
-      var T=window.__pkTot||{once:0,mon:0};
+      fd.append('name',nm);fd.append('phone',ph);fd.append('service','בונה החבילה');
       fd.append('message',(goalTxt.length?'מטרה: '+goalTxt.join(', ')+'\n':'')+'שירותים: '+names.join(', ')+'\nחד פעמי החל מ '+fmt(T.once)+' | חודשי החל מ '+fmt(T.mon));
-      fd.append('_subject','חבילה חדשה מבונה החבילה - Mula Digital');
-      fd.append('_template','table');fd.append('_captcha','false');
+      fd.append('_subject','חבילה חדשה מבונה החבילה - Mula Digital');fd.append('_template','table');fd.append('_captcha','false');
       var done=function(){
         var msg='היי משה, בניתי חבילה באתר:\n\nשם: '+nm+'\nטלפון: '+ph+'\n'+(goalTxt.length?'מטרה: '+goalTxt.join(', ')+'\n':'')+'\nשירותים:\n'+names.map(function(n){return '• '+n}).join('\n')+'\n\nחד פעמי החל מ '+fmt(T.once)+'\nחודשי החל מ '+fmt(T.mon)+'\n\nאשמח להצעה מסודרת';
         $('pkWa').href='https://wa.me/972508249824?text='+encodeURIComponent(msg);
@@ -859,6 +950,7 @@
     render();
   })();
   </script>
+
 
   <style id="xp-css">
 .xp-sec{padding:56px 20px 8px;background:transparent}
@@ -1126,5 +1218,6 @@
 <script src="assets/mega.js?v=5" defer></script>
 <script src="assets/srv-up.js?v=1" defer></script>
 <script src="/assets/track.js?v=3" defer></script>
+<script src="assets/logo-wall.js?v=2" defer></script>
 </body>
 </html>
