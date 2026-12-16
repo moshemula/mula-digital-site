@@ -10,6 +10,7 @@ function cfg_save(array $add): void { $f = DB_DIR . '/config.json'; $c = is_file
 function google_id(): string { return (string)(cfg()['google_client_id'] ?? ''); }
 
 ini_set('display_errors', '0');
+date_default_timezone_set('Asia/Jerusalem');
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
@@ -39,7 +40,7 @@ function db(): PDO {
   CREATE TABLE IF NOT EXISTS quotes (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, contact_id TEXT REFERENCES contacts(id) ON DELETE SET NULL, deal_id TEXT, number INTEGER NOT NULL, token TEXT NOT NULL UNIQUE, status TEXT NOT NULL DEFAULT 'draft', title TEXT DEFAULT '', intro TEXT DEFAULT '', items TEXT DEFAULT '[]', discount INTEGER DEFAULT 0, terms TEXT DEFAULT '', valid_until TEXT, one_time INTEGER DEFAULT 0, monthly INTEGER DEFAULT 0, views INTEGER DEFAULT 0, first_view TEXT, last_view TEXT, sent_at TEXT, signed_at TEXT, signer_name TEXT DEFAULT '', signer_ip TEXT DEFAULT '', signature TEXT DEFAULT '', owner_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
   CREATE INDEX IF NOT EXISTS ix_q_ws ON quotes(workspace_id, number);
   SQL);
-  foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
+  foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
   return $pdo;
 }
 
@@ -122,7 +123,7 @@ function q_by_token(string $t): ?array {
 function q_public(array $q): array {
   $c = db()->prepare('SELECT biz, name FROM contacts WHERE id=?'); $c->execute([$q['contact_id'] ?? '']); $c = $c->fetch() ?: ['biz' => '', 'name' => ''];
   return ['number' => (int)$q['number'], 'status' => $q['status'], 'title' => $q['title'], 'intro' => $q['intro'], 'items' => json_decode($q['items'], true) ?: [],
-    'discount' => (int)$q['discount'], 'terms' => $q['terms'], 'valid_until' => $q['valid_until'], 'one_time' => (int)$q['one_time'], 'monthly' => (int)$q['monthly'],
+    'discount' => (int)$q['discount'], 'terms' => $q['terms'], 'excluded' => (string)($q['excluded'] ?? ''), 'valid_until' => $q['valid_until'], 'one_time' => (int)$q['one_time'], 'monthly' => (int)$q['monthly'],
     'vat' => VAT, 'date' => substr((string)($q['sent_at'] ?: $q['created_at']), 0, 10), 'signed_at' => $q['signed_at'], 'signer_name' => $q['signer_name'], 'biz' => $c['biz'], 'name' => $c['name']];
 }
 function q_event(array $q, string $kind, string $text): void {
@@ -168,12 +169,17 @@ if ($action === 'q_sign') {
   $name = trim(mb_substr((string)($b['name'] ?? ''), 0, 80)); $sig = (string)($b['signature'] ?? '');
   if (mb_strlen($name) < 2 || empty($b['agree'])) out(['error' => 'bad'], 400);
   if (!str_starts_with($sig, 'data:image/png;base64,') || strlen($sig) > 400000 || !base64_decode(substr($sig, 22), true)) out(['error' => 'sig'], 400);
+  // A fingerprint of exactly what was signed, so the signed version can always be proven later.
+  $hash = hash('sha256', json_encode([$q['number'], $q['title'], $q['intro'], $q['items'], $q['discount'], $q['terms'], $q['excluded'] ?? '', $q['one_time'], $q['monthly'], $q['valid_until']], JSON_UNESCAPED_UNICODE));
   $pdo->beginTransaction();
-  $pdo->prepare("UPDATE quotes SET status='signed', signed_at=?, signer_name=?, signer_ip=?, signature=?, updated_at=? WHERE id=? AND status<>'signed'")->execute([now(), $name, $ip, $sig, now(), $q['id']]);
+  $u = $pdo->prepare("UPDATE quotes SET status='signed', signed_at=?, signer_name=?, signer_ip=?, signer_ua=?, signature=?, sign_hash=?, updated_at=? WHERE id=? AND status<>'signed'");
+  $u->execute([now(), $name, $ip, mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300), $sig, $hash, now(), $q['id']]);
+  if ($u->rowCount() === 0) { $pdo->rollBack(); out(['error' => 'signed'], 409); }
   if ($q['deal_id']) $pdo->prepare("UPDATE deals SET stage=4, one_time=?, monthly=?, next_step='להפיק דרישת תשלום בסאמיט', next_date=? WHERE id=? AND workspace_id=?")->execute([$q['one_time'], $q['monthly'], date('Y-m-d'), $q['deal_id'], $q['workspace_id']]);
   if ($q['contact_id']) $pdo->prepare("UPDATE contacts SET type='לקוח פעיל' WHERE id=?")->execute([$q['contact_id']]);
   $pdo->prepare('INSERT INTO tasks(id,workspace_id,contact_id,title,note,due_date,created_at,owner_id) VALUES(?,?,?,?,?,?,?,?)')
     ->execute([uuid(), $q['workspace_id'], $q['contact_id'], 'להפיק דרישת תשלום להצעה #' . $q['number'], 'הלקוח חתם על ההצעה. להפיק דרישת תשלום בסאמיט ולשלוח לו.', date('Y-m-d'), now(), $q['owner_id']]);
+  $pdo->prepare("UPDATE tasks SET done=1 WHERE workspace_id=? AND contact_id IS ? AND title=? AND done=0")->execute([$q['workspace_id'], $q['contact_id'], 'פולואפ על הצעה #' . $q['number']]);
   q_event($q, 'quote_signed', 'חתם על הצעת המחיר #' . $q['number'] . ' (' . $name . ')');
   $pdo->commit();
   $c = q_public($q); notify_owner('נחתמה הצעה #' . $q['number'], $c['biz'] . ' חתם עכשיו על הצעת המחיר #' . $q['number'] . ' (' . $name . '). העסקה עברה לנסגר, ונוספה לך משימה להפיק דרישת תשלום.', base_url() . '/hatzaot.html');
@@ -285,6 +291,14 @@ if ($action === 'sumit') {
 }
 
 // ---------- quotes: owner side ----------
+// Quote numbers only go up, even after a quote is deleted, so a number never points at two different quotes.
+function q_next(PDO $pdo, string $ws): int {
+  $m = (int)$pdo->query('SELECT COALESCE(MAX(number),1000) FROM quotes WHERE workspace_id=' . $pdo->quote($ws))->fetchColumn();
+  $q = $pdo->prepare('SELECT COALESCE(quote_seq,1000) FROM workspaces WHERE id=?'); $q->execute([$ws]);
+  $n = max($m, (int)$q->fetchColumn()) + 1;
+  $pdo->prepare('UPDATE workspaces SET quote_seq=? WHERE id=?')->execute([$n, $ws]);
+  return $n;
+}
 function q_clean_items($items): array {
   $out = [];
   foreach (is_array($items) ? array_slice($items, 0, 60) : [] as $it) {
@@ -295,7 +309,7 @@ function q_clean_items($items): array {
   }
   return $out;
 }
-function q_row(array $r): array { unset($r['signature'], $r['signer_ip']); $r['items'] = json_decode($r['items'], true) ?: []; return $r; }
+function q_row(array $r): array { unset($r['signature'], $r['signer_ip'], $r['signer_ua']); $r['items'] = json_decode($r['items'], true) ?: []; return $r; }
 if ($action === 'q_list') {
   $q = db()->prepare('SELECT * FROM quotes WHERE workspace_id=?' . ($owner ? '' : ' AND owner_id=?') . ' ORDER BY number DESC');
   $q->execute($owner ? [$ws] : [$ws, $me['uid']]);
@@ -313,7 +327,7 @@ if ($action === 'q_save') {
   $status = in_array($b['status'] ?? '', ['draft', 'sent'], true) ? $b['status'] : 'draft';
   $valid = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($b['valid_until'] ?? '')) ? $b['valid_until'] : null;
   $f = ['contact_id' => $cid, 'title' => mb_substr(trim((string)($b['title'] ?? '')), 0, 160), 'intro' => mb_substr(trim((string)($b['intro'] ?? '')), 0, 3000),
-    'items' => json_encode($items, JSON_UNESCAPED_UNICODE), 'discount' => $disc, 'terms' => mb_substr(trim((string)($b['terms'] ?? '')), 0, 3000), 'valid_until' => $valid, 'one_time' => $ot, 'monthly' => $mo, 'updated_at' => now()];
+    'items' => json_encode($items, JSON_UNESCAPED_UNICODE), 'discount' => $disc, 'terms' => mb_substr(trim((string)($b['terms'] ?? '')), 0, 3000), 'excluded' => mb_substr(trim((string)($b['excluded'] ?? '')), 0, 2000), 'valid_until' => $valid, 'one_time' => $ot, 'monthly' => $mo, 'updated_at' => now()];
   $pdo->beginTransaction();
   $ex = null;
   if ($id !== '') { $e = $pdo->prepare('SELECT * FROM quotes WHERE id=? AND workspace_id=?'); $e->execute([$id, $ws]); $ex = $e->fetch() ?: null; if (!$ex) { $pdo->rollBack(); out(['error' => 'not_found'], 404); } }
@@ -331,7 +345,7 @@ if ($action === 'q_save') {
   if ($ex) {
     $pdo->prepare('UPDATE quotes SET ' . implode(',', array_map(fn($k) => "$k=?", array_keys($f))) . ' WHERE id=?')->execute([...array_values($f), $id]);
   } else {
-    $id = uuid(); $num = (int)$pdo->query('SELECT COALESCE(MAX(number),1000) FROM quotes WHERE workspace_id=' . $pdo->quote($ws))->fetchColumn() + 1;
+    $id = uuid(); $num = q_next($pdo, $ws);
     $f += ['id' => $id, 'workspace_id' => $ws, 'number' => $num, 'token' => bin2hex(random_bytes(12)), 'owner_id' => $me['uid'], 'created_at' => now()];
     $f['status'] = $f['status'] ?? 'draft';
     $pdo->prepare('INSERT INTO quotes(' . implode(',', array_keys($f)) . ') VALUES(' . implode(',', array_fill(0, count($f), '?')) . ')')->execute(array_values($f));
@@ -340,17 +354,28 @@ if ($action === 'q_save') {
   // The deal mirrors the quote: amounts, link, and "proposal sent" stage once it goes out.
   $pdo->prepare('UPDATE deals SET one_time=?, monthly=?, link=?, service=CASE WHEN service=\'\' THEN ? ELSE service END' . (in_array($row['status'], ['sent', 'viewed'], true) ? ', stage=CASE WHEN stage<3 THEN 3 ELSE stage END' : '') . ' WHERE id=? AND workspace_id=?')
     ->execute([$ot, $mo, base_url() . '/q/' . $row['token'], $f['title'], $deal, $ws]);
-  if ($status === 'sent' && !$wasSent) q_event($row, 'quote_sent', 'נשלחה הצעת מחיר #' . $row['number'] . ($f['title'] ? ': ' . $f['title'] : ''));
+  if ($status === 'sent' && !$wasSent) {
+    q_event($row, 'quote_sent', 'נשלחה הצעת מחיר #' . $row['number'] . ($f['title'] ? ': ' . $f['title'] : ''));
+    $fu = date('Y-m-d', strtotime('+3 days'));
+    $pdo->prepare('INSERT INTO tasks(id,workspace_id,contact_id,title,note,due_date,created_at,owner_id) VALUES(?,?,?,?,?,?,?,?)')
+      ->execute([uuid(), $ws, $cid, 'פולואפ על הצעה #' . $row['number'], 'לבדוק במערכת אם פתח את ההצעה, ולהרים טלפון.', $fu, now(), $me['uid']]);
+    $pdo->prepare("UPDATE deals SET next_step=?, next_date=? WHERE id=? AND workspace_id=? AND stage<4")->execute(['פולואפ על הצעה #' . $row['number'], $fu, $deal, $ws]);
+  }
   $pdo->commit();
   out(['ok' => true, 'quote' => q_row($row)]);
 }
 if ($action === 'q_del') {
   csrf(); if (!$owner) out(['error' => 'owner'], 403);
-  db()->prepare('DELETE FROM quotes WHERE id=? AND workspace_id=?')->execute([(string)(body()['id'] ?? ''), $ws]);
+  $id = (string)(body()['id'] ?? '');
+  $g = db()->prepare('SELECT token, deal_id FROM quotes WHERE id=? AND workspace_id=?'); $g->execute([$id, $ws]); $row = $g->fetch();
+  if ($row) db()->prepare("UPDATE deals SET link='' WHERE id=? AND workspace_id=? AND link=?")->execute([$row['deal_id'], $ws, base_url() . '/q/' . $row['token']]);
+  if ($row) { $n = db()->prepare('SELECT number, contact_id FROM quotes WHERE id=?'); $n->execute([$id]); $nr = $n->fetch();
+    db()->prepare('DELETE FROM tasks WHERE workspace_id=? AND contact_id IS ? AND title=? AND done=0')->execute([$ws, $nr['contact_id'], 'פולואפ על הצעה #' . $nr['number']]); }
+  db()->prepare('DELETE FROM quotes WHERE id=? AND workspace_id=?')->execute([$id, $ws]);
   out(['ok' => true]);
 }
 if ($action === 'q_sig') {
-  $q = db()->prepare("SELECT signature, signer_name, signer_ip, signed_at FROM quotes WHERE id=? AND workspace_id=? AND status='signed'"); $q->execute([(string)($_GET['id'] ?? ''), $ws]);
+  $q = db()->prepare("SELECT signature, signer_name, signer_ip, signer_ua, signed_at, sign_hash FROM quotes WHERE id=? AND workspace_id=? AND status='signed'"); $q->execute([(string)($_GET['id'] ?? ''), $ws]);
   out($q->fetch() ?: ['error' => 'not_found']);
 }
 // Turn the deals already on the board into archived quotes, so the builder learns real prices from day one. Safe to run again.
@@ -362,7 +387,7 @@ if ($action === 'q_import') {
     $svc = trim((string)$d['service']) ?: 'הצעה';
     $items = []; if ($d['one_time'] > 0) $items[] = ['name' => $svc, 'desc' => '', 'qty' => 1, 'price' => (int)$d['one_time'], 'kind' => 'once'];
     if ($d['monthly'] > 0) $items[] = ['name' => $svc . ' (ריטיינר)', 'desc' => '', 'qty' => 1, 'price' => (int)$d['monthly'], 'kind' => 'month'];
-    $num = (int)$pdo->query('SELECT COALESCE(MAX(number),1000) FROM quotes WHERE workspace_id=' . $pdo->quote($ws))->fetchColumn() + 1;
+    $num = q_next($pdo, $ws);
     $pdo->prepare("INSERT INTO quotes(id,workspace_id,contact_id,deal_id,number,token,status,title,intro,items,one_time,monthly,owner_id,created_at,updated_at) VALUES(?,?,?,?,?,?,'imported',?,?,?,?,?,?,?,?)")
       ->execute([uuid(), $ws, $d['contact_id'], $d['id'], $num, bin2hex(random_bytes(12)), $svc, (string)$d['details'], json_encode($items, JSON_UNESCAPED_UNICODE), (int)$d['one_time'], (int)$d['monthly'], $me['uid'], $d['created_at'], now()]);
     $n++;

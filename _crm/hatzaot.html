@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>הצעות מחיר | מולה דיגיטל</title>
+<link rel="icon" href="https://muladigital.co.il/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -84,7 +85,8 @@ tr.r{cursor:pointer;transition:background .15s}tr.r:hover{background:#FAF8FD}
 textarea.inp{resize:vertical;min-height:80px;line-height:1.55}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .li{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;background:#fff}
-.li .r1{display:grid;grid-template-columns:1fr 70px 110px 120px 34px;gap:8px;align-items:center}
+.li .r1,.lh{display:grid;grid-template-columns:1fr 118px 70px 120px 34px;gap:8px;align-items:center}
+.lh{font-size:12px;color:var(--mut);font-weight:600;padding:0 13px 6px}
 .li .inp{margin-top:0}
 .li textarea.inp{min-height:44px;margin-top:8px;font-size:14px}
 .x{border:0;background:none;color:var(--mut);cursor:pointer;width:34px;height:34px;border-radius:10px;font-size:20px;line-height:1}
@@ -113,14 +115,14 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.55}
 .learn{background:linear-gradient(120deg,#FAF6FF,#FFF4EE);border:1px solid #EFE3FB;border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .viewed-i{font-size:12.5px;color:var(--mut);display:block;margin-top:2px}
 @media(max-width:1000px){.ed{grid-template-columns:1fr}.sumbox{position:static}}
-@media(max-width:640px){.li .r1{grid-template-columns:1.3fr 60px 1fr 34px;grid-template-areas:"n n n x" "k q p p"}.li .r1 .n{grid-area:n}.li .r1 .k{grid-area:k}.li .r1 .q{grid-area:q}.li .r1 .p{grid-area:p}.li .r1 .x{grid-area:x}.two{grid-template-columns:1fr}.top .hbtn{padding:8px 14px}}
+@media(max-width:640px){.lh{display:none!important}.li .r1{grid-template-columns:1.3fr 60px 1fr 34px;grid-template-areas:"n n n x" "k q p p"}.li .r1 .n{grid-area:n}.li .r1 .k{grid-area:k}.li .r1 .q{grid-area:q}.li .r1 .p{grid-area:p}.li .r1 .x{grid-area:x}.two{grid-template-columns:1fr}.top .hbtn{padding:8px 14px}}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="top"><span class="brand">MULA DIGITAL</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="hbtn" onclick="edit()">+ הצעה חדשה</button><a class="back" href="./">← חזרה למערכת</a></span></div>
   <h1 id="h1">הצעות מחיר</h1>
-  <p class="sub" id="sub">טוען...</p>
+  <p class="sub" id="sub">רגע, טוען</p>
   <div class="pills" id="pills" role="group" aria-label="סינון"></div>
 </header>
 <main class="wrap" id="main"><div class="panel"><div class="sk"></div></div></main>
@@ -147,7 +149,10 @@ const TERMS=`המחירים לא כוללים מע"מ.
 ההקמה משולמת במלואה בסגירה, ואז אני מתחיל לעבוד.
 הליווי החודשי משולם מראש, החל מהחודש שבו העבודה עולה לאוויר.
 מומלץ להתחיל ב־3 חודשים לפחות. זו המלצה, לא חובה.`;
-let Q=[],CT=[],BASEURL='',F='open',E=null;
+let Q=[],CT=[],BASEURL='',F='open',E=null,SQ='',DIRTY=false;
+const TODAY=()=>iso(new Date());const isExp=q=>['sent','viewed'].includes(q.status)&&q.valid_until&&q.valid_until<TODAY();
+addEventListener('beforeunload',e=>{if(E&&DIRTY){e.preventDefault();e.returnValue=''}});
+document.addEventListener('input',e=>{if(E&&e.target.closest('.ed'))DIRTY=true});
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 function closeM(){document.getElementById('mod').classList.remove('on')}
 function modal(h){document.getElementById('mbox').innerHTML=h;document.getElementById('mod').classList.add('on')}
@@ -172,19 +177,20 @@ function kpis(){const open=Q.filter(q=>q.status==='sent'||q.status==='viewed');c
  <div class="k"><div class="l">אחוז סגירה</div><div class="v">${base?Math.round(sig.length/base*100)+'%':'—'}</div><span class="s">${sig.length} נחתמו מתוך ${base} שנשלחו</span></div></div>`}
 function list(){
  const flt={open:q=>['draft','sent','viewed'].includes(q.status),signed:q=>q.status==='signed',imported:q=>q.status==='imported',all:q=>q.status!=='imported'}[F];
- const rows=Q.filter(flt);const imp=Q.some(q=>q.status==='imported');
+ const sq=SQ.trim();const rows=Q.filter(flt).filter(q=>!sq||(C(q.contact_id).biz+' '+q.title+' '+q.number).includes(sq));const imp=Q.some(q=>q.status==='imported');
  document.getElementById('pills').innerHTML=[['open','פתוחות'],['signed','נחתמו'],['all','הכל'],['imported','מהלוח (ללמידה)']].map(([k,t])=>`<button class="pill ${F===k?'on':''}" onclick="F='${k}';list()">${t}</button>`).join('');
  const real=Q.filter(q=>q.status!=='imported').length;
  document.getElementById('sub').textContent=real?`${real} הצעות במערכת`:'עוד אין הצעות. מתחילים מ"הצעה חדשה".';
  document.getElementById('main').innerHTML=kpis()+`<div class="panel" style="margin-top:16px">
+ <input class="inp" type="search" placeholder="חיפוש לפי לקוח, נושא או מספר הצעה" value="${esc(SQ)}" oninput="SQ=this.value;clearTimeout(list.t);list.t=setTimeout(()=>{list();const i=document.querySelector('input[type=search]');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)" style="margin:0 0 14px" aria-label="חיפוש הצעות">
  ${!imp?`<div class="learn"><span>כדי שהבונה ילמד מהמחירים האמיתיים שלך, אפשר להכניס את העסקאות שכבר בלוח כהצעות ארכיון. הן לא נשלחות לאף אחד.</span><button class="ib" onclick="imp()">ללמוד מהעסקאות בלוח</button></div>`:''}
- ${rows.length?`<div style="overflow-x:auto"><table><tr><th>מס׳</th><th>לקוח</th><th class="hide-m">נושא</th><th>סכום</th><th>מצב</th><th class="hide-m">תאריך</th><th></th></tr>${rows.map(q=>{const c=C(q.contact_id);return`<tr class="r" onclick="edit('${q.id}')"><td class="num">${q.number}</td><td><b style="font-weight:600">${esc(c.biz)}</b></td><td class="hide-m">${esc(q.title)}</td><td class="num">${money(q.one_time,q.monthly)}</td><td><span class="st ${q.status}">${STN[q.status]}</span>${q.views&&q.status!=='imported'?`<span class="viewed-i">${q.views} צפיות · אחרונה ${heDate(q.last_view)}</span>`:''}</td><td class="hide-m mut">${heDate(q.sent_at||q.created_at)}</td><td onclick="event.stopPropagation()">${q.status!=='imported'&&q.status!=='draft'?`<button class="ib" onclick="sendM('${q.id}')">שליחה</button>`:''}${q.status!=='imported'?`<a class="ib" href="${BASEURL+q.token}" target="_blank" rel="noopener">צפייה</a>`:''}${q.status==='signed'?`<button class="ib" onclick="sigM('${q.id}')">חתימה</button>`:''}<button class="ib" onclick="dup('${q.id}')">שכפול</button></td></tr>`}).join('')}</table></div>`:'<div class="empty">אין הצעות בתצוגה הזאת</div>'}</div>`}
+ ${rows.length?`<div style="overflow-x:auto"><table><tr><th>מס׳</th><th>לקוח</th><th class="hide-m">נושא</th><th>סכום</th><th>מצב</th><th class="hide-m">תאריך</th><th></th></tr>${rows.map(q=>{const c=C(q.contact_id);return`<tr class="r" onclick="edit('${q.id}')"><td class="num">${q.number}</td><td><b style="font-weight:600">${esc(c.biz)}</b></td><td class="hide-m">${esc(q.title)}</td><td class="num">${money(q.one_time,q.monthly)}</td><td><span class="st ${isExp(q)?'draft':q.status}">${isExp(q)?'פג תוקף':STN[q.status]}</span>${q.views&&q.status!=='imported'?`<span class="viewed-i">${q.views} צפיות · אחרונה ${heDate(q.last_view)}</span>`:''}</td><td class="hide-m mut">${heDate(q.sent_at||q.created_at)}</td><td onclick="event.stopPropagation()">${q.status!=='imported'&&q.status!=='draft'?`<button class="ib" onclick="sendM('${q.id}')">שליחה</button>`:''}${q.status!=='imported'?`<a class="ib" href="${BASEURL+q.token}" target="_blank" rel="noopener">צפייה</a>`:''}${q.status==='signed'?`<button class="ib" onclick="sigM('${q.id}')">חתימה</button>`:''}<button class="ib" onclick="dup('${q.id}')">שכפול</button></td></tr>`}).join('')}</table></div>`:'<div class="empty">אין הצעות בתצוגה הזאת</div>'}</div>`}
 async function imp(){try{const r=await api('q_import',{});await load();F='imported';list();toast(`נכנסו ${r.imported} עסקאות מהלוח ללמידה`)}catch(e){if(e!==0)toast('הייבוא לא הצליח')}}
-async function sigM(id){const q=Q.find(x=>x.id===id);try{const s=await api('q_sig',null,'&id='+id);modal(`<h3>החתימה על הצעה #${q.number}</h3><p>נחתם על ידי ${esc(s.signer_name)} ב־${heDate(s.signed_at)} מכתובת ${esc(s.signer_ip)}</p><img src="${s.signature}" alt="חתימה" style="max-width:100%;border:1px solid var(--line);border-radius:12px;display:block"><button class="b2" onclick="closeM()">סגירה</button>`)}catch(e){toast('לא הצלחתי לטעון את החתימה')}}
+async function sigM(id){const q=Q.find(x=>x.id===id);try{const s=await api('q_sig',null,'&id='+id);modal(`<h3>החתימה על הצעה #${q.number}</h3><p>נחתם על ידי ${esc(s.signer_name)} ב־${heDate(s.signed_at)} מכתובת ${esc(s.signer_ip)}</p>${s.sign_hash?`<p style="font-size:12px;direction:ltr;text-align:left;word-break:break-all">${esc(s.sign_hash)}</p><p style="font-size:12.5px">טביעת אצבע של הנוסח שנחתם. אם מישהו יטען שההצעה שונתה, אפשר להוכיח מה בדיוק נחתם.</p>`:''}<img src="${s.signature}" alt="חתימה" style="max-width:100%;border:1px solid var(--line);border-radius:12px;display:block"><button class="b2" onclick="closeM()">סגירה</button>`)}catch(e){toast('לא הצלחתי לטעון את החתימה')}}
 function dup(id){const q=Q.find(x=>x.id===id);edit(null,{...q,id:'',status:'draft',title:q.title,valid_until:''})}
 
 // ----- editor -----
-function edit(id,from){const q=from||(id?Q.find(x=>x.id===id):null);
+function edit(id,from){if(E&&DIRTY&&!confirmLeave())return;DIRTY=false;const q=from||(id?Q.find(x=>x.id===id):null);
  const d=new Date();d.setDate(d.getDate()+14);
  E=q?{...q,items:q.items.map(i=>({...i}))}:{id:'',contact_id:(location.hash.match(/new=([\w-]+)/)||[])[1]||'',title:'',intro:'',items:[],discount:0,terms:TERMS,valid_until:iso(d),status:'draft'};
  if(!E.valid_until)E.valid_until=iso(d);if(!E.terms&&E.status==='imported')E.terms=TERMS;
@@ -192,7 +198,7 @@ function edit(id,from){const q=from||(id?Q.find(x=>x.id===id):null);
 function drawEd(){const locked=E.status==='signed';const L=learn();
  document.getElementById('h1').textContent=E.id?`הצעה #${E.number}`:'הצעה חדשה';
  document.getElementById('sub').textContent=E.id?`${STN[E.status]}${E.views?` · ${E.views} צפיות`:''}${locked?' · נחתמה, אי אפשר לערוך. אפשר לשכפל.':''}`:'בוחרים לקוח, מוסיפים שורות, ושולחים קישור';
- document.getElementById('pills').innerHTML=`<button class="pill" onclick="history.replaceState(null,'',location.pathname);E=null;list()">← לכל ההצעות</button>`;
+ document.getElementById('pills').innerHTML=`<button class="pill" onclick="if(DIRTY&&!confirmLeave())return;history.replaceState(null,'',location.pathname);E=null;DIRTY=false;list()">← לכל ההצעות</button>`;
  const used=new Set(E.items.map(i=>i.name));const sug=new Map();for(const it of E.items){for(const[b,n]of(L.pair.get(it.name)||[]))if(!used.has(b))sug.set(b,(sug.get(b)||0)+n)}
  const sugL=[...sug].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n])=>L.cat.find(c=>c.name===n)).filter(Boolean);
  const chip=(c,cls='')=>`<button type="button" class="chip ${cls}" onclick='addItem(${JSON.stringify(c.name).replace(/'/g,"&#39;")})'>${esc(c.name)} <small>${nis(c.price)}${c.kind==='month'?' לחודש':''}${c.n?' · '+c.n+'×':''}</small></button>`;
@@ -201,14 +207,16 @@ function drawEd(){const locked=E.status==='signed';const L=learn();
  <div class="two"><label>לקוח<select class="inp" id="e_c" ${dis} onchange="E.contact_id=this.value"><option value="">בחירת איש קשר...</option>${CT.map(c=>`<option value="${c.id}" ${c.id===E.contact_id?'selected':''}>${esc(c.biz)}${c.name&&c.name!==c.biz?' · '+esc(c.name):''}</option>`).join('')}</select></label>
  <label>כותרת ההצעה<input class="inp" id="e_t" ${dis} value="${esc(E.title)}" placeholder="למשל: אתר חדש וקמפיין גוגל" oninput="E.title=this.value"></label></div>
  <label>פתיח ללקוח<textarea class="inp" ${dis} rows="3" placeholder="כמה שורות אישיות: מה הבנתי מהשיחה, ומה אני מציע" oninput="E.intro=this.value">${esc(E.intro)}</textarea></label>
- <label style="margin-bottom:4px">שורות בהצעה</label>
- <div id="lines">${E.items.map((it,i)=>`<div class="li"><div class="r1"><input class="inp n" ${dis} value="${esc(it.name)}" aria-label="שם השירות" oninput="E.items[${i}].name=this.value"><select class="inp k" ${dis} aria-label="סוג" onchange="E.items[${i}].kind=this.value;tot()"><option value="once" ${it.kind!=='month'?'selected':''}>חד־פעמי</option><option value="month" ${it.kind==='month'?'selected':''}>חודשי</option></select><input class="inp q" ${dis} inputmode="numeric" value="${it.qty}" aria-label="כמות" oninput="E.items[${i}].qty=Math.max(1,+this.value.replace(/\\D/g,'')||1);tot()"><input class="inp p" ${dis} inputmode="numeric" value="${it.price}" aria-label="מחיר" oninput="E.items[${i}].price=+this.value.replace(/\\D/g,'')||0;tot()"><button class="x" ${dis} type="button" aria-label="מחיקת שורה" onclick="E.items.splice(${i},1);drawEd()">×</button></div><textarea class="inp" ${dis} rows="1" placeholder="מה כלול (לא חובה)" oninput="E.items[${i}].desc=this.value">${esc(it.desc)}</textarea></div>`).join('')||'<div class="empty" style="padding:12px 0">עוד אין שורות. בוחרים מהקטלוג למטה, או שורה חופשית.</div>'}</div>
+ <label style="margin-bottom:4px">שורות בהצעה</label>${E.items.length?'<div class="lh hide-m"><span>שירות</span><span>סוג</span><span>כמות</span><span>מחיר ליחידה (₪)</span><span></span></div>':''}
+ <div id="lines">${E.items.map((it,i)=>`<div class="li"><div class="r1"><input class="inp n" ${dis} value="${esc(it.name)}" aria-label="שם השירות" oninput="E.items[${i}].name=this.value"><select class="inp k" ${dis} aria-label="סוג" onchange="E.items[${i}].kind=this.value;tot()"><option value="once" ${it.kind!=='month'?'selected':''}>חד־פעמי</option><option value="month" ${it.kind==='month'?'selected':''}>חודשי</option></select><input class="inp q" ${dis} inputmode="numeric" value="${it.qty}" aria-label="כמות" oninput="E.items[${i}].qty=Math.max(1,+this.value.replace(/\\D/g,'')||1);tot()"><input class="inp p" ${dis} inputmode="numeric" value="${it.price}" aria-label="מחיר" oninput="E.items[${i}].price=+this.value.replace(/\\D/g,'')||0;tot()"><button class="x" ${dis} type="button" aria-label="מחיקת שורה" onclick="E.items.splice(${i},1);DIRTY=true;drawEd()">×</button></div><textarea class="inp" ${dis} rows="1" placeholder="מה כלול (לא חובה)" oninput="E.items[${i}].desc=this.value">${esc(it.desc)}</textarea></div>`).join('')||'<div class="empty" style="padding:12px 0">עוד אין שורות. בוחרים מהקטלוג למטה, או שורה חופשית.</div>'}</div>
  ${locked?'':`${sugL.length?`<div style="font-size:13px;color:var(--mut);margin-top:6px">בדרך כלל הולך יחד עם מה שבחרת:</div><div class="chips">${sugL.map(c=>chip(c,'sug')).join('')}</div>`:''}
  <div style="font-size:13px;color:var(--mut);margin-top:6px">הקטלוג שלך (המחיר האחרון שגבית, וכמה פעמים הופיע):</div><div class="chips">${L.cat.filter(c=>!used.has(c.name)).slice(0,24).map(c=>chip(c)).join('')}<button type="button" class="chip" style="border-style:dashed" onclick="E.items.push({name:'',desc:'',qty:1,price:0,kind:'once'});drawEd();document.querySelectorAll('#lines .n')[E.items.length-1].focus()">+ שורה חופשית</button></div>`}
  <div class="two"><label>הנחה על ההקמה (₪)<input class="inp" ${dis} inputmode="numeric" value="${E.discount||''}" oninput="E.discount=+this.value.replace(/\\D/g,'')||0;tot()"></label><label>בתוקף עד<input class="inp" ${dis} type="date" value="${E.valid_until||''}" onchange="E.valid_until=this.value"></label></div>
+ <label>מה לא כלול (לא חובה)<textarea class="inp" ${dis} rows="2" placeholder="למשל: תקציב הפרסום עצמו משולם ישירות לגוגל" oninput="E.excluded=this.value">${esc(E.excluded||'')}</textarea></label>
  <label>תנאים<textarea class="inp" ${dis} rows="5" oninput="E.terms=this.value">${esc(E.terms)}</textarea></label>
  </div><div class="panel sumbox" id="sum"></div></div>`;tot()}
-function addItem(name){const c=learn().cat.find(x=>x.name===name);E.items.push({name:c.name,desc:c.desc||'',qty:1,price:c.price,kind:c.kind||'once'});drawEd()}
+function confirmLeave(){return window.confirm('יש שינויים שלא נשמרו. לצאת בלי לשמור?')}
+function addItem(name){const c=learn().cat.find(x=>x.name===name);E.items.push({name:c.name,desc:c.desc||'',qty:1,price:c.price,kind:c.kind||'once'});DIRTY=true;drawEd()}
 function totals(){let o=0,m=0;for(const i of E.items){const v=(i.qty||1)*(i.price||0);i.kind==='month'?m+=v:o+=v}const disc=Math.min(o,E.discount||0);return{o:o-disc,m,disc}}
 function tot(){const t=totals();const locked=E.status==='signed';const v=x=>x*(1+VAT/100);
  document.getElementById('sum').innerHTML=`<b style="font-size:18px">סיכום</b>
@@ -223,10 +231,12 @@ function tot(){const t=totals();const locked=E.status==='signed';const v=x=>x*(1
  <div class="note">ההצעה מחוברת לעסקה של הלקוח בלוח: הסכומים והקישור מתעדכנים שם, ושליחה מעבירה אותה ל"הצעה נשלחה".</div>`}
 async function saveQ(mode,preview){
  if(!E.contact_id)return toast('צריך לבחור לקוח');if(!E.items.some(i=>i.name.trim()))return toast('צריך לפחות שורה אחת');
+ if(mode==='sent'&&E.valid_until&&E.valid_until<TODAY())return toast('תאריך התוקף כבר עבר. צריך לעדכן אותו לפני השליחה');
+ if(E.items.some(i=>i.name.trim()&&!i.price))return toast('יש שורה בלי מחיר. צריך למלא מחיר או למחוק אותה');
  const status=mode==='sent'?'sent':(['sent','viewed'].includes(E.status)?'sent':'draft');
  const w=preview?window.open('about:blank','_blank'):null;
- try{const r=await api('q_save',{id:E.id,contact_id:E.contact_id,title:E.title,intro:E.intro,items:E.items,discount:E.discount,terms:E.terms,valid_until:E.valid_until,status});
-  await load();E={...r.quote,items:r.quote.items.map(i=>({...i}))};drawEd();
+ try{const r=await api('q_save',{id:E.id,contact_id:E.contact_id,title:E.title,intro:E.intro,items:E.items,discount:E.discount,terms:E.terms,excluded:E.excluded||'',valid_until:E.valid_until,status});
+  await load();DIRTY=false;E={...r.quote,items:r.quote.items.map(i=>({...i}))};drawEd();
   if(preview&&w)w.location=BASEURL+E.token;
   if(mode==='sent')sendM(E.id);else toast('נשמר')}
  catch(e){if(w)w.close();if(e!==0)toast(e&&e.error==='signed'?'ההצעה כבר נחתמה':'השמירה לא הצליחה')}}
