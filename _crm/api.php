@@ -377,6 +377,11 @@ if ($action === 'q_save') {
   $pdo->commit();
   out(['ok' => true, 'quote' => q_row($row)]);
 }
+if ($action === 'mail_test') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403);
+  notify_owner('בדיקת התראות ממערכת הניהול', 'זה מייל בדיקה. אם הוא הגיע לתיבה הראשית, ההתראות על פתיחה וחתימה של הצעות יגיעו גם הן.', base_url() . '/hatzaot.html');
+  out(['ok' => true, 'to' => cfg()['owner_emails'] ?? []]);
+}
 if ($action === 'cat_save') {
   csrf(); if (!$owner) out(['error' => 'owner'], 403);
   $b = body(); $type = ($b['type'] ?? '') === 'pkg' ? 'pkg' : 'item';
