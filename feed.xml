@@ -5,13 +5,22 @@
     <link>https://muladigital.co.il/</link>
     <description>מאמרים, מדריכים ועדכונים על בניית אתרים, קידום בגוגל וקמפיינים ממומנים. משה מולה, Mula Digital.</description>
     <language>he-IL</language>
-    <lastBuildDate>Thu, 03 Dec 2026 11:25:52 +0300</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 09:51:53 +0300</lastBuildDate>
     <atom:link href="https://muladigital.co.il/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://muladigital.co.il/assets/logo-dark.png</url>
       <title>Mula Digital - שיווק דיגיטלי שמביא לקוחות</title>
       <link>https://muladigital.co.il/</link>
     </image>
+    <item>
+      <title>איך לפרסם בקבוצות פייסבוק בלי להיראות ספאם?</title>
+      <link>https://muladigital.co.il/blog-pirsum-bekvutzot-facebook</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-pirsum-bekvutzot-facebook</guid>
+      <description>מפסיקים להדביק מודעות ומתחילים לענות. מה Meta ומנהלי הקבוצות מחשיבים ספאם, מה לכתוב בפוסט ובתגובה, וקבוצות וואטסאפ.</description>
+      <pubDate>Thu, 17 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&amp;amp;q=70" medium="image" />
+    </item>
     <item>
       <title>למה העסק שלי לא מופיע בגוגל מפות?</title>
       <link>https://muladigital.co.il/blog-lama-haesek-lo-mofia-bemapot</link>
@@ -362,15 +371,6 @@
       <pubDate>Tue, 20 Oct 2026 10:00:00 +0300</pubDate>
       <enclosure url="https://images.unsplash.com/photo-1607968565043-36af90dde238?w=1200&amp;amp;q=70" type="image/jpeg" />
       <media:content url="https://images.unsplash.com/photo-1607968565043-36af90dde238?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך לבנות תוכנית שיווק שנתית לעסק קטן?</title>
-      <link>https://muladigital.co.il/blog-tochnit-shivuk-shnatit</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-tochnit-shivuk-shnatit</guid>
-      <description>מתחילים מיעד במספר לקוחות, בוחרים 2-3 ערוצים, מחשבים תקציב לפי עלות לפנייה ופורסים על 12 חודשים. תבנית שנתית למילוי, עם חגי 2027 ומדדים.</description>
-      <pubDate>Mon, 19 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;amp;q=70" medium="image" />
     </item>
   </channel>
 </rss>
