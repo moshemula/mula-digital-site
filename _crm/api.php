@@ -262,6 +262,10 @@ if ($action === 'logout') { csrf(); $_SESSION = []; session_destroy(); out(['ok'
 $me = me(); session_write_close();
 $ws = $me['workspace_id']; $owner = $me['role'] === 'owner';
 
+if ($action === 'profile') {
+  csrf(); $n = trim(mb_substr((string)(body()['name'] ?? ''), 0, 60)); if (mb_strlen($n) < 2) out(['error' => 'name'], 400);
+  db()->prepare('UPDATE users SET name=? WHERE id=?')->execute([$n, $me['uid']]); out(['ok' => true]);
+}
 if ($action === 'password') {
   csrf();
   $p = (string)(body()['password'] ?? '');

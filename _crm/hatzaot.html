@@ -15,7 +15,7 @@ body{font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink
 a{color:inherit}
 .hero{margin:16px 16px 0;border-radius:26px;background:radial-gradient(1200px 400px at 85% -20%,#F2522A66,transparent 60%),radial-gradient(900px 500px at 10% 0%,#7A2BD4,transparent 70%),linear-gradient(120deg,#5A1FA8,#C72C7C 60%,#F2522A);padding:26px 36px 110px;color:#fff}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:800;letter-spacing:.5px;font-size:14px;opacity:.95}
+.brand img{display:block;width:100px;height:auto;background:#fff;border-radius:10px;padding:5px 8px;box-sizing:content-box}
 .back{color:#fff;text-decoration:none;font-size:14px;background:#ffffff22;padding:8px 14px;border-radius:999px}
 h1{font-size:34px;font-weight:800;margin-top:22px}
 .sub{opacity:.88;margin-top:6px;font-size:15px}
@@ -122,7 +122,7 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.55}
 </head>
 <body>
 <header class="hero">
-  <div class="top"><span class="brand">MULA DIGITAL</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="hbtn" onclick="edit()">+ הצעה חדשה</button><a class="back" href="./">← חזרה למערכת</a></span></div>
+  <div class="top"><a class="brand" href="./" aria-label="חזרה למערכת"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="104" height="47"></a><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="hbtn" onclick="edit()">+ הצעה חדשה</button><a class="back" href="./">← חזרה למערכת</a></span></div>
   <h1 id="h1">הצעות מחיר</h1>
   <p class="sub" id="sub">רגע, טוען</p>
   <div class="pills" id="pills" role="group" aria-label="סינון"></div>
