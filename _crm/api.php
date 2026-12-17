@@ -365,8 +365,10 @@ if ($action === 'q_save') {
   }
   $r = $pdo->prepare('SELECT * FROM quotes WHERE id=?'); $r->execute([$id]); $row = $r->fetch();
   // The deal mirrors the quote: amounts, link, and "proposal sent" stage once it goes out.
-  $pdo->prepare('UPDATE deals SET one_time=?, monthly=?, link=?, service=CASE WHEN service=\'\' THEN ? ELSE service END' . (in_array($row['status'], ['sent', 'viewed'], true) ? ', stage=CASE WHEN stage<3 THEN 3 ELSE stage END' : '') . ' WHERE id=? AND workspace_id=?')
-    ->execute([$ot, $mo, base_url() . '/q/' . $row['token'], $f['title'], $deal, $ws]);
+  // A draft never touches the deal. Once the quote goes out, the deal mirrors it: amounts, link, stage.
+  if (in_array($row['status'], ['sent', 'viewed'], true))
+    $pdo->prepare('UPDATE deals SET one_time=?, monthly=?, link=?, service=CASE WHEN service=\'\' THEN ? ELSE service END, stage=CASE WHEN stage<3 THEN 3 ELSE stage END WHERE id=? AND workspace_id=?')
+      ->execute([$ot, $mo, base_url() . '/q/' . $row['token'], $f['title'], $deal, $ws]);
   if ($status === 'sent' && !$wasSent) {
     q_event($row, 'quote_sent', 'נשלחה הצעת מחיר #' . $row['number'] . ($f['title'] ? ': ' . $f['title'] : ''));
     $fu = date('Y-m-d', strtotime('+3 days'));
