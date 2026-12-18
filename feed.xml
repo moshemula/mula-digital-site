@@ -5,13 +5,22 @@
     <link>https://muladigital.co.il/</link>
     <description>מאמרים, מדריכים ועדכונים על בניית אתרים, קידום בגוגל וקמפיינים ממומנים. משה מולה, Mula Digital.</description>
     <language>he-IL</language>
-    <lastBuildDate>Thu, 17 Dec 2026 09:51:53 +0300</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 09:31:09 +0300</lastBuildDate>
     <atom:link href="https://muladigital.co.il/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://muladigital.co.il/assets/logo-dark.png</url>
       <title>Mula Digital - שיווק דיגיטלי שמביא לקוחות</title>
       <link>https://muladigital.co.il/</link>
     </image>
+    <item>
+      <title>מה לכתוב בעמוד שירות באתר כדי שיפנו אליי?</title>
+      <link>https://muladigital.co.il/blog-ma-lichtov-beamud-sherut</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-ma-lichtov-beamud-sherut</guid>
+      <description>עונים על 4 שאלות שהלקוח שואל: זה בשבילי, מבינים אותי, למה לסמוך ומה עכשיו. עמוד לכל שירות, הוכחות, מחיר, שאלות נפוצות ובדיקה עצמית.</description>
+      <pubDate>Fri, 18 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1517842645767-c639042777db?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1517842645767-c639042777db?w=1200&amp;amp;q=70" medium="image" />
+    </item>
     <item>
       <title>איך לפרסם בקבוצות פייסבוק בלי להיראות ספאם?</title>
       <link>https://muladigital.co.il/blog-pirsum-bekvutzot-facebook</link>
@@ -362,15 +371,6 @@
       <pubDate>Tue, 20 Oct 2026 10:00:00 +0300</pubDate>
       <enclosure url="https://images.unsplash.com/photo-1611262588024-d12430b98920?w=1200&amp;amp;q=70" type="image/jpeg" />
       <media:content url="https://images.unsplash.com/photo-1611262588024-d12430b98920?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך לצלם סרטון לעסק בטלפון שנראה מקצועי?</title>
-      <link>https://muladigital.co.il/blog-eich-letzalem-sirton-batelefon</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-letzalem-sirton-batelefon</guid>
-      <description>סאונד נקי, אור מהחלון, טלפון יציב ופתיחה שעוצרת גלילה. מדריך לעסק קטן: הגדרות, לאורך או לרוחב, מבנה של 30 שניות, יום צילום אחד וצ'קליסט.</description>
-      <pubDate>Tue, 20 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1607968565043-36af90dde238?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1607968565043-36af90dde238?w=1200&amp;amp;q=70" medium="image" />
     </item>
   </channel>
 </rss>
