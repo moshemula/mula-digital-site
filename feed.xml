@@ -5,13 +5,22 @@
     <link>https://muladigital.co.il/</link>
     <description>מאמרים, מדריכים ועדכונים על בניית אתרים, קידום בגוגל וקמפיינים ממומנים. משה מולה, Mula Digital.</description>
     <language>he-IL</language>
-    <lastBuildDate>Fri, 18 Dec 2026 09:31:09 +0300</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 10:46:31 +0300</lastBuildDate>
     <atom:link href="https://muladigital.co.il/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://muladigital.co.il/assets/logo-dark.png</url>
       <title>Mula Digital - שיווק דיגיטלי שמביא לקוחות</title>
       <link>https://muladigital.co.il/</link>
     </image>
+    <item>
+      <title>איך מוסיפים את העסק לוויז, ושווה לפרסם שם?</title>
+      <link>https://muladigital.co.il/blog-eich-lehosif-esek-lewaze</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-lehosif-esek-lewaze</guid>
+      <description>מוסיפים בחינם מהאפליקציה: מקום, תמונה, שם ומספר בית, ועורכים מתנדבים בודקים. פרסום בוויז עובר היום דרך Performance Max בגוגל אדס.</description>
+      <pubDate>Sun, 20 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200&amp;amp;q=70" medium="image" />
+    </item>
     <item>
       <title>מה לכתוב בעמוד שירות באתר כדי שיפנו אליי?</title>
       <link>https://muladigital.co.il/blog-ma-lichtov-beamud-sherut</link>
@@ -362,15 +371,6 @@
       <pubDate>Wed, 21 Oct 2026 10:00:00 +0300</pubDate>
       <enclosure url="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=1200&amp;amp;q=70" type="image/jpeg" />
       <media:content url="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>עיצוב פוסטים לאינסטגרם שנראים מקצועיים</title>
-      <link>https://muladigital.co.il/blog-eich-leatzev-post-leinstagram</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-leatzev-post-leinstagram</guid>
-      <description>עיצוב פוסטים לאינסטגרם לעסק קטן: מסר אחד, כותרת אחת, צבעים ופונטים קבועים וגודל 1080x1350. צעד אחר צעד, תבניות, עיצוב עמוד אינסטגרם וצ'קליסט.</description>
-      <pubDate>Tue, 20 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1611262588024-d12430b98920?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1611262588024-d12430b98920?w=1200&amp;amp;q=70" medium="image" />
     </item>
   </channel>
 </rss>
