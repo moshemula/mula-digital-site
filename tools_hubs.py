@@ -91,6 +91,49 @@ BOX_CSS = """<style id="hub-box-css">.hub-box{margin:40px 0 30px;padding:24px 26
 </style>"""
 
 
+HUB_FAQ_CSS = """<style id="hub-faq-css">
+.hub-answer{max-width:780px;margin:0 auto 40px;background:var(--surface,#FAFAFA);border-right:4px solid var(--purple,#7B2FBE);border-radius:0 14px 14px 0;padding:22px 24px}
+.hub-answer .q{font-family:var(--f-display,Heebo),sans-serif;font-weight:800;font-size:18px;margin-bottom:6px;color:var(--ink,#111)}
+.hub-answer p{margin:0;font-size:18px;line-height:1.75;color:var(--ink,#111)}
+.hub-faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.hub-faq details{border:1px solid var(--line,#ECECEC);border-radius:14px;background:#fff;padding:0 20px;transition:box-shadow .2s ease}
+.hub-faq details[open]{box-shadow:0 8px 24px rgba(17,17,17,.06)}
+.hub-faq summary{cursor:pointer;list-style:none;font-family:var(--f-display,Heebo),sans-serif;font-weight:800;font-size:18px;padding:18px 0;color:var(--ink,#111)}
+.hub-faq summary::-webkit-details-marker{display:none}
+.hub-faq summary:focus-visible{outline:2px solid var(--purple,#7B2FBE);outline-offset:4px;border-radius:6px}
+.hub-faq details p{margin:0 0 18px;font-size:17px;line-height:1.75;color:var(--soft,#3f3f46)}
+.hub-faq a{color:var(--purple,#7B2FBE);font-weight:700;text-decoration:underline}
+</style>"""
+
+
+def hub_answer_html(h):
+    """תשובה ישירה בראש עמוד המדריך (שדה answer ב-hubs.json, HTML מותר)."""
+    if not h.get('answer'):
+        return ''
+    return ('<div class="hub-answer reveal"><div class="q">%s</div><p>%s</p></div>\n'
+            % (esc(h.get('answer_q', 'בקצרה')), h['answer']))
+
+
+def hub_faq_html(h):
+    """שאלות נפוצות בעמוד המדריך (שדה faq ב-hubs.json: [[שאלה, תשובה ב-HTML], ...])."""
+    if not h.get('faq'):
+        return ''
+    items = ''.join('<details><summary>%s</summary><p>%s</p></details>\n' % (esc(q), a) for q, a in h['faq'])
+    return ('<section class="sec">\n    <div class="wrap">\n      <div class="cat-header reveal" style="text-align:center">\n'
+            '        <span class="eyebrow">שאלות נפוצות</span>\n        <h2>%s</h2>\n      </div>\n'
+            '      <div class="hub-faq">\n%s      </div>\n    </div>\n  </section>\n\n  '
+            % (esc(h.get('faq_title', 'שאלות נפוצות')), items))
+
+
+def hub_faq_ld(h):
+    if not h.get('faq'):
+        return ''
+    d = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r'<[^>]+>', '', a))}}
+        for q, a in h['faq']]}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>\n'
+
+
 def build_hub(h, all_hubs):
     s = BLOG
     url = SITE + h['slug']
@@ -113,7 +156,8 @@ def build_hub(h, all_hubs):
         {"@type": "ListItem", "position": 3, "name": h['h1'], "item": url}]}
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', '', s, flags=re.S)
     s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n'
-                  '<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n' + HUB_CSS + '\n</head>', 1)
+                  '<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n' + hub_faq_ld(h) + HUB_CSS + '\n'
+                  + (HUB_FAQ_CSS + '\n' if (h.get('faq') or h.get('answer')) else '') + '</head>', 1)
     # גוף העמוד: מה-HERO ועד הסקשן האחרון לפני הפוטר
     a = s.index('<!-- HERO -->')
     b = s.index('<section class="sec surface">', a)
@@ -150,7 +194,7 @@ def build_hub(h, all_hubs):
 
   <section class="sec">
     <div class="wrap">
-      <div class="cat-header reveal" style="text-align:center">
+      {hub_answer_html(h)}<div class="cat-header reveal" style="text-align:center">
         <span class="eyebrow">מאיפה מתחילים</span>
         <h2>המסלול, שלב אחרי שלב</h2>
       </div>
@@ -160,7 +204,7 @@ def build_hub(h, all_hubs):
     </div>
   </section>
 
-  <section class="sec">
+  {hub_faq_html(h)}<section class="sec">
     <div class="wrap" style="text-align:center">
       <span class="eyebrow">מעדיפים שמישהו יעשה את זה?</span>
       <h2 style="margin-top:12px">את כל מה שכתוב כאן אני עושה בשביל לקוחות</h2>
