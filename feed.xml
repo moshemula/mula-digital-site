@@ -5,7 +5,7 @@
     <link>https://muladigital.co.il/</link>
     <description>מאמרים, מדריכים ועדכונים על בניית אתרים, קידום בגוגל וקמפיינים ממומנים. משה מולה, Mula Digital.</description>
     <language>he-IL</language>
-    <lastBuildDate>Sun, 20 Dec 2026 10:46:31 +0300</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 10:56:05 +0300</lastBuildDate>
     <atom:link href="https://muladigital.co.il/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://muladigital.co.il/assets/logo-dark.png</url>
@@ -20,6 +20,15 @@
       <pubDate>Sun, 20 Dec 2026 10:00:00 +0300</pubDate>
       <enclosure url="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200&amp;amp;q=70" type="image/jpeg" />
       <media:content url="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>איך לחבר את האתר ל-Google Search Console?</title>
+      <link>https://muladigital.co.il/blog-eich-lechaber-search-console</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-lechaber-search-console</guid>
+      <description>מוסיפים נכס, מאמתים ב-DNS, בתג או דרך Analytics, ושולחים מפת אתר. מה אומרים הדוחות, למה דפים לא באינדקס, ואיך מוודאים שהחשבון רשום עליך.</description>
+      <pubDate>Sat, 19 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1543286386-713bdd548da4?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1543286386-713bdd548da4?w=1200&amp;amp;q=70" medium="image" />
     </item>
     <item>
       <title>מה לכתוב בעמוד שירות באתר כדי שיפנו אליי?</title>
@@ -40,6 +49,123 @@
       <media:content url="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&amp;amp;q=70" medium="image" />
     </item>
     <item>
+      <title>איך לגרום ללקוחות לחזור ולקנות שוב?</title>
+      <link>https://muladigital.co.il/blog-eich-ligrom-lelakochot-lachzor</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-ligrom-lelakochot-lachzor</guid>
+      <description>לקוחות מרוצים לא חוזרים בעיקר כי שכחו. מתי לפנות אליהם, מה לכתוב בלי שזה ירגיש כמו ספאם, מה מותר לפי החוק, ואיך יודעים כמה לקוחות באמת חוזרים.</description>
+      <pubDate>Wed, 16 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1556740772-1a741367b93e?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1556740772-1a741367b93e?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>מודעה בגוגל נפסלה או חשבון הושעה? מה עושים</title>
+      <link>https://muladigital.co.il/blog-moda-nifsela-begoogle</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-moda-nifsela-begoogle</guid>
+      <description>מודעה שנפסלה מתקנים ושומרים, וערעור רק אם גוגל טעתה. חשבון מושעה זו בעיה אחרת: מה קורה בו, איך מערערים, ולמה לא פותחים חשבון חדש.</description>
+      <pubDate>Tue, 15 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1758874572670-63042c5448c6?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1758874572670-63042c5448c6?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>מתקשרים אליי בשם גוגל. זו הונאה?</title>
+      <link>https://muladigital.co.il/blog-mitkashrim-beshem-google</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-mitkashrim-beshem-google</guid>
+      <description>מי שמבקש כסף, קוד מה-SMS או מבטיח מקום ראשון, הוא לא גוגל. מתי גוגל באמת מתקשרת לעסקים, איך מזהים שיחה מזויפת, ומה עושים אם כבר נתת פרטים.</description>
+      <pubDate>Mon, 14 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>מתחרה העתיק לי את האתר. מה עושים?</title>
+      <link>https://muladigital.co.il/blog-heetiku-li-et-haatar</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-heetiku-li-et-haatar</guid>
+      <description>מתחרה העתיק לך טקסטים או תמונות? מתעדים, פונים אליו פעם אחת בכתב, ואם לא מוריד מבקשים מגוגל להסיר את העותק. מה מוגן, מה לא, ומה עם גוגל.</description>
+      <pubDate>Sun, 13 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>חשבון המודעות בפייסבוק נחסם. מה עושים?</title>
+      <link>https://muladigital.co.il/blog-cheshbon-hamodaot-nechsam</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-cheshbon-hamodaot-nechsam</guid>
+      <description>חשבון המודעות נחסם? קודם מזהים מה נחסם, בודקים שלא נפרצת ומתקנים, ורק אז מבקשים בדיקה אחת. ולמה לא פותחים חשבון חדש.</description>
+      <pubDate>Sat, 12 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>מתחרים לוחצים לי על המודעות בגוגל? מה עושים</title>
+      <link>https://muladigital.co.il/blog-mitcharim-lochatzim-al-hamodaot</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-mitcharim-lochatzim-al-hamodaot</guid>
+      <description>מתחרים לוחצים לך על המודעות בגוגל? גוגל מסננת את רוב הקליקים האלה ומזכה עליהם. איך בודקים, מה אפשר לחסום, ואיך מבקשים בדיקה והחזר.</description>
+      <pubDate>Fri, 11 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>אפשר לנסות קמפיין לחודש אחד ולראות?</title>
+      <link>https://muladigital.co.il/blog-kampein-lechodesh-echad</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-kampein-lechodesh-echad</guid>
+      <description>כן, אבל חודש אחד בודק אם המערכת עובדת, לא אם היא משתלמת. מה לומדים בחודש, כמה תקציב צריך כדי שיגיד משהו, על מה מסכמים מראש, ואיך מחליטים בסופו.</description>
+      <pubDate>Thu, 10 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1435527173128-983b87201f4d?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1435527173128-983b87201f4d?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>כמה פוסטים בשבוע עסק קטן צריך להעלות?</title>
+      <link>https://muladigital.co.il/blog-kama-postim-beshavua</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-kama-postim-beshavua</guid>
+      <description>כמה פוסטים בשבוע לעסק קטן? הקצב שתחזיק שנה שלמה מנצח כל מספר קסם. מה הנתונים אומרים, מה נחשב פוסט, ומתי פוסט טוב אחד עדיף על חמישה.</description>
+      <pubDate>Wed, 09 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1676287566973-7e25f18f12a9?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1676287566973-7e25f18f12a9?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>איך לשווק עסק כשאתה לא אוהב להצטלם?</title>
+      <link>https://muladigital.co.il/blog-lo-ohev-lehitztalem</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-lo-ohev-lehitztalem</guid>
+      <description>לא אוהב להצטלם? אפשר לשווק עסק גם בלי להיות מול המצלמה. הלקוח צריך לראות שיש פה אדם אמיתי ועבודה אמיתית, לא דווקא פנים. ככה עושים את זה.</description>
+      <pubDate>Tue, 08 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1589903308904-1010c2294adc?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1589903308904-1010c2294adc?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>קיבלתי שתי הצעות מחיר לשיווק. איך משווים?</title>
+      <link>https://muladigital.co.il/blog-eich-lehashvot-hatzaot-mechir-shivuk</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-lehashvot-hatzaot-mechir-shivuk</guid>
+      <description>לא משווים את המספר בתחתית. מתרגמים את שתי ההצעות לאותה שפה: מה נעשה, מי עושה, כמה זה עולה לשנה ושל מי החשבונות. ואז מחשבים אם ההפרש שווה.</description>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>מבטיחים לי מקום ראשון בגוגל. זה אפשרי?</title>
+      <link>https://muladigital.co.il/blog-havtachat-makom-rishon-begoogle</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-havtachat-makom-rishon-begoogle</guid>
+      <description>לא. גוגל כותבת שאף אחד לא יכול להבטיח מקום ראשון, והיא לא לוקחת כסף על דירוג. מה מסתתר מאחורי ההבטחה, מה לבדוק בהסכם ועל מה כן מתחייבים.</description>
+      <pubDate>Sun, 06 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>תוך כמה זמן קמפיין ממומן מביא לידים?</title>
+      <link>https://muladigital.co.il/blog-tokh-kama-zman-kampein-mevi-leadim</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-tokh-kama-zman-kampein-mevi-leadim</guid>
+      <description>קמפיין בגוגל יכול להביא פנייה ראשונה בימים הראשונים, אבל תשובה אמיתית רואים אחרי שבועיים לפחות. מה קורה בכל שלב, ומתי מחליטים שזה לא עובד.</description>
+      <pubDate>Sat, 05 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1501139083538-0139583c060f?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1501139083538-0139583c060f?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>ניסיתי פרסום בפייסבוק וזה לא עבד. מה השתבש?</title>
+      <link>https://muladigital.co.il/blog-nisiti-facebook-ze-lo-avad</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-nisiti-facebook-ze-lo-avad</guid>
+      <description>פרסום בפייסבוק לא עבד לך? לרוב הבעיה לא בפייסבוק אלא בהצעה, בדף, במענה לפנייה או במדידה. איך מזהים איפה זה נשבר, ומתי שווה לנסות שוב.</description>
+      <pubDate>Fri, 04 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
       <title>למה העסק שלי לא מופיע בגוגל מפות?</title>
       <link>https://muladigital.co.il/blog-lama-haesek-lo-mofia-bemapot</link>
       <guid isPermaLink="true">https://muladigital.co.il/blog-lama-haesek-lo-mofia-bemapot</guid>
@@ -49,6 +175,60 @@
       <media:content url="https://images.unsplash.com/photo-1526045612212-70caf35c14df?w=1200&amp;amp;q=70" medium="image" />
     </item>
     <item>
+      <title>העסק שלי צריך אפליקציה או שאתר מספיק?</title>
+      <link>https://muladigital.co.il/blog-aplikatzia-o-atar-laesek</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-aplikatzia-o-atar-laesek</guid>
+      <description>לרוב העסקים הקטנים אתר טוב מספיק. מתי אפליקציה כן שווה, מה זה PWA, כמה עולה אפליקציה גם אחרי ההשקה, ועץ החלטה בשלוש שאלות.</description>
+      <pubDate>Wed, 02 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>איך מקבלים וי כחול לעמוד העסקי, ושווה לשלם?</title>
+      <link>https://muladigital.co.il/blog-vi-kachol-laamud-haiski</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-vi-kachol-laamud-haiski</guid>
+      <description>וי כחול לעסק מקבלים בחינם רק אם העסק מוכר, ואחרת במנוי של Meta עם אימות. כמה זה עולה ב-2026, מה מקבלים, מה לא, ואיך יודעים אם זה משתלם.</description>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>איך עושים אתר נגיש לפי החוק, ומה הקנס?</title>
+      <link>https://muladigital.co.il/blog-negishut-atar-lefi-hachok</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-negishut-atar-lefi-hachok</guid>
+      <description>אתר של עסק שאינו עוסק פטור ומחזורו הממוצע מעל 100,000 ₪ חייב לעמוד בת&quot;י 5568 ברמה AA. מי פטור, למה תוסף לא מספיק, ומה הקנס.</description>
+      <pubDate>Mon, 30 Nov 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1574887427561-d3d5d58c9273?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1574887427561-d3d5d58c9273?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>איך מגדירים וואטסאפ ביזנס לעסק נכון?</title>
+      <link>https://muladigital.co.il/blog-whatsapp-business-laesek</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-whatsapp-business-laesek</guid>
+      <description>מגדירים וואטסאפ ביזנס בארבעה כלים: פרופיל מלא, קטלוג שירותים, הודעת פתיחה והיעדרות, ותוויות למעקב. מה לכתוב בכל אחד, ומתי צריך כבר API.</description>
+      <pubDate>Sun, 29 Nov 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1614680376408-81e91ffe3db7?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1614680376408-81e91ffe3db7?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>מה זה UTM ואיך יודעים מאיפה הגיע כל ליד?</title>
+      <link>https://muladigital.co.il/blog-ma-ze-utm</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-ma-ze-utm</guid>
+      <description>UTM היא תווית על קישור שאומרת לגוגל אנליטיקס מי שלח את המבקר. איך נראה קישור, איפה שמים אותו, ואיך המקור מגיע עד הליד ב-CRM.</description>
+      <pubDate>Sat, 28 Nov 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1543286386-713bdd548da4?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1543286386-713bdd548da4?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>מה עושים עם ביקורת שלילית בגוגל?</title>
+      <link>https://muladigital.co.il/blog-bikoret-shlilit-begoogle</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-bikoret-shlilit-begoogle</guid>
+      <description>אי אפשר למחוק ביקורת בגוגל לבד. מה גוגל מוריד, איך מדווחים ומערערים, איך מגיבים בלי להחמיר, ומה עושים מול ביקורת מזויפת, מתחרה או סחיטה.</description>
+      <pubDate>Fri, 27 Nov 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
       <title>איך לבנות דף עסקי בלינקדאין שמביא לקוחות?</title>
       <link>https://muladigital.co.il/blog-daf-iski-belinkedin</link>
       <guid isPermaLink="true">https://muladigital.co.il/blog-daf-iski-belinkedin</guid>
@@ -56,6 +236,42 @@
       <pubDate>Thu, 26 Nov 2026 10:00:00 +0300</pubDate>
       <enclosure url="https://images.unsplash.com/photo-1611944212129-29977ae1398c?w=1200&amp;amp;q=70" type="image/jpeg" />
       <media:content url="https://images.unsplash.com/photo-1611944212129-29977ae1398c?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>איך עושים מיתוג מחדש בלי לאבד לקוחות?</title>
+      <link>https://muladigital.co.il/blog-mitug-mechadash-bli-leabed-lakochot</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-mitug-mechadash-bli-leabed-lakochot</guid>
+      <description>שומרים את מה שהלקוח משתמש בו ומחליפים הכל ביחד. מה קורה לפרופיל בגוגל ולביקורות כשמשנים שם, דומיין חדש בלי ליפול, ואיך מודיעים ללקוחות.</description>
+      <pubDate>Wed, 25 Nov 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1542744094-3a31f272c490?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1542744094-3a31f272c490?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>של מי האתר שלי? איך בודקים שהכול רשום עליי</title>
+      <link>https://muladigital.co.il/blog-shel-mi-haatar-sheli</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-shel-mi-haatar-sheli</guid>
+      <description>האתר שלך רק אם ברור על שם מי רשום כל נכס ויש הסכם בכתב. איך בודקים דומיין, גוגל, פייסבוק ווואטסאפ, ומה עושים כשהספק לא מעביר.</description>
+      <pubDate>Tue, 24 Nov 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1633265486064-086b219458ec?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1633265486064-086b219458ec?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>איך מתמחרים שירות בעסק קטן בלי להפסיד?</title>
+      <link>https://muladigital.co.il/blog-eich-letamcher-sherut-beesek-katan</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-letamcher-sherut-beesek-katan</guid>
+      <description>מחשבים כמה העסק צריך בשנה ומחלקים בשעות שאפשר לחייב. חישוב להמחשה, עלות השגת לקוח, מע&quot;מ ועוסק פטור, ומה עונים ל&quot;יקר לי&quot;.</description>
+      <pubDate>Mon, 23 Nov 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1200&amp;amp;q=70" medium="image" />
+    </item>
+    <item>
+      <title>איך משיגים את הלקוחות הראשונים לעסק חדש?</title>
+      <link>https://muladigital.co.il/blog-eich-lehasig-lakochot-rishonim</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-lehasig-lakochot-rishonim</guid>
+      <description>הלקוחות הראשונים של עסק חדש מגיעים ממי שכבר סומך עליך. איך מספרים שפתחת, מה מוכן ביום הראשון, הנחת פתיחה, ביקורות ראשונות ומתי לפרסם.</description>
+      <pubDate>Sun, 22 Nov 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=1200&amp;amp;q=70" medium="image" />
     </item>
     <item>
       <title>איך לעצב לוגו לעסק, ומה חשוב יותר ממנו?</title>
@@ -155,222 +371,6 @@
       <pubDate>Sat, 21 Nov 2026 10:00:00 +0300</pubDate>
       <enclosure url="https://images.unsplash.com/photo-1555421689-491a97ff2040?w=1200&amp;amp;q=70" type="image/jpeg" />
       <media:content url="https://images.unsplash.com/photo-1555421689-491a97ff2040?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>למה הלידים שלי לא איכותיים?</title>
-      <link>https://muladigital.co.il/blog-lama-haleadim-sheli-lo-ichutiyim</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-lama-haleadim-sheli-lo-ichutiyim</guid>
-      <description>ברוב המקרים הקמפיין מביא בדיוק מה שביקשו ממנו: פרטים בזול. איך בודקים איפה הליד נשבר, למה לא עונים לטלפון, ומה משנים בפייסבוק ובגוגל.</description>
-      <pubDate>Sat, 21 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1523966211575-eb4a01e7dd51?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1523966211575-eb4a01e7dd51?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>למה לקוחות נעלמים אחרי הצעת מחיר?</title>
-      <link>https://muladigital.co.il/blog-lama-lakochot-neelamim-achrei-hatzaat-mechir</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-lama-lakochot-neelamim-achrei-hatzaat-mechir</guid>
-      <description>ברוב המקרים הלקוח לא אמר לא, הוא נתקע. 7 סיבות לשקט, מתי לחזור, מה לכתוב בהודעת מעקב, איך שולחים הצעה שלא נתקעת, ומחשבון לכסף שנשאר.</description>
-      <pubDate>Sat, 21 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>מה לכתוב בדף הבית של האתר העסקי?</title>
-      <link>https://muladigital.co.il/blog-ma-lichtov-bedaf-habait</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-ma-lichtov-bedaf-habait</guid>
-      <description>במסך הראשון: מה אתה עושה, למי ואיפה, ומה עושים עכשיו. אחר כך הוכחות שאפשר לבדוק וקישור לעמוד הנכון. עם חישוב ובדיקה עצמית של 10 דקות.</description>
-      <pubDate>Fri, 20 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך לדעת מה הלקוחות שלי מחפשים בגוגל?</title>
-      <link>https://muladigital.co.il/blog-ma-halakochot-mechapsim-begoogle</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-ma-halakochot-mechapsim-begoogle</guid>
-      <description>מתחילים מהנתונים שכבר שלך: Search Console ופרופיל העסק בגוגל מראים מה הקלידו. ואז מסננים לפי כוונה, לא לפי כמות חיפושים. עם בדיקה של 20 דקות.</description>
-      <pubDate>Thu, 19 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1529612700005-e35377bf1415?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1529612700005-e35377bf1415?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך לכתוב מודעה בגוגל שמביאה לקוחות?</title>
-      <link>https://muladigital.co.il/blog-eich-lichtov-modaa-begoogle</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-lichtov-modaa-begoogle</guid>
-      <description>כותבים לאדם שכבר מחפש: 4 תפקידים שכל מודעה חייבת למלא, תיאור שעומד לבד, ומודעה שמסננת את מי שלא יקנה. נכסים, ובדיקה של 10 דקות.</description>
-      <pubDate>Wed, 18 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>כמה כסף עולה לעסק שאין לו אתר?</title>
-      <link>https://muladigital.co.il/blog-kama-ole-esek-bli-atar</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-kama-ole-esek-bli-atar</guid>
-      <description>ההפסד שקט: בודקים אותך, לא מוצאים, והולכים. נוסחה של 5 מספרים לחישוב הלקוחות שהלכו, איפה מוצאים כל מספר, ומתי אתר מחזיר את עצמו.</description>
-      <pubDate>Mon, 16 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך לבנות משפך שיווקי לעסק קטן?</title>
-      <link>https://muladigital.co.il/blog-eich-livnot-mashpech-shivuki</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-livnot-mashpech-shivuki</guid>
-      <description>בונים מהסוף, בחמישה שלבים: רואים אותך, בודקים, פונים, עונים וסוגרים, ונשארים. איך בונים כל שלב, איפה הוא דולף, כמה זה עולה ותוכנית ל-7 ימים.</description>
-      <pubDate>Fri, 13 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>ChatGPT Business Hub: איך לרשום עסק ב-ChatGPT</title>
-      <link>https://muladigital.co.il/blog-chatgpt-business-hub</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-chatgpt-business-hub</guid>
-      <description>מה זה ChatGPT Business Hub, איך תובעים עסק שלב אחרי שלב, ומה קרה כשניסיתי לרשום עסק ישראלי. כולל בדיקה של 40 שאלות במנועי AI ומה לעשות כבר השבוע.</description>
-      <pubDate>Thu, 12 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://muladigital.co.il/assets/blog-business-hub/cover.jpg" type="image/jpeg" />
-      <media:content url="https://muladigital.co.il/assets/blog-business-hub/cover.jpg" medium="image" />
-    </item>
-    <item>
-      <title>מה לבדוק לפני העלאת אתר לאוויר?</title>
-      <link>https://muladigital.co.il/blog-eich-livdok-atar-chadash-lifnei-ishur</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-livdok-atar-chadash-lifnei-ishur</guid>
-      <description>בודקים 6 דברים: בעלות על דומיין וחשבונות, טפסים שמגיעים אליך, נייד ומהירות, גוגל והפניות, נגישות ופרטיות, והתאמה לאפיון. ורק אז משלמים.</description>
-      <pubDate>Thu, 12 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>כדאי לפרסם מחירים באתר או שזה מבריח לקוחות?</title>
-      <link>https://muladigital.co.il/blog-lefarsem-mechirim-baatar</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-lefarsem-mechirim-baatar</guid>
-      <description>ברוב העסקים הקטנים כן: מחיר פתיחה עם הסבר מסנן פניות וחוסך שיחות. מתי לא לפרסם, 6 דרכים להציג מחיר, מע״מ, גוגל, ובדיקה של 60 יום.</description>
-      <pubDate>Wed, 11 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך לכתוב עמוד אודות לעסק?</title>
-      <link>https://muladigital.co.il/blog-eich-lichtov-amud-odot-laesek</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-lichtov-amud-odot-laesek</guid>
-      <description>עמוד אודות טוב עונה על שאלה אחת: אפשר לסמוך עליך? מה כותבים, משפט פתיחה, תמונה, הוכחות, מה גוגל ו-AI לוקחים ממנו, ותבנית למילוי.</description>
-      <pubDate>Fri, 06 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>כמה לקוחות צריך כדי שהשיווק ישתלם?</title>
-      <link>https://muladigital.co.il/blog-kama-lakochot-tzarich-kdei-shehashivuk-yishtalem</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-kama-lakochot-tzarich-kdei-shehashivuk-yishtalem</guid>
-      <description>מחלקים את עלות השיווק החודשית ברווח שנשאר מלקוח אחד. איך מחשבים רווח מלקוח, מה נכנס לעלות, כמה פניות צריך, כמה לחכות, ומחשבון למספרים שלך.</description>
-      <pubDate>Wed, 04 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך לבנות ניוזלטר לעסק קטן שאנשים פותחים?</title>
-      <link>https://muladigital.co.il/blog-eich-livnot-newsletter-laesek-katan</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-livnot-newsletter-laesek-katan</guid>
-      <description>ניוזלטר שנפתח מתחיל בשם שולח של בן אדם, נושא שמדבר על הבעיה של הקורא ורשימה של מי שהסכים. איך בונים רשימה, מה מותר בחוק, מה כותבים וכמה זה עולה.</description>
-      <pubDate>Sun, 01 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1526554850534-7c78330d5f90?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1526554850534-7c78330d5f90?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>גוגל מבלבל אותי עם מישהו עם אותו שם?</title>
-      <link>https://muladigital.co.il/blog-google-mevalbel-oti-im-mishehu-acher</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-google-mevalbel-oti-im-mishehu-acher</guid>
-      <description>לא מעלימים את השני, מבדלים את עצמך: תיאור קבוע ליד השם, עמוד אודות, סימון מובנה עם sameAs ודיווח על כרטיס ידע. כולל מה עושים מול AI.</description>
-      <pubDate>Sat, 31 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1516382799247-87df95d790b7?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1516382799247-87df95d790b7?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך להפיק וובינר שמביא לידים?</title>
-      <link>https://muladigital.co.il/blog-eich-lehafik-webinar-shemavi-leadim</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-lehafik-webinar-shemavi-leadim</guid>
-      <description>בוחרים בעיה אחת, בונים דף הרשמה קצר, מפרסמים שבועיים לפני, שולחים זימון ותזכורות, והלידים נסגרים במעקב שאחרי. עם דוגמה אמיתית: 177 נרשמים מול יעד של 30.</description>
-      <pubDate>Fri, 30 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך לחבר את האתר ל-Google Analytics?</title>
-      <link>https://muladigital.co.il/blog-eich-lechaber-google-analytics</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-lechaber-google-analytics</guid>
-      <description>יוצרים נכס ב-GA4, מחברים את התג, מסמנים וואטסאפ, טלפון וטופס כאירועים מרכזיים, ובודקים 4 דוחות. צעד אחר צעד לוורדפרס ולוויקס, בעברית פשוטה.</description>
-      <pubDate>Thu, 29 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1556155092-490a1ba16284?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1556155092-490a1ba16284?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך עוברים מוויקס לוורדפרס בלי לאבד גוגל?</title>
-      <link>https://muladigital.co.il/blog-lehaavir-atar-mewix-lewordpress</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-lehaavir-atar-mewix-lewordpress</guid>
-      <description>לא מעבירים, בונים מחדש: שומרים על אותן כתובות, מפנים ב-301 כל כתובת שמשתנה ובודקים ב-Search Console. מה שומרים, סדר יום המעבר, כמה זמן וכמה זה עולה.</description>
-      <pubDate>Wed, 28 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך לדעת אם צריך אתר חדש או לשפר את הקיים?</title>
-      <link>https://muladigital.co.il/blog-atar-chadash-o-leshaper</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-atar-chadash-o-leshaper</guid>
-      <description>בעיה במראה, במהירות או בתוכן? משפרים. בעיה ביסוד, בקהל או בבעלות? בונים חדש. בדיקה עצמית, מחירים, תרחיש מספרי ואיך עוברים בלי לאבד את גוגל.</description>
-      <pubDate>Tue, 27 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>חברת שיווק גדולה או מנהל שיווק אחד?</title>
-      <link>https://muladigital.co.il/blog-chevra-gdola-o-menahel-shivuk</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-chevra-gdola-o-menahel-shivuk</guid>
-      <description>לרוב העסקים הקטנים עדיף אחד שמחזיק את הכל ואחראי על התוצאה. מי באמת יטפל בך, מה לשאול לפני חתימה, מה צריך להיות ביד אחרי 90 יום, ומתי חברה גדולה עדיפה.</description>
-      <pubDate>Mon, 26 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>מה זה אפיון אתר, ואיך יודעים שעשו אותו נכון?</title>
-      <link>https://muladigital.co.il/blog-ma-ze-afyon-atar</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-ma-ze-afyon-atar</guid>
-      <description>אפיון אתר הוא התכנון שלפני העיצוב: לקוח, מפת עמודים, שלד ומסרים, בכתב. מה מקבלים בסוף, אילו שאלות שואלים, כמה זה עולה, ובדיקה עצמית ב-10 סעיפים.</description>
-      <pubDate>Sun, 25 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1586717799252-bd134ad00e26?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1586717799252-bd134ad00e26?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>מה רואים כשמחפשים את השם שלי בגוגל?</title>
-      <link>https://muladigital.co.il/blog-ma-roim-kshemechapsim-et-hashem-sheli</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-ma-roim-kshemechapsim-et-hashem-sheli</guid>
-      <description>מחפשים כמו זר: בטלפון, בגלישה בסתר ובשבעה ניסוחים. מדריך לעסק קטן: איך קוראים את התוצאות, מה אפשר להוריד מגוגל, מה בונים קודם ומה AI אומר עליך.</description>
-      <pubDate>Sat, 24 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1586769852836-bc069f19e1b6?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1586769852836-bc069f19e1b6?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>כדאי לבנות אתר לבד עם AI?</title>
-      <link>https://muladigital.co.il/blog-livnot-atar-levad-im-ai</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-livnot-atar-levad-im-ai</guid>
-      <description>כן, אם בודקים רעיון או צריכים עמוד זמני. לא, אם הלקוח בודק אותך לפני שהוא משלם. מתי זה מספיק, כמה זה עולה באמת, מה גוגל אומר, ובדיקה עצמית.</description>
-      <pubDate>Fri, 23 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך להפוך עוקבים באינסטגרם ללקוחות?</title>
-      <link>https://muladigital.co.il/blog-eich-lahafoch-okvim-lelakochot</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-lahafoch-okvim-lelakochot</guid>
-      <description>ביו שאומר איך פונים, תוכן עם הוכחה, סטוריז עם הזמנה ותשובה מהירה בהודעות. מדריך לעסק קטן: מה לכתוב, מה לענות, כמה עוקבים צריך ואיך מודדים.</description>
-      <pubDate>Thu, 22 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1600096194534-95cf5ece04cf?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1600096194534-95cf5ece04cf?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>איך לקדם עסק קטן בלי תקציב גדול?</title>
-      <link>https://muladigital.co.il/blog-eich-lekadem-esek-katan-bli-taktziv</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-lekadem-esek-katan-bli-taktziv</guid>
-      <description>מתחילים מלקוחות קיימים והמלצות, אחר כך גוגל וביקורות, וואטסאפ עסקי ושותפים. סדר עדיפויות לערוצים חינמיים, תוכנית ל-30 יום וצ'קליסט.</description>
-      <pubDate>Wed, 21 Oct 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=1200&amp;amp;q=70" medium="image" />
     </item>
   </channel>
 </rss>
