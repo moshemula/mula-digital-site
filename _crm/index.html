@@ -38,6 +38,35 @@ a.nv{text-decoration:none}
 .setl .out svg{stroke:#B91C1C}.setl .out b{color:#B91C1C}
 .ci{position:relative;transition:background .15s}
 .mtop{display:none}
+.cpills{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.cpills .pill{background:#ffffff26;color:#fff;border:0;border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.cpills .pill.on{background:#fff;color:var(--p)}
+.k .v.sm{font-size:22px}
+.k .s .up{color:#15803D;font-weight:700}.k .s .down{color:#B91C1C;font-weight:700}.k .s .flat{color:var(--mut)}
+.k .s a{color:var(--p);font-weight:600}
+.cgrid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.fr{display:grid;grid-template-columns:130px 1fr 34px auto;gap:10px;align-items:center;padding:7px 0}
+.fl{font-size:14px;font-weight:600}
+.fb{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}
+.fb i{display:block;height:100%;background:var(--g);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fb.loss i{background:linear-gradient(90deg,#F2522A,#F59E0B)}
+.fn{font-size:15px;text-align:center}
+.fv{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.mchart{display:flex;gap:10px;align-items:flex-end;height:190px;padding-top:6px}
+.mc{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.mbars{flex:1;width:100%;display:flex;gap:4px;align-items:flex-end;justify-content:center}
+.mbars i{width:42%;max-width:26px;background:var(--g);border-radius:8px 8px 3px 3px;min-height:3px}
+.mbars i.w{background:#F59E0B}
+.mc b{font-size:14px}.mc span{font-size:12px;color:var(--mut)}
+.ct{width:100%;border-collapse:collapse;font-size:14px}
+.ct th{text-align:right;font-size:12px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ct td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ar{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:right;padding:10px 12px;border-radius:12px;transition:background .15s}
+.ar:hover{background:var(--soft)}
+.ar b{display:block;font-size:14.5px}.ar small{font-size:12.5px;color:var(--mut)}
+.ar em{font-style:normal;font-weight:700;font-size:13.5px;white-space:nowrap}
+@media(max-width:1100px){.cgrid2{grid-template-columns:1fr}}
+@media(max-width:860px){.fr{grid-template-columns:96px 1fr 28px}.fv{display:none}.mchart{height:150px}}
 .av{position:relative;overflow:hidden}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:18%;box-sizing:border-box;border-radius:inherit;border:1px solid var(--line)}
 .info .igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;margin-top:8px}
@@ -346,7 +375,7 @@ const isNew=d=>d.stage===0&&Date.now()-d.created<36e5*24;
 const openT=()=>S.tasks.filter(t=>!t.done&&t.date<=iso(TODAY));
 const newLeads=()=>S.deals.filter(isNew);
 
-function setMenu(){modal(`<h3>הגדרות</h3><p>חיבורים וחשבון</p><div class="setl">${INTAKE?`<button onclick="closeM&&closeM();intakeInfo()">${svg('leads')}<span><b>כתובת קליטת לידים</b><small>לחיבור טפסים ופייסבוק</small></span></button>`:''}<button onclick="sumitInfo()">${svg('cash')}<span><b>חיבור לסאמיט</b><small>חשבוניות ותשלומים</small></span></button><button onclick="passInfo()">${svg('lock')}<span><b>הגדרת סיסמה</b><small>כניסה גם עם מייל וסיסמה</small></span></button><button onclick="nameInfo()">${svg('people')}<span><b>השם שלי</b><small>איך המערכת פונה אליך</small></span></button><button onclick="logout()" class="out">${svg('out')}<span><b>יציאה מהמערכת</b></span></button></div>`)}
+function setMenu(){modal(`<h3>הגדרות</h3><p>חיבורים וחשבון</p><div class="setl"><button onclick="closeM();go('ceo')">${svg('chart')}<span><b>לוח בקרה למנכ"ל</b><small>התמונה המלאה של המכירות</small></span></button>${INTAKE?`<button onclick="closeM&&closeM();intakeInfo()">${svg('leads')}<span><b>כתובת קליטת לידים</b><small>לחיבור טפסים ופייסבוק</small></span></button>`:''}<button onclick="sumitInfo()">${svg('cash')}<span><b>חיבור לסאמיט</b><small>חשבוניות ותשלומים</small></span></button><button onclick="passInfo()">${svg('lock')}<span><b>הגדרת סיסמה</b><small>כניסה גם עם מייל וסיסמה</small></span></button><button onclick="nameInfo()">${svg('people')}<span><b>השם שלי</b><small>איך המערכת פונה אליך</small></span></button><button onclick="logout()" class="out">${svg('out')}<span><b>יציאה מהמערכת</b></span></button></div>`)}
 function nameInfo(){modal(`<h3>השם שלי</h3><p>כך המערכת תפנה אליך במסך הבית.</p><input class="inp" id="nmv" style="width:100%" value="${esc(ME.name||'')}"><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" onclick="saveName()">שמירה</button></div>`)}
 async function saveName(){const v=document.getElementById('nmv').value.trim();if(v.length<2)return;try{await api('profile',{name:v});ME.name=v;document.getElementById('modal').classList.remove('on');render();toast('השם עודכן')}catch(e){toast('לא הצלחתי לשמור')}}
 const AVC=[['#EFE6FA','#6A23C0'],['#FCE7F1','#B0216A'],['#FFEDE3','#C2410C'],['#E6F0FF','#1D4ED8'],['#E6F6EC','#15803D'],['#FFF6DB','#A16207']];
@@ -356,12 +385,13 @@ function nav(){
  
  document.getElementById('side').innerHTML=`<a class="lg" href="./" aria-label="מולה דיגיטל, מסך הבית"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="132" height="60"><span>מערכת ניהול</span></a><div class="grp">עבודה יומית</div>`+
   items.map(([k,t,b])=>`<button class="nv ${view===k?'on':''}" onclick="go('${k}')">${svg({home:'home',board:'board',leads:'leads',people:'people',tasks:'tasks'}[k])}${t}${b?`<em>${b}</em>`:''}</button>`).join('')+
-  `<div class="grp">בדרך אליך</div>`+[['chart','לוח בקרה למנכ"ל'],['inbox','תיבת הודעות'],['cal','יומן']].map(([i,t])=>`<div class="nv soon">${svg(i)}${t}<em>בקרוב</em></div>`).join('')+
+  `<div class="grp">בדרך אליך</div>`+[['inbox','תיבת הודעות'],['cal','יומן']].map(([i,t])=>`<div class="nv soon">${svg(i)}${t}<em>בקרוב</em></div>`).join('')+
+  `<div class="grp">ניהול</div><button class="nv ${view==='ceo'?'on':''}" onclick="go('ceo')">${svg('chart')}לוח בקרה למנכ"ל</button>`+
   (LIVE?`<div class="grp">כסף ומכירות</div><a class="nv" href="hatzaot.html">${svg('quote')}הצעות מחיר</a><a class="nv" href="kesef.html">${svg('cash')}חדר בקרה כספי</a><div style="margin-top:auto"></div>`:`<button class="nv" style="margin-top:auto;font-size:13px;color:var(--mut)" onclick="try{localStorage.removeItem('mula-crm-demo')}catch(e){};S=seed();go('home');toast('נתוני הדוגמה אופסו')">איפוס נתוני הדוגמה</button>`)+`<button class="me" onclick="${LIVE?'setMenu()':''}" aria-label="הגדרות וחשבון"><span>${esc((ME.name||'משה מולה')[0])}</span><div>${esc(ME.name||'משה מולה')}<small>${ME.role==='member'?'משתמש':'מנהל'} · הגדרות</small></div>${svg('gear')}</button>`;
  document.getElementById('bnav').innerHTML=items.map(([k,t,b])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${svg(k)}${t}${b?`<em>${String(b).split(' ')[0]}</em>`:''}</button>`).join('')+(LIVE?`<button onclick="location.href='hatzaot.html'">${svg('quote')}הצעות</button><button onclick="location.href='kesef.html'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></svg>כספים</button>`:'');
 }
 function go(v,id){view=v;if(id!==undefined)sel=id;try{const h=v==='people'&&sel?sel:(v==='home'?'':v);if(location.hash.slice(1)!==h)history.replaceState(null,'',h?'#'+h:location.pathname)}catch(e){}render();window.scrollTo(0,0)}
-function fromHash(){const h=location.hash.slice(1);if(['board','leads','people','tasks'].includes(h))view=h;else if(h&&S.contacts.some(c=>c.id===h)){view='people';sel=h}}
+function fromHash(){const h=location.hash.slice(1);if(['board','leads','people','tasks','ceo'].includes(h))view=h;else if(h&&S.contacts.some(c=>c.id===h)){view='people';sel=h}}
 addEventListener('hashchange',()=>{fromHash();render()})
 function hero(title,sub,slim){if(slim)return`<section class="hero slim"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="srow"><div><h1>${title}</h1><p>${sub}</p></div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div></div></section>`;return`<section class="hero"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div><h1>${title}</h1><p>${sub}</p></section>`}
 
@@ -372,6 +402,70 @@ function setStage(d,i,loss){const old=d.stage;d.stage=i;if(loss)d.loss=loss;S.ev
 function taskRow(t,showC=true){const c=C(t.cid);const late=t.date<iso(TODAY)&&!t.done;return`<div class="task ${t.done?'done':''}"><button class="chk ${t.done?'on':''}" onclick="toggleT('${t.id}')" aria-label="סימון כבוצע"></button><button class="tx" onclick="${t.cid?`go('people','${t.cid}')`:''}"><b>${esc(t.title)}</b><small>${late?'באיחור · ':''}${heDate(t.date)}${t.note?' · '+esc(t.note):''}</small></button><span class="t ${late?'late':''}">${t.time||''}</span></div>`}
 function toggleT(id){const t=S.tasks.find(x=>x.id===id);t.done=!t.done;if(t.done&&t.cid)S.events.push({id:uid(),cid:t.cid,text:'משימה בוצעה: '+t.title,ts:Date.now()});save();render();if(t.done)toast('המשימה סומנה כבוצעה',()=>{t.done=false;S.events=S.events.filter(e=>e.text!=='משימה בוצעה: '+t.title||e.cid!==t.cid);save();render()})}
 
+// ---------- CEO dashboard ----------
+let CP=90,QL=null;
+function wonAt(d){const e=S.events.filter(x=>x.cid===d.cid&&(/לשלב "נסגר"/.test(x.text)||/חתם על הצעת המחיר/.test(x.text))).sort((a,b)=>b.ts-a.ts)[0];return e?e.ts:d.created}
+function lostAt(d){const e=S.events.filter(x=>x.cid===d.cid&&/לשלב "לא רלוונטי"/.test(x.text)).sort((a,b)=>b.ts-a.ts)[0];return e?e.ts:d.created}
+function pct(a,b){return b?Math.round(a/b*100)+'%':'—'}
+function delta(now,prev){if(!prev&&!now)return'';if(!prev)return'<span class="up">חדש</span>';const p=Math.round((now-prev)/prev*100);return p===0?'<span class="flat">ללא שינוי</span>':`<span class="${p>0?'up':'down'}">${p>0?'▲':'▼'} ${Math.abs(p)}%</span>`}
+function ceoV(){
+ if(LIVE&&QL===null){QL=[];api('q_list').then(r=>{QL=r.quotes||[];if(view==='ceo')render()}).catch(()=>{})}
+ const now=Date.now(),P=CP*864e5,inP=t=>t>now-P,inPrev=t=>t<=now-P&&t>now-2*P;
+ const leads=S.deals.filter(d=>inP(d.created)),leadsPrev=S.deals.filter(d=>inPrev(d.created));
+ const won=S.deals.filter(d=>d.stage===4),wonP=won.filter(d=>inP(wonAt(d))),wonPrev=won.filter(d=>inPrev(wonAt(d)));
+ const lost=S.deals.filter(d=>d.stage===5),lostP=lost.filter(d=>inP(lostAt(d)));
+ const open=S.deals.filter(d=>d.stage<4);
+ const W=[.1,.2,.4,.6];const fOT=open.reduce((a,d)=>a+OT(d)*W[d.stage],0),fMO=open.reduce((a,d)=>a+MO(d)*W[d.stage],0);
+ const mrr=sMO(won),avg=won.length?Math.round(sOT(won)/won.length):0;
+ const cyc=wonP.length?Math.round(wonP.reduce((a,d)=>a+(wonAt(d)-d.created),0)/wonP.length/864e5):null;
+ const q=QL||[],qOpen=q.filter(x=>x.status==='sent'||x.status==='viewed'),qSeen=qOpen.filter(x=>x.views>0);
+ // funnel
+ const fun=[0,1,2,3,4].map(i=>{const ds=S.deals.filter(d=>d.stage===i);return{i,n:ds.length,o:sOT(ds),m:sMO(ds)}});const fmax=Math.max(1,...fun.map(f=>f.n));
+ // sources
+ const src={};for(const d of S.deals){const k=C(d.cid).source||'לא ידוע';const r=src[k]||(src[k]={n:0,w:0,o:0,m:0,l:0});r.n++;if(d.stage===4){r.w++;r.o+=OT(d);r.m+=MO(d)}if(d.stage===5)r.l++}
+ const srcs=Object.entries(src).sort((a,b)=>b[1].w-a[1].w||b[1].n-a[1].n);
+ // losses
+ const lr={};for(const d of lost){const k=d.loss||'לא צוין';lr[k]=(lr[k]||0)+1}const lrs=Object.entries(lr).sort((a,b)=>b[1]-a[1]);const lmax=Math.max(1,...lrs.map(x=>x[1]));
+ // monthly leads, last 6 months
+ const mo=[];const t0=new Date();for(let k=5;k>=0;k--){const a=new Date(t0.getFullYear(),t0.getMonth()-k,1),b=new Date(t0.getFullYear(),t0.getMonth()-k+1,1);mo.push({l:a.toLocaleDateString('he-IL',{month:'short'}),n:S.deals.filter(d=>d.created>=+a&&d.created<+b).length,w:won.filter(d=>{const t=wonAt(d);return t>=+a&&t<+b}).length})}const mmax=Math.max(1,...mo.map(x=>x.n));
+ // needs attention
+ const att=open.map(d=>({d,late:d.nextDate&&d.nextDate<iso(TODAY),none:!d.next})).filter(x=>x.late||x.none).sort((a,b)=>(a.d.nextDate||'').localeCompare(b.d.nextDate||'')).slice(0,7);
+ const big=[...open].sort((a,b)=>(OT(b)+MO(b)*12)-(OT(a)+MO(a)*12)).slice(0,5);
+ const pills=[[30,'30 יום'],[90,'3 חודשים'],[365,'שנה']].map(([v,t])=>`<button class="pill ${CP===v?'on':''}" onclick="CP=${v};render()">${t}</button>`).join('');
+ return `<section class="hero">${hero('','',true).match(/<div class="mtop">[\s\S]*?<\/div>/)?.[0]||''}<h1>לוח בקרה למנכ"ל</h1><p>התמונה המלאה של המכירות שלך, במקום אחד</p><div class="cpills">${pills}</div></section>
+ <div class="wrap"><div class="kpis">
+  <div class="k"><div class="l">לידים חדשים</div><div class="v">${leads.length}</div><span class="s">${delta(leads.length,leadsPrev.length)} מול התקופה הקודמת</span></div>
+  <div class="k"><div class="l">נסגרו בתקופה</div><div class="v">${wonP.length}</div><span class="s">${money(sOT(wonP),sMO(wonP),1)} ${delta(wonP.length,wonPrev.length)}</span></div>
+  <div class="k"><div class="l">אחוז סגירה</div><div class="v">${pct(wonP.length,wonP.length+lostP.length)}</div><span class="s">${wonP.length} נסגרו · ${lostP.length} לא רלוונטי</span></div>
+  <div class="k"><div class="l">צנרת פתוחה</div><div class="v sm">${money(sOT(open),sMO(open),1)}</div><span class="s">${open.length} עסקאות · צפי משוקלל ${money(Math.round(fOT),Math.round(fMO),1)}</span></div>
+ </div>
+ <div class="kpis" style="margin-top:16px">
+  <div class="k"><div class="l">ריטיינר חודשי מלקוחות שנסגרו</div><div class="v sm">${money(0,mrr,1)}</div><span class="s">${won.filter(d=>MO(d)).length} לקוחות בריטיינר</span></div>
+  <div class="k"><div class="l">עסקה ממוצעת (חד־פעמי)</div><div class="v sm">${money(avg,0,1)}</div><span class="s">לפי ${won.length} עסקאות שנסגרו</span></div>
+  <div class="k"><div class="l">זמן ממוצע עד סגירה</div><div class="v">${cyc===null?'—':cyc<1?'פחות מיום':cyc+' ימים'}</div><span class="s">מהליד ועד הסגירה, בתקופה</span></div>
+  <div class="k"><div class="l">הצעות שנצפו ולא נחתמו</div><div class="v">${LIVE?qSeen.length:'—'}</div><span class="s">${LIVE?`${qOpen.length} הצעות פתוחות · <a href="hatzaot.html">להצעות</a>`:'זמין במערכת החיה'}</span></div>
+ </div>
+ <div class="cgrid2">
+  <div class="panel"><div class="ph"><b>משפך המכירות</b><span class="mut">כמה עסקאות בכל שלב, ובכמה כסף</span></div>
+   ${fun.map(f=>`<div class="fr"><span class="fl">${STAGES[f.i]}</span><div class="fb"><i style="width:${Math.max(4,f.n/fmax*100)}%"></i></div><b class="fn">${f.n}</b><span class="fv">${money(f.o,f.m,1)}</span></div>`).join('')}
+   <p class="note" style="margin-top:10px">${pct(fun[4].n,S.deals.length)} מכל הלידים אי פעם הפכו ללקוחות.</p></div>
+  <div class="panel"><div class="ph"><b>לידים חדשים לפי חודש</b><span class="mut">כתום: נסגרו באותו חודש</span></div>
+   <div class="mchart">${mo.map(x=>`<div class="mc"><div class="mbars"><i style="height:${x.n/mmax*100}%" title="${x.n} לידים"></i><i class="w" style="height:${x.w/mmax*100}%" title="${x.w} נסגרו"></i></div><b>${x.n}</b><span>${x.l}</span></div>`).join('')}</div></div>
+ </div>
+ <div class="cgrid2">
+  <div class="panel"><div class="ph"><b>מאיפה מגיעים הלקוחות</b><span class="mut">כל הזמנים</span></div>
+   <div style="overflow-x:auto"><table class="ct"><tr><th>מקור</th><th>לידים</th><th>נסגרו</th><th>אחוז סגירה</th><th>הכנסה מהם</th></tr>${srcs.map(([k,r])=>`<tr><td><b>${esc(k)}</b></td><td>${r.n}</td><td>${r.w}</td><td>${pct(r.w,r.w+r.l)}</td><td>${r.w?money(r.o,r.m,1):'—'}</td></tr>`).join('')}</table></div>
+   ${src['לא ידוע']?`<p class="note" style="margin-top:8px">ל־${src['לא ידוע'].n} עסקאות אין מקור. כדאי למלא אותו בכרטיס, כדי לדעת איפה להשקיע.</p>`:''}</div>
+  <div class="panel"><div class="ph"><b>למה עסקאות לא נסגרות</b><span class="mut">${lost.length} עסקאות</span></div>
+   ${lrs.length?lrs.map(([k,n])=>`<div class="fr"><span class="fl">${esc(k)}</span><div class="fb loss"><i style="width:${n/lmax*100}%"></i></div><b class="fn">${n}</b></div>`).join(''):'<div class="empty">אין עדיין עסקאות שלא נסגרו</div>'}</div>
+ </div>
+ <div class="cgrid2">
+  <div class="panel"><div class="ph"><b>דורש תשומת לב</b><span class="mut">צעד הבא באיחור, או בלי צעד הבא</span></div>
+   ${att.length?att.map(({d,late})=>`<button class="ar" onclick="go('people','${d.cid}')"><span><b>${esc(C(d.cid).biz)}</b><small>${late?'באיחור מ־'+heDate(d.nextDate)+': '+esc(d.next):'אין צעד הבא'}</small></span><em>${money(OT(d),MO(d),1)}</em></button>`).join(''):'<div class="empty">הכל מעודכן. אין עסקאות תקועות.</div>'}</div>
+  <div class="panel"><div class="ph"><b>העסקאות הגדולות בצנרת</b><span class="mut">לפי שווי שנתי</span></div>
+   ${big.map(d=>`<button class="ar" onclick="go('people','${d.cid}')"><span><b>${esc(C(d.cid).biz)}</b><small>${STAGES[d.stage]}${d.statusNote?' · '+esc(d.statusNote):''}</small></span><em>${money(OT(d),MO(d),1)}</em></button>`).join('')||'<div class="empty">אין עסקאות פתוחות</div>'}
+   ${LIVE?`<a class="lnk" href="kesef.html" style="display:inline-block;margin-top:10px">להכנסות בפועל, בחדר הבקרה הכספי ←</a>`:''}</div>
+ </div></div>`}
 function home(){
  const open=S.deals.filter(d=>d.stage<4);const wk=S.deals.filter(d=>Date.now()-d.created<7*864e5).length;
  const wait=S.deals.filter(d=>d.stage===3);const old=wait.filter(d=>Date.now()-d.created>7*864e5).length;
@@ -451,7 +545,7 @@ function scrollBack(m){const cnt={};document.querySelectorAll('#main *').forEach
 function render(){const y=scrollY,sm=scrollMap(),ae=document.activeElement,aid=ae&&ae.id&&ae.closest&&ae.closest('#main')?ae.id:'';let ss=null;try{ss=[ae.selectionStart,ae.selectionEnd]}catch(e){}
  render0();scrollBack(sm);scrollTo({top:y,behavior:'instant'});
  if(aid){const f=document.getElementById(aid);if(f&&f!==document.activeElement){f.focus({preventScroll:true});try{if(ss&&ss[0]!=null)f.setSelectionRange(ss[0],ss[1])}catch(e){}}}}
-function render0(){nav();const m=document.getElementById('main');m.innerHTML={home,board:boardV,leads:leadsV,people:peopleV,tasks:tasksV}[view]();if(view==='people'){drawPeople();const b=document.getElementById('backb');if(b&&innerWidth<=860)b.style.display='inline-block'}}
+function render0(){nav();const m=document.getElementById('main');m.innerHTML={home,board:boardV,leads:leadsV,people:peopleV,tasks:tasksV,ceo:ceoV}[view]();if(view==='people'){drawPeople();const b=document.getElementById('backb');if(b&&innerWidth<=860)b.style.display='inline-block'}}
 boot();
 </script>
 </body>
