@@ -391,6 +391,30 @@ if ($action === 'mail_test') {
   notify_owner('בדיקת התראות ממערכת הניהול', 'זה מייל בדיקה. אם הוא הגיע לתיבה הראשית, ההתראות על פתיחה וחתימה של הצעות יגיעו גם הן.', base_url() . '/hatzaot.html');
   out(['ok' => true, 'to' => cfg()['owner_emails'] ?? []]);
 }
+// Paying customers from SUMIT become closed deals, dated by their first payment. Safe to run again.
+if ($action === 'import_paid') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403);
+  $pdo = db(); $pdo->beginTransaction(); $made = 0; $skipped = 0; $SVC = 'לקוח משלם (מסאמיט)';
+  foreach (array_slice((array)(body()['items'] ?? []), 0, 200) as $it) {
+    if (!is_array($it)) continue;
+    $biz = trim(mb_substr((string)($it['biz'] ?? ''), 0, 160)); if ($biz === '') continue;
+    $first = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($it['first'] ?? '')) ? $it['first'] . 'T09:00:00Z' : now();
+    $cid = (string)($it['cid'] ?? '');
+    if ($cid !== '') { $q = $pdo->prepare('SELECT id FROM contacts WHERE id=? AND workspace_id=?'); $q->execute([$cid, $ws]); $cid = (string)$q->fetchColumn(); }
+    if ($cid === '') { $q = $pdo->prepare('SELECT id FROM contacts WHERE workspace_id=? AND biz=?'); $q->execute([$ws, $biz]); $cid = (string)$q->fetchColumn(); }
+    if ($cid !== '') { $q = $pdo->prepare('SELECT 1 FROM deals WHERE contact_id=? AND service=?'); $q->execute([$cid, $SVC]); if ($q->fetchColumn()) { $skipped++; continue; } }
+    $type = !empty($it['active']) ? 'לקוח פעיל' : 'לקוח לשעבר';
+    if ($cid === '') { $cid = uuid(); $pdo->prepare("INSERT INTO contacts(id,workspace_id,biz,name,phone,phone_digits,email,city,industry,source,type,owner_id,created_at) VALUES(?,?,?,'','','','','','','',?,?,?)")->execute([$cid, $ws, $biz, $type, $me['uid'], $first]); }
+    else $pdo->prepare('UPDATE contacts SET type=? WHERE id=?')->execute([$type, $cid]);
+    $ot = max(0, (int)($it['one_time'] ?? 0)); $mo = max(0, (int)($it['monthly'] ?? 0));
+    $pdo->prepare("INSERT INTO deals(id,workspace_id,contact_id,stage,service,value,next_step,next_date,details,one_time,monthly,owner_id,created_at) VALUES(?,?,?,4,?,?,'',NULL,?,?,?,?,?)")
+      ->execute([uuid(), $ws, $cid, $SVC, $ot + $mo, mb_substr((string)($it['details'] ?? ''), 0, 2000), $ot, $mo, $me['uid'], $first]);
+    $pdo->prepare('INSERT INTO events(id,workspace_id,contact_id,kind,text,data,created_at,created_by) VALUES(?,?,?,?,?,?,?,?)')
+      ->execute([uuid(), $ws, $cid, 'import', 'לקוח משלם לפי סאמיט · עבר לשלב "נסגר"', '{}', $first, $me['uid']]);
+    $made++;
+  }
+  $pdo->commit(); out(['ok' => true, 'made' => $made, 'skipped' => $skipped]);
+}
 if ($action === 'cat_save') {
   csrf(); if (!$owner) out(['error' => 'owner'], 403);
   $b = body(); $type = ($b['type'] ?? '') === 'pkg' ? 'pkg' : 'item';
