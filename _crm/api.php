@@ -41,14 +41,14 @@ function db(): PDO {
   CREATE INDEX IF NOT EXISTS ix_q_ws ON quotes(workspace_id, number);
   CREATE TABLE IF NOT EXISTS catalog (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, type TEXT NOT NULL DEFAULT 'item', name TEXT NOT NULL, descr TEXT DEFAULT '', price INTEGER DEFAULT 0, kind TEXT DEFAULT 'once', items TEXT DEFAULT '[]', sort INTEGER DEFAULT 0, created_at TEXT NOT NULL);
   SQL);
-  foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
+  foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN website TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN notes TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN status_note TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
   return $pdo;
 }
 
 // Columns the client may write, per table.
 const COLS = [
-  'contacts' => ['biz', 'name', 'phone', 'email', 'city', 'industry', 'source', 'type'],
-  'deals' => ['contact_id', 'stage', 'service', 'value', 'next_step', 'next_date', 'loss_reason', 'link', 'details', 'one_time', 'monthly'],
+  'contacts' => ['biz', 'name', 'phone', 'email', 'city', 'industry', 'source', 'type', 'website', 'notes'],
+  'deals' => ['contact_id', 'stage', 'service', 'value', 'next_step', 'next_date', 'loss_reason', 'link', 'details', 'one_time', 'monthly', 'status_note'],
   'tasks' => ['contact_id', 'title', 'note', 'due_date', 'due_time', 'done'],
   'events' => ['contact_id', 'text', 'kind'],
 ];
@@ -105,8 +105,11 @@ if ($action === 'intake') {
     $pdo->prepare('INSERT INTO contacts(id,workspace_id,biz,name,phone,phone_digits,email,city,source,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)')
       ->execute([$cid, $wsid, $s('biz') ?: ($s('name') ?: 'ליד ללא שם'), $s('name'), $phone, $digits, $s('email'), $s('city', 60), $source, now()]);
   }
-  $pdo->prepare('INSERT INTO deals(id,workspace_id,contact_id,stage,service,value,next_step,next_date,created_at) VALUES(?,?,?,0,?,?,?,?,?)')
-    ->execute([uuid(), $wsid, $cid, $service, (int)preg_replace('/\D/', '', $s('value')), 'להתקשר ולהציג את עצמי', date('Y-m-d'), now()]);
+  $msg = $s('message', 2000); $page = $s('page', 500);
+  $det = trim(($msg !== '' ? "מה כתב בפנייה:\n" . $msg . "\n\n" : '') . ($service !== '' ? 'השירות שביקש: ' . $service . "\n" : '') . 'נכנס מ: ' . $source . ($page !== '' ? "\nמהעמוד: " . $page : '') . "\nתאריך: " . date('j.n.Y H:i'));
+  $pdo->prepare('INSERT INTO deals(id,workspace_id,contact_id,stage,service,value,next_step,next_date,details,created_at) VALUES(?,?,?,0,?,?,?,?,?,?)')
+    ->execute([uuid(), $wsid, $cid, $service, (int)preg_replace('/\D/', '', $s('value')), 'להתקשר ולהציג את עצמי', date('Y-m-d'), $det, now()]);
+  if ($msg !== '') $pdo->prepare("UPDATE contacts SET notes=CASE WHEN COALESCE(notes,'')='' THEN ? ELSE notes || char(10) || char(10) || ? END WHERE id=?")->execute([$msg, date('j.n.Y') . ': ' . $msg, $cid]);
   $pdo->prepare('INSERT INTO events(id,workspace_id,contact_id,kind,text,data,created_at) VALUES(?,?,?,?,?,?,?)')
     ->execute([uuid(), $wsid, $cid, 'lead_in', 'ליד נכנס מ' . $source . ($service ? ': ' . $service : '') . ($isNew ? '' : ' (לקוח קיים)'), json_encode(['page' => $s('page', 500), 'message' => $s('message', 2000)], JSON_UNESCAPED_UNICODE), now()]);
   $pdo->commit();
