@@ -411,23 +411,23 @@ function delta(now,prev){if(!prev&&!now)return'';if(!prev)return'<span class="up
 function ceoV(){
  if(LIVE&&QL===null){QL=[];api('q_list').then(r=>{QL=r.quotes||[];if(view==='ceo')render()}).catch(()=>{})}
  const now=Date.now(),P=CP*864e5,inP=t=>t>now-P,inPrev=t=>t<=now-P&&t>now-2*P;
- const leads=S.deals.filter(d=>inP(d.created)),leadsPrev=S.deals.filter(d=>inPrev(d.created));
+ const IMP=d=>d.service==='לקוח משלם (מסאמיט)',LD=S.deals.filter(d=>!IMP(d));const leads=LD.filter(d=>inP(d.created)),leadsPrev=LD.filter(d=>inPrev(d.created));
  const won=S.deals.filter(d=>d.stage===4),wonP=won.filter(d=>inP(wonAt(d))),wonPrev=won.filter(d=>inPrev(wonAt(d)));
  const lost=S.deals.filter(d=>d.stage===5),lostP=lost.filter(d=>inP(lostAt(d)));
  const open=S.deals.filter(d=>d.stage<4);
  const W=[.1,.2,.4,.6];const fOT=open.reduce((a,d)=>a+OT(d)*W[d.stage],0),fMO=open.reduce((a,d)=>a+MO(d)*W[d.stage],0);
  const mrr=sMO(won),avg=won.length?Math.round(sOT(won)/won.length):0;
- const cyc=wonP.length?Math.round(wonP.reduce((a,d)=>a+(wonAt(d)-d.created),0)/wonP.length/864e5):null;
+ const wonPL=wonP.filter(d=>!IMP(d));const cyc=wonPL.length?Math.round(wonPL.reduce((a,d)=>a+(wonAt(d)-d.created),0)/wonPL.length/864e5):null;
  const q=QL||[],qOpen=q.filter(x=>x.status==='sent'||x.status==='viewed'),qSeen=qOpen.filter(x=>x.views>0);
  // funnel
  const fun=[0,1,2,3,4].map(i=>{const ds=S.deals.filter(d=>d.stage===i);return{i,n:ds.length,o:sOT(ds),m:sMO(ds)}});const fmax=Math.max(1,...fun.map(f=>f.n));
  // sources
- const src={};for(const d of S.deals){const k=C(d.cid).source||'לא ידוע';const r=src[k]||(src[k]={n:0,w:0,o:0,m:0,l:0});r.n++;if(d.stage===4){r.w++;r.o+=OT(d);r.m+=MO(d)}if(d.stage===5)r.l++}
+ const src={};for(const d of LD){const k=C(d.cid).source||'לא ידוע';const r=src[k]||(src[k]={n:0,w:0,o:0,m:0,l:0});r.n++;if(d.stage===4){r.w++;r.o+=OT(d);r.m+=MO(d)}if(d.stage===5)r.l++}
  const srcs=Object.entries(src).sort((a,b)=>b[1].w-a[1].w||b[1].n-a[1].n);
  // losses
  const lr={};for(const d of lost){const k=d.loss||'לא צוין';lr[k]=(lr[k]||0)+1}const lrs=Object.entries(lr).sort((a,b)=>b[1]-a[1]);const lmax=Math.max(1,...lrs.map(x=>x[1]));
  // monthly leads, last 6 months
- const mo=[];const t0=new Date();for(let k=5;k>=0;k--){const a=new Date(t0.getFullYear(),t0.getMonth()-k,1),b=new Date(t0.getFullYear(),t0.getMonth()-k+1,1);mo.push({l:a.toLocaleDateString('he-IL',{month:'short'}),n:S.deals.filter(d=>d.created>=+a&&d.created<+b).length,w:won.filter(d=>{const t=wonAt(d);return t>=+a&&t<+b}).length})}const mmax=Math.max(1,...mo.map(x=>x.n));
+ const mo=[];const t0=new Date();for(let k=5;k>=0;k--){const a=new Date(t0.getFullYear(),t0.getMonth()-k,1),b=new Date(t0.getFullYear(),t0.getMonth()-k+1,1);mo.push({l:a.toLocaleDateString('he-IL',{month:'short'}),n:LD.filter(d=>d.created>=+a&&d.created<+b).length,w:won.filter(d=>{const t=wonAt(d);return t>=+a&&t<+b}).length})}const mmax=Math.max(1,...mo.map(x=>x.n));
  // needs attention
  const att=open.map(d=>({d,late:d.nextDate&&d.nextDate<iso(TODAY),none:!d.next})).filter(x=>x.late||x.none).sort((a,b)=>(a.d.nextDate||'').localeCompare(b.d.nextDate||'')).slice(0,7);
  const big=[...open].sort((a,b)=>(OT(b)+MO(b)*12)-(OT(a)+MO(a)*12)).slice(0,5);
@@ -448,7 +448,7 @@ function ceoV(){
  <div class="cgrid2">
   <div class="panel"><div class="ph"><b>משפך המכירות</b><span class="mut">כמה עסקאות בכל שלב, ובכמה כסף</span></div>
    ${fun.map(f=>`<div class="fr"><span class="fl">${STAGES[f.i]}</span><div class="fb"><i style="width:${Math.max(4,f.n/fmax*100)}%"></i></div><b class="fn">${f.n}</b><span class="fv">${money(f.o,f.m,1)}</span></div>`).join('')}
-   <p class="note" style="margin-top:10px">${pct(fun[4].n,S.deals.length)} מכל הלידים אי פעם הפכו ללקוחות.</p></div>
+   <p class="note" style="margin-top:10px">${pct(LD.filter(d=>d.stage===4).length,LD.length)} מהלידים שבמערכת הפכו ללקוחות. ${S.deals.filter(IMP).length} לקוחות משלמים נכנסו מסאמיט.</p></div>
   <div class="panel"><div class="ph"><b>לידים חדשים לפי חודש</b><span class="mut">כתום: נסגרו באותו חודש</span></div>
    <div class="mchart">${mo.map(x=>`<div class="mc"><div class="mbars"><i style="height:${x.n/mmax*100}%" title="${x.n} לידים"></i><i class="w" style="height:${x.w/mmax*100}%" title="${x.w} נסגרו"></i></div><b>${x.n}</b><span>${x.l}</span></div>`).join('')}</div></div>
  </div>
