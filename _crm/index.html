@@ -289,153 +289,6 @@ tr:last-child td{border:0}
  .hero.slim h1{margin-top:0}
  table{font-size:13.5px}
 }
-/* ===== unslop pass (method: unslop by Damir Sokolovsky, @heydamir, CC BY 4.0) =====
-   Direction: a private sales desk for one digital agency. Character: direct, exact, a little warm.
-   World: phone calls, WhatsApp, a diary and invoices. Moments: the call card on a contact, the key figures.
-   Signature: a small brand-red dot on whatever needs action today (new lead, overdue). */
-:root{--bg:#F5F5F6;--surf:#FFFFFF;--soft:#F0F0F2;--step:#E9E9EC;--ink:#19181D;--sec:#4A4852;--mut:#6F6D77;--line:#19181D14;--line2:#19181D24;--p:#5B24A8;--pa:#5B24A8;--m:#5B24A8;--o:#B3261E;--g:#5B24A8;--sig:#E8003D;--r-c:10px;--r-k:14px;--r-p:16px;--ease:cubic-bezier(.2,.7,.2,1)}
-body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-:focus-visible{outline:2px solid var(--p);outline-offset:2px}
-/* side */
-.side{background:var(--surf);box-shadow:none;border-inline-start:1px solid var(--line);padding:20px 12px;gap:2px}
-.lg{margin:4px 8px 16px}.lg span{color:var(--mut);font-weight:500;letter-spacing:0;font-size:12px}
-.grp{color:var(--mut);font-weight:500;font-size:12px;margin:20px 12px 6px}
-.nv{height:36px;padding:0 12px;gap:10px;border-radius:8px;font-size:14px;color:var(--sec);transition:background-color .15s var(--ease),color .15s var(--ease)}
-.nv svg{width:18px;height:18px;stroke-width:1.5;stroke:var(--mut)}
-.nv:hover{background:var(--soft)}
-.nv.on{background:var(--step);color:var(--ink);font-weight:500;box-shadow:inset 0 0 0 1px var(--line)}
-.nv.on svg{stroke:var(--ink)}
-.nv em{background:none;color:var(--sig);padding:0;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:6px}
-.nv em:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sig)}
-.nv.soon{color:#A3A1AA}.nv.soon em{background:none;color:var(--mut);border:1px solid var(--line);padding:0 6px;border-radius:6px}.nv.soon em:before{display:none}
-.me{background:var(--surf);border:1px solid var(--line);border-radius:12px;font-weight:500;padding:12px}
-.me:hover{background:var(--soft);border-color:var(--line2)}
-.me span{background:var(--ink);font-weight:500;width:32px;height:32px}
-.me>svg{stroke:var(--mut);stroke-width:1.5}
-/* page header (was a gradient banner) */
-.hero,.hero.slim{background:none;color:var(--ink);border-radius:0;min-height:0;margin:0;padding:28px 32px 20px;overflow:visible}
-.hero:after{display:none}
-.hero h1{font-size:28px;font-weight:600;margin-top:24px;letter-spacing:0;line-height:1.2}
-.hero.slim h1{font-size:24px;margin-top:0}
-.hero p,.hero.slim p{opacity:1;color:var(--mut);font-size:14px;margin-top:4px}
-.wrap,.hero.slim+.wrap{margin-top:0;padding:0 32px}
-.sr{background:var(--surf);border:1px solid var(--line2);color:var(--ink);border-radius:var(--r-c);padding:8px 12px;width:280px}
-.sr::placeholder{color:var(--mut)}
-.sr:focus{border-color:var(--p)}
-.btnw{background:var(--p);color:#fff;border-radius:var(--r-c);font-weight:500;box-shadow:none;padding:8px 16px;transition:background-color .15s var(--ease)}
-.btnw:hover{background:#4A1C8C}.btnw:active{transform:scale(.98)}
-.demo{background:var(--soft);border:1px solid var(--line);color:var(--sec);border-radius:6px}
-.cpills .pill{background:var(--surf);color:var(--sec);border:1px solid var(--line2);border-radius:8px;font-weight:500;padding:6px 12px}
-.cpills .pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.mtop img{background:none;padding:0}.mtop button{background:var(--surf);border:1px solid var(--line)}.mtop svg{stroke:var(--ink)}
-/* surfaces */
-.k,.panel{background:var(--surf);box-shadow:none;border:1px solid var(--line);animation:none}
-.k{border-radius:var(--r-k);padding:20px}
-.panel{border-radius:var(--r-p);padding:20px 24px}
-.kpis{gap:12px}
-.k .l{color:var(--mut);font-size:13px}
-.k .v{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);-webkit-text-fill-color:currentColor;font-weight:500;font-size:32px;letter-spacing:0}
-.k .s{font-size:12px}
-.k .s .up,.k .s .down{font-weight:500}
-.ph b{font-size:16px;font-weight:600}
-.lnk{font-weight:500}
-/* board */
-.bc{background:var(--soft);border-radius:12px;padding:8px;transition:background-color .15s var(--ease)}
-.bc.over{background:#ECE6F5;box-shadow:inset 0 0 0 1px var(--p)}
-.bc h4{color:var(--sec);font-weight:500;font-size:13px}
-.bc h4 em{background:none;color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums;padding:0}
-.card{border:1px solid var(--line);box-shadow:none;border-radius:var(--r-c);transition:border-color .15s var(--ease)}
-.card:hover{transform:none;border-color:var(--line2)}
-.card.new{background:var(--surf);border:1px solid var(--line)}
-.card.new .nm:before,.badge:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sig);margin-inline-end:6px;vertical-align:middle}
-.card.late small{color:var(--o)}
-.card .val{color:var(--sec);font-weight:500}
-.card .rt{color:#1E7A45;font-weight:500}
-.stchip{background:#FBF1E7;color:#8A3F0E;border-radius:6px;font-weight:500;font-size:12px}
-/* tables, tags */
-th{font-weight:500;color:var(--mut);font-size:12px}
-td{border-bottom:1px solid var(--line)}
-tr.row:hover td{background:#FAFAFB}
-.badge{background:none;color:var(--sig);padding:0;font-size:12px;font-weight:500}
-.src{background:var(--soft);color:var(--sec);border-radius:6px;font-weight:500;font-size:12px}
-.stg{background:none;border:1px solid var(--line2);color:var(--sec);border-radius:6px;font-size:12px}
-.wachip{background:#EDF7F0;border-color:#CFE8D7;color:#1E7A45;font-weight:500;border-radius:6px;padding:2px 8px}
-.wachip svg{stroke:#1E7A45;stroke-width:1.5}
-/* tasks */
-.task{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
-.task .t{box-shadow:none;background:var(--soft);font-weight:500;color:var(--sec);border-radius:6px}
-.task .t.late{color:var(--o)}
-.task b{font-weight:500}
-.chk{border:1.5px solid #BDBBC4;border-radius:6px;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
-.chk.on{background:var(--p);border-color:var(--p)}
-.gcl{box-shadow:none;border:1px solid var(--line);border-radius:8px}
-/* buttons, inputs */
-.btn{background:var(--p);box-shadow:none;border-radius:var(--r-c);font-weight:500;padding:12px 16px;transition:background-color .15s var(--ease)}
-.btn:hover{background:#4A1C8C}.btn:active{transform:scale(.98)}
-.btn2{border:1px solid var(--line2);border-radius:var(--r-c);font-weight:500;transition:background-color .15s var(--ease)}
-.btn2:hover{background:var(--soft)}
-.btn3{background:var(--ink);border-radius:var(--r-c);font-weight:500}
-.inp{border:1px solid var(--line2);border-radius:var(--r-c)}
-.inp:focus{border-color:var(--p);box-shadow:0 0 0 3px #5B24A81f}
-.pill{border-radius:8px;border-color:var(--line2);color:var(--sec);font-weight:500}
-.pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
-/* contacts */
-.ci{border-radius:10px;padding:12px}
-.ci.on{background:var(--step)}
-.ci.on:before{background:var(--p);width:2px}
-.av{background:var(--soft)!important;color:var(--sec)!important;font-weight:500}
-.chead h2{font-size:24px;font-weight:600}
-.chead .av{border-radius:14px}
-.ct{border:1px solid var(--line);border-radius:var(--r-k);transition:border-color .15s var(--ease)}
-a.ct:hover,button.ct:hover{transform:none;box-shadow:none;border-color:var(--line2)}
-.ct svg{stroke-width:1.5}
-.ct small{font-weight:500}
-.ct b{font-weight:600}
-.ct.call{background:var(--p);color:#fff}
-.ct.mail svg{stroke:var(--sec)}
-.ct.miss{border:1px dashed #D9B79A;background:#FCF7F2}.ct.miss svg{stroke:#A3410F}.ct.miss b{color:#A3410F;font-weight:500}
-.cbtns a{border-radius:8px;font-weight:500;background:#FFFFFF24}
-.cbtns a.w{background:#1E9E55}.cbtns a.w:hover{background:#198A49}
-.b{background:var(--soft);border-radius:12px}
-.b .v,.b select,.b input{font-weight:500}
-.stn{background:var(--soft)}
-.stn input{font-weight:500}
-.ir b,.ir a{font-weight:500}
-.ir em{font-weight:500}
-.ev:first-child i{border-color:var(--p)}
-.ev b{font-weight:400}
-.evmsg{background:var(--soft);border-color:var(--line)}
-.setl a,.setl button{border-radius:12px;border-color:var(--line)}
-.setl svg{stroke:var(--sec);stroke-width:1.5}
-.setl b{font-weight:500}
-/* charts */
-.fb{background:var(--step);border-radius:4px;height:10px}
-.fb i{background:var(--p);border-radius:4px}
-.fb.loss i{background:#8D8A96}
-.fl{font-weight:500}
-.mbars i{background:var(--p);border-radius:4px 4px 2px 2px}
-.mbars i.w{background:#CFCDD6}
-.mc b{font-weight:500;font-variant-numeric:tabular-nums}
-.ar em{font-weight:500;font-variant-numeric:tabular-nums}
-.ar b{font-weight:500}
-/* modal, toast, mobile nav */
-.mbox{border-radius:16px;box-shadow:0 24px 48px -24px #19181D59;animation:none;border:1px solid var(--line)}
-.mbox h3{font-weight:600}
-.modal{background:#19181D52;backdrop-filter:none}
-.toast{border-radius:10px}
-.undo{color:#C9B6EE;font-weight:500}
-@media(max-width:860px){
- .hero,.hero.slim{padding:16px 16px 12px}
- .hero h1{font-size:24px;margin-top:16px}.hero.slim h1{font-size:20px}
- .wrap,.hero.slim+.wrap{padding:0 12px;margin-top:0}
- .k{padding:14px;border-radius:12px}.k .v{font-size:24px}
- .panel{padding:16px;border-radius:14px}
- .bnav{box-shadow:none;border-top:1px solid var(--line)}
- .bnav button.on{color:var(--ink);font-weight:500}
- .bnav em{background:var(--sig)}
- .mtop{margin:0 0 12px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -470,7 +323,7 @@ const ICON={
 };
 const svg=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ils=n=>Number(n||0).toLocaleString('he-IL')+' ₪';
+const ils=n=>'₪'+Number(n||0).toLocaleString('he-IL');
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const TODAY=new Date();TODAY.setHours(0,0,0,0);
@@ -658,7 +511,7 @@ function home(){
  const recent=[...S.deals].sort((a,b)=>b.created-a.created).slice(0,5);
  const dt=TODAY.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
  const h=new Date().getHours();const hi=h<12?'בוקר טוב':h<17?'צהריים טובים':'ערב טוב';const nm=(ME.name||'משה').split(' ')[0];
- return hero('היום שלי',`${dt} · ${newLeads().length} לידים חדשים · ${tt.length} משימות להיום ${LIVE?'':'<span class="demo">נתוני דוגמה</span>'}`)+
+ return hero(`${hi}, ${esc(nm)}`,`${dt} · ${newLeads().length} לידים חדשים מחכים לך, ויש ${tt.length} משימות להיום ${LIVE?'':'<span class="demo">נתוני דוגמה</span>'}`)+
  `<div class="wrap"><div class="kpis">
  <div class="k"><div class="l">לידים חדשים השבוע</div><div class="v">${wk}</div><span class="s">מכל המקורות</span></div>
  <div class="k"><div class="l">עסקאות פתוחות</div><div class="v">${open.length}</div><span class="s">חד־פעמי ${ils(sOT(open))} · חודשי ${ils(sMO(open))}</span></div>
