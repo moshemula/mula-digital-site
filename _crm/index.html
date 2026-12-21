@@ -436,7 +436,7 @@ function ceoV(){
  <div class="wrap"><div class="kpis">
   <div class="k"><div class="l">לידים חדשים</div><div class="v">${leads.length}</div><span class="s">${delta(leads.length,leadsPrev.length)} מול התקופה הקודמת</span></div>
   <div class="k"><div class="l">נסגרו בתקופה</div><div class="v">${wonP.length}</div><span class="s">${money(sOT(wonP),sMO(wonP),1)} ${delta(wonP.length,wonPrev.length)}</span></div>
-  <div class="k"><div class="l">אחוז סגירה</div><div class="v">${pct(wonP.length,wonP.length+lostP.length)}</div><span class="s">${wonP.length} נסגרו · ${lostP.length} לא רלוונטי</span></div>
+  <div class="k"><div class="l">אחוז סגירה</div><div class="v">${pct(wonPL.length,wonPL.length+lostP.length)}</div><span class="s">מתוך לידים: ${wonPL.length} נסגרו · ${lostP.length} לא רלוונטי</span></div>
   <div class="k"><div class="l">צנרת פתוחה</div><div class="v sm">${money(sOT(open),sMO(open),1)}</div><span class="s">${open.length} עסקאות · צפי משוקלל ${money(Math.round(fOT),Math.round(fMO),1)}</span></div>
  </div>
  <div class="kpis" style="margin-top:16px">
