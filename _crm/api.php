@@ -41,13 +41,13 @@ function db(): PDO {
   CREATE INDEX IF NOT EXISTS ix_q_ws ON quotes(workspace_id, number);
   CREATE TABLE IF NOT EXISTS catalog (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, type TEXT NOT NULL DEFAULT 'item', name TEXT NOT NULL, descr TEXT DEFAULT '', price INTEGER DEFAULT 0, kind TEXT DEFAULT 'once', items TEXT DEFAULT '[]', sort INTEGER DEFAULT 0, created_at TEXT NOT NULL);
   SQL);
-  foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN website TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN notes TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN status_note TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0", "ALTER TABLE tasks ADD COLUMN gcal TEXT DEFAULT ''"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
+  foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN website TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN notes TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_cid TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_name TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_reward TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_status TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN status_note TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0", "ALTER TABLE tasks ADD COLUMN gcal TEXT DEFAULT ''"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
   return $pdo;
 }
 
 // Columns the client may write, per table.
 const COLS = [
-  'contacts' => ['biz', 'name', 'phone', 'email', 'city', 'industry', 'source', 'type', 'website', 'notes'],
+  'contacts' => ['biz', 'name', 'phone', 'email', 'city', 'industry', 'source', 'type', 'website', 'notes', 'ref_cid', 'ref_name', 'ref_reward', 'ref_status'],
   'deals' => ['contact_id', 'stage', 'service', 'value', 'next_step', 'next_date', 'loss_reason', 'link', 'details', 'one_time', 'monthly', 'status_note'],
   'tasks' => ['contact_id', 'title', 'note', 'due_date', 'due_time', 'done', 'gcal'],
   'events' => ['contact_id', 'text', 'kind'],
@@ -479,9 +479,9 @@ if ($action === 'sync') {
       foreach (($b[$t]['up'] ?? []) as $row) {
         if (!is_array($row) || !preg_match('/^[\w-]{6,40}$/', (string)($row['id'] ?? ''))) continue;
         $vals = [];
-        foreach ($cols as $c) $vals[$c] = $row[$c] ?? null;
-        if ($t === 'contacts') { $vals['biz'] = trim((string)$vals['biz']) ?: 'ללא שם'; $vals['phone_digits'] = preg_replace('/\D/', '', (string)$vals['phone']); }
-        if ($t === 'tasks') $vals['done'] = $vals['done'] ? 1 : 0;
+        foreach ($cols as $c) if (array_key_exists($c, $row)) $vals[$c] = $row[$c]; // a field an older screen does not send is left as it is
+        if ($t === 'contacts') { if (array_key_exists('biz', $vals)) $vals['biz'] = trim((string)$vals['biz']) ?: 'ללא שם'; if (array_key_exists('phone', $vals)) $vals['phone_digits'] = preg_replace('/\D/', '', (string)$vals['phone']); }
+        if ($t === 'tasks' && array_key_exists('done', $vals)) $vals['done'] = $vals['done'] ? 1 : 0;
         $ex = $pdo->prepare("SELECT workspace_id FROM $t WHERE id=?"); $ex->execute([$row['id']]); $wsOf = $ex->fetchColumn();
         if ($wsOf !== false && $wsOf !== $ws) continue; // never touch another workspace
         if ($wsOf === false) {
@@ -490,6 +490,7 @@ if ($action === 'sync') {
           $k = array_keys($all);
           $pdo->prepare("INSERT INTO $t(" . implode(',', $k) . ') VALUES(' . implode(',', array_fill(0, count($k), '?')) . ')')->execute(array_values($all));
         } elseif ($t !== 'events') {
+          if (!$vals) continue;
           $set = implode(',', array_map(fn($c) => "$c=?", array_keys($vals)));
           $pdo->prepare("UPDATE $t SET $set WHERE id=? AND workspace_id=?" . ($owner ? '' : ' AND owner_id=?'))
             ->execute(array_merge(array_values($vals), [$row['id'], $ws], $owner ? [] : [$me['uid']]));
