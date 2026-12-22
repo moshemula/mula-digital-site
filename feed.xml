@@ -5,13 +5,22 @@
     <link>https://muladigital.co.il/</link>
     <description>מאמרים, מדריכים ועדכונים על בניית אתרים, קידום בגוגל וקמפיינים ממומנים. משה מולה, Mula Digital.</description>
     <language>he-IL</language>
-    <lastBuildDate>Sun, 20 Dec 2026 10:56:05 +0300</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:50:43 +0300</lastBuildDate>
     <atom:link href="https://muladigital.co.il/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://muladigital.co.il/assets/logo-dark.png</url>
       <title>Mula Digital - שיווק דיגיטלי שמביא לקוחות</title>
       <link>https://muladigital.co.il/</link>
     </image>
+    <item>
+      <title>איך לבדל את העסק שלי מהמתחרים?</title>
+      <link>https://muladigital.co.il/blog-eich-levadel-et-haesek-mehametcharim</link>
+      <guid isPermaLink="true">https://muladigital.co.il/blog-eich-levadel-et-haesek-mehametcharim</guid>
+      <description>בידול הוא סיבה אחת, אמיתית ומוכחת, לבחור דווקא בך. איך מוצאים אותו בלי להמציא, למה מחיר נמוך זה לא בידול, ואיפה הוא חייב להופיע.</description>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0300</pubDate>
+      <enclosure url="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=1200&amp;amp;q=70" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=1200&amp;amp;q=70" medium="image" />
+    </item>
     <item>
       <title>איך מוסיפים את העסק לוויז, ושווה לפרסם שם?</title>
       <link>https://muladigital.co.il/blog-eich-lehosif-esek-lewaze</link>
@@ -362,15 +371,6 @@
       <pubDate>Sat, 21 Nov 2026 10:00:00 +0300</pubDate>
       <enclosure url="https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=1200&amp;amp;q=70" type="image/jpeg" />
       <media:content url="https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=1200&amp;amp;q=70" medium="image" />
-    </item>
-    <item>
-      <title>למה הקמפיין בגוגל לא מביא לידים?</title>
-      <link>https://muladigital.co.il/blog-lama-hakampein-begoogle-lo-mevi-leadim</link>
-      <guid isPermaLink="true">https://muladigital.co.il/blog-lama-hakampein-begoogle-lo-mevi-leadim</guid>
-      <description>קמפיין בגוגל נשבר באחת מחמש תחנות: מוצג, נלחץ, פונים, נספר, עונים. איך מוצאים איפה, דוח מונחי חיפוש, מדידה, כמה לחכות ומה לא לעשות.</description>
-      <pubDate>Sat, 21 Nov 2026 10:00:00 +0300</pubDate>
-      <enclosure url="https://images.unsplash.com/photo-1555421689-491a97ff2040?w=1200&amp;amp;q=70" type="image/jpeg" />
-      <media:content url="https://images.unsplash.com/photo-1555421689-491a97ff2040?w=1200&amp;amp;q=70" medium="image" />
     </item>
   </channel>
 </rss>
