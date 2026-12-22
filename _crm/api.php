@@ -39,6 +39,9 @@ function db(): PDO {
   CREATE TABLE IF NOT EXISTS login_attempts (ip TEXT NOT NULL, at INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS quotes (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, contact_id TEXT REFERENCES contacts(id) ON DELETE SET NULL, deal_id TEXT, number INTEGER NOT NULL, token TEXT NOT NULL UNIQUE, status TEXT NOT NULL DEFAULT 'draft', title TEXT DEFAULT '', intro TEXT DEFAULT '', items TEXT DEFAULT '[]', discount INTEGER DEFAULT 0, terms TEXT DEFAULT '', valid_until TEXT, one_time INTEGER DEFAULT 0, monthly INTEGER DEFAULT 0, views INTEGER DEFAULT 0, first_view TEXT, last_view TEXT, sent_at TEXT, signed_at TEXT, signer_name TEXT DEFAULT '', signer_ip TEXT DEFAULT '', signature TEXT DEFAULT '', owner_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
   CREATE INDEX IF NOT EXISTS ix_q_ws ON quotes(workspace_id, number);
+  CREATE TABLE IF NOT EXISTS sessions_log (sk TEXT PRIMARY KEY, user_id TEXT NOT NULL, ip TEXT DEFAULT '', ua TEXT DEFAULT '', method TEXT DEFAULT '', created_at TEXT NOT NULL, last_seen TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0);
+  CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id TEXT, user_id TEXT, who TEXT DEFAULT '', at TEXT NOT NULL, ip TEXT DEFAULT '', ua TEXT DEFAULT '', kind TEXT NOT NULL, title TEXT NOT NULL, target TEXT DEFAULT '', detail TEXT DEFAULT '');
+  CREATE INDEX IF NOT EXISTS ix_a_ws ON audit(workspace_id, at);
   CREATE TABLE IF NOT EXISTS catalog (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, type TEXT NOT NULL DEFAULT 'item', name TEXT NOT NULL, descr TEXT DEFAULT '', price INTEGER DEFAULT 0, kind TEXT DEFAULT 'once', items TEXT DEFAULT '[]', sort INTEGER DEFAULT 0, created_at TEXT NOT NULL);
   SQL);
   foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN website TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN notes TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_cid TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_name TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_reward TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_status TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN status_note TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0", "ALTER TABLE tasks ADD COLUMN gcal TEXT DEFAULT ''"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
@@ -69,9 +72,46 @@ function me(): array {
   $m->execute([$_SESSION['uid']]);
   $r = $m->fetch();
   if (!$r) out(['error' => 'auth'], 401);
-  return $r + ['uid' => $_SESSION['uid']];
+  $pdo = db();
+  if (empty($_SESSION['sk'])) { // a browser that signed in before this feature: give it a row now
+    $sk = bin2hex(random_bytes(16)); $_SESSION['sk'] = $sk;
+    $pdo->prepare('INSERT INTO sessions_log(sk,user_id,ip,ua,method,created_at,last_seen) VALUES(?,?,?,?,?,?,?)')->execute([$sk, $_SESSION['uid'], ip(), ua(), 'קודם', now(), now()]);
+  } else {
+    $q = $pdo->prepare('SELECT revoked, last_seen FROM sessions_log WHERE sk=?'); $q->execute([$_SESSION['sk']]); $s = $q->fetch();
+    if (!$s || (int)$s['revoked'] === 1) { $_SESSION = []; session_destroy(); out(['error' => 'auth', 'kicked' => true], 401); }
+    if (strtotime($s['last_seen']) < time() - 60) $pdo->prepare('UPDATE sessions_log SET last_seen=?, ip=? WHERE sk=?')->execute([now(), ip(), $_SESSION['sk']]);
+  }
+  return $r + ['uid' => $_SESSION['uid'], 'sk' => $_SESSION['sk']];
 }
 function csrf(): void { if (($_SERVER['HTTP_X_MULA'] ?? '') !== '1') out(['error' => 'csrf'], 403); }
+
+// ---------- who is signed in, and a log of what happened (kept for a year) ----------
+const AUDIT_DAYS = 365;
+function ip(): string { return substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 64); }
+function ua(): string { return substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300); }
+function audit(?string $ws, ?string $uid, string $who, string $kind, string $title, string $target = '', string $detail = ''): void {
+  try {
+    db()->prepare('INSERT INTO audit(workspace_id,user_id,who,at,ip,ua,kind,title,target,detail) VALUES(?,?,?,?,?,?,?,?,?,?)')
+      ->execute([$ws, $uid, $who, now(), ip(), ua(), $kind, mb_substr($title, 0, 200), mb_substr($target, 0, 200), mb_substr($detail, 0, 2000)]);
+  } catch (Throwable $e) { error_log('mulacrm audit: ' . $e->getMessage()); }
+}
+function user_row(string $uid): array {
+  $q = db()->prepare('SELECT u.name, u.email, m.workspace_id FROM users u LEFT JOIN members m ON m.user_id=u.id WHERE u.id=? LIMIT 1'); $q->execute([$uid]);
+  return $q->fetch() ?: ['name' => '', 'email' => '', 'workspace_id' => null];
+}
+function who_of(array $u): string { return trim((string)($u['name'] ?? '')) ?: (string)($u['email'] ?? ''); }
+// Called right after a successful sign-in: gives this browser its own row, so it can be listed and disconnected.
+function start_session(string $uid, string $method): void {
+  session_regenerate_id(true); $_SESSION['uid'] = $uid;
+  $sk = bin2hex(random_bytes(16)); $_SESSION['sk'] = $sk;
+  db()->prepare('INSERT INTO sessions_log(sk,user_id,ip,ua,method,created_at,last_seen) VALUES(?,?,?,?,?,?,?)')->execute([$sk, $uid, ip(), ua(), $method, now(), now()]);
+  $u = user_row($uid);
+  audit($u['workspace_id'], $uid, who_of($u), 'login', 'נכנס למערכת', '', $method);
+  if (random_int(1, 20) === 1) {
+    db()->prepare('DELETE FROM audit WHERE at < ?')->execute([gmdate('Y-m-d\TH:i:s\Z', time() - AUDIT_DAYS * 86400)]);
+    db()->prepare('DELETE FROM sessions_log WHERE last_seen < ?')->execute([gmdate('Y-m-d\TH:i:s\Z', time() - 40 * 86400)]);
+  }
+}
 
 $action = $_GET['a'] ?? '';
 
@@ -113,6 +153,7 @@ if ($action === 'intake') {
   $pdo->prepare('INSERT INTO events(id,workspace_id,contact_id,kind,text,data,created_at) VALUES(?,?,?,?,?,?,?)')
     ->execute([uuid(), $wsid, $cid, 'lead_in', 'ליד נכנס מ' . $source . ($service ? ': ' . $service : '') . ($isNew ? '' : ' (לקוח קיים)'), json_encode(['page' => $s('page', 500), 'message' => $s('message', 2000)], JSON_UNESCAPED_UNICODE), now()]);
   $pdo->commit();
+  audit($wsid, null, 'מערכת', 'add', 'ליד חדש נכנס מ' . $source, $s('biz') ?: $s('name'), $phone);
   out(['ok' => true, 'new' => $isNew]);
 }
 
@@ -189,6 +230,7 @@ if ($action === 'q_sign') {
   q_event($q, 'quote_signed', 'חתם על הצעת המחיר #' . $q['number'] . ' (' . $name . ')');
   $pdo->commit();
   $c = q_public($q); notify_owner('נחתמה הצעה #' . $q['number'], $c['biz'] . ' חתם עכשיו על הצעת המחיר #' . $q['number'] . ' (' . $name . '). העסקה עברה לנסגר, ונוספה לך משימה להפיק דרישת תשלום.', base_url() . '/hatzaot.html');
+  audit($q['workspace_id'] ?? null, null, 'הלקוח: ' . mb_substr((string)($b['name'] ?? ''), 0, 80), 'quote', 'הלקוח חתם על הצעה #' . ($q['number'] ?? ''), '', 'מהכתובת ' . ip());
   out(['ok' => true]);
 }
 
@@ -211,7 +253,7 @@ if ($action === 'setup') {
   $pdo->prepare('INSERT INTO workspaces(id,name,intake_key,created_at) VALUES(?,?,?,?)')->execute([$ws, 'מולה דיגיטל', bin2hex(random_bytes(18)), now()]);
   $pdo->prepare("INSERT INTO members(workspace_id,user_id,role) VALUES(?,?,'owner')")->execute([$ws, $uid]);
   $pdo->commit();
-  session_regenerate_id(true); $_SESSION['uid'] = $uid;
+  start_session($uid, 'הקמה');
   out(['ok' => true]);
 }
 if ($action === 'login') {
@@ -225,9 +267,11 @@ if ($action === 'login') {
   $u = $q->fetch();
   if (!$u || !password_verify((string)($b['password'] ?? ''), $u['pass'])) {
     $pdo->prepare('INSERT INTO login_attempts(ip,at) VALUES(?,?)')->execute([$ip, time()]);
+    $ws0 = $pdo->query('SELECT id FROM workspaces LIMIT 1')->fetchColumn() ?: null;
+    audit($ws0, $u['id'] ?? null, mb_substr(trim((string)($b['email'] ?? '')), 0, 120), 'fail', 'ניסיון כניסה שנכשל', '', 'סיסמה שגויה');
     out(['error' => 'bad'], 401);
   }
-  session_regenerate_id(true); $_SESSION['uid'] = $u['id'];
+  start_session($u['id'], 'סיסמה');
   out(['ok' => true]);
 }
 // ---------- sign in with Google: only listed owner emails, or emails that already have a user ----------
@@ -247,7 +291,7 @@ if ($action === 'google') {
   $pdo = db();
   $q = $pdo->prepare('SELECT id FROM users WHERE email=?'); $q->execute([$email]); $uid = $q->fetchColumn();
   if (!$uid) {
-    if (!in_array($email, $owners, true)) out(['error' => 'not_allowed'], 403);
+    if (!in_array($email, $owners, true)) { audit($pdo->query('SELECT id FROM workspaces LIMIT 1')->fetchColumn() ?: null, null, $email, 'fail', 'ניסיון כניסה שנחסם', '', 'כתובת גוגל שאין לה הרשאה'); out(['error' => 'not_allowed'], 403); }
     $uid = uuid();
     $pdo->beginTransaction();
     $pdo->prepare('INSERT INTO users(id,email,name,pass,created_at) VALUES(?,?,?,?,?)')->execute([$uid, $email, (string)($t['name'] ?? ''), password_hash(bin2hex(random_bytes(24)), PASSWORD_DEFAULT), now()]);
@@ -256,25 +300,116 @@ if ($action === 'google') {
     $pdo->prepare("INSERT INTO members(workspace_id,user_id,role) VALUES(?,?,'owner')")->execute([$ws, $uid]);
     $pdo->commit();
   }
-  session_regenerate_id(true); $_SESSION['uid'] = $uid;
+  start_session($uid, 'גוגל');
   out(['ok' => true]);
 }
-if ($action === 'logout') { csrf(); $_SESSION = []; session_destroy(); out(['ok' => true]); }
+if ($action === 'logout') {
+  csrf();
+  if (!empty($_SESSION['uid'])) { $u = user_row($_SESSION['uid']); audit($u['workspace_id'], $_SESSION['uid'], who_of($u), 'login', 'יצא מהמערכת'); }
+  if (!empty($_SESSION['sk'])) db()->prepare('UPDATE sessions_log SET revoked=1 WHERE sk=?')->execute([$_SESSION['sk']]);
+  $_SESSION = []; session_destroy(); out(['ok' => true]);
+}
 
 // ---------- signed-in actions ----------
 $me = me(); session_write_close();
+$WHO = trim((string)$me['name']) ?: (string)$me['email']; $OWNER = ($me['role'] ?? '') === 'owner';
+function log_me(string $kind, string $title, string $target = '', string $detail = ''): void { global $me, $WHO; audit($me['workspace_id'], $me['uid'], $WHO, $kind, $title, $target, $detail); }
+
+// Turns one saved row into a readable log line: what was added, changed (old → new) or deleted.
+function audit_change(string $t, ?array $old, ?array $new, string $id): void {
+  static $L = ['contacts' => ['biz' => 'שם העסק', 'name' => 'איש קשר', 'phone' => 'טלפון', 'email' => 'מייל', 'city' => 'עיר', 'industry' => 'תחום', 'source' => 'מקור', 'type' => 'סוג', 'website' => 'אתר', 'notes' => 'מה ביקש', 'ref_cid' => 'ממליץ', 'ref_name' => 'ממליץ', 'ref_reward' => 'תגמול', 'ref_status' => 'סטטוס תגמול'],
+    'deals' => ['value' => 'שווי', 'stage' => 'שלב', 'service' => 'שירות', 'one_time' => 'חד־פעמי', 'monthly' => 'ריטיינר', 'next_step' => 'הצעד הבא', 'next_date' => 'תאריך הצעד הבא', 'status_note' => 'המצב', 'link' => 'קישור להצעה', 'details' => 'פירוט ההצעה', 'loss_reason' => 'סיבת אי־סגירה', 'amount' => 'סכום'],
+    'tasks' => ['title' => 'משימה', 'note' => 'פרטים', 'due_date' => 'תאריך', 'due_time' => 'שעה', 'done' => 'בוצעה', 'contact_id' => 'איש קשר']];
+  static $ST = ['ליד חדש', 'נוצר קשר', 'פגישה או אבחון', 'הצעה נשלחה', 'נסגר', 'לא רלוונטי'];
+  $pdo = db();
+  $biz = function ($cid) use ($pdo) { if (!$cid) return ''; $q = $pdo->prepare('SELECT biz FROM contacts WHERE id=?'); $q->execute([$cid]); return (string)$q->fetchColumn(); };
+  $r = $new ?? $old; $merged = ($old ?? []) + [];
+  if ($new) foreach ($new as $k => $v) $merged[$k] = $v;
+  $target = $t === 'contacts' ? (string)($merged['biz'] ?? '') : ($t === 'tasks' ? (string)($merged['title'] ?? '') . (($b = $biz($merged['contact_id'] ?? '')) ? ' · ' . $b : '') : $biz($merged['contact_id'] ?? ''));
+  $noun = ['contacts' => 'איש קשר', 'deals' => 'עסקה', 'tasks' => 'משימה', 'events' => 'רישום בציר הזמן'][$t] ?? $t;
+  if (!$old) { log_me('add', 'הוסיף ' . $noun, $target, $t === 'events' ? mb_substr((string)($new['text'] ?? ''), 0, 300) : ''); return; }
+  if (!$new) { log_me('delete', 'מחק ' . $noun, $target, $t === 'events' ? mb_substr((string)($old['text'] ?? ''), 0, 300) : ''); return; }
+  if ($t === 'events') return;
+  $ch = [];
+  foreach ($new as $k => $v) {
+    if ($k === 'phone_digits' || !array_key_exists($k, $old)) continue;
+    $a = (string)($old[$k] ?? ''); $b = (string)($v ?? '');
+    if ($k === 'done') { $a = $a ? 'כן' : 'לא'; $b = $b ? 'כן' : 'לא'; }
+    if ($a === $b) continue;
+    if ($k === 'stage') { $a = $ST[(int)$a] ?? $a; $b = $ST[(int)$b] ?? $b; }
+    if ($k === 'ref_cid') { $a = $biz($a); $b = $biz($b); }
+    $lab = $L[$t][$k] ?? $k;
+    $cut = fn($x) => mb_strlen($x) > 80 ? mb_substr($x, 0, 80) . '…' : $x;
+    $ch[] = $lab . ': ' . ($a === '' ? '(ריק)' : $cut($a)) . ' ← ' . ($b === '' ? '(ריק)' : $cut($b));
+  }
+  if (!$ch) return;
+  $kind = ($t === 'deals' && isset($new['stage']) && (string)$old['stage'] !== (string)$new['stage']) ? 'stage' : 'edit';
+  log_me($kind, 'עדכן ' . $noun, $target, implode("\n", $ch));
+}
+if ($action === 'merge') {
+  // Two cards of the same client become one: everything moves to the card you keep, empty fields are filled from the other, and the other card is deleted.
+  csrf(); if (!$OWNER) out(['error' => 'owner'], 403);
+  $b = body(); $keep = (string)($b['keep'] ?? ''); $drop = (string)($b['drop'] ?? '');
+  if ($keep === '' || $drop === '' || $keep === $drop) out(['error' => 'bad'], 400);
+  $pdo = db(); $g = $pdo->prepare('SELECT * FROM contacts WHERE id=? AND workspace_id=?');
+  $g->execute([$keep, $me['workspace_id']]); $K = $g->fetch(); $g->execute([$drop, $me['workspace_id']]); $D = $g->fetch();
+  if (!$K || !$D) out(['error' => 'not_found'], 404);
+  $pdo->beginTransaction();
+  try {
+    $fill = [];
+    foreach (['name', 'phone', 'email', 'city', 'industry', 'source', 'website', 'ref_cid', 'ref_name', 'ref_reward', 'ref_status'] as $f) if (trim((string)($K[$f] ?? '')) === '' && trim((string)($D[$f] ?? '')) !== '') $fill[$f] = $D[$f];
+    if (trim((string)($D['notes'] ?? '')) !== '' && trim((string)($D['notes'])) !== trim((string)($K['notes'] ?? ''))) $fill['notes'] = trim(trim((string)($K['notes'] ?? '')) . "\n\n" . trim((string)$D['notes']));
+    if (($D['type'] ?? '') === 'לקוח פעיל') $fill['type'] = 'לקוח פעיל';
+    if (isset($fill['phone'])) $fill['phone_digits'] = preg_replace('/\D/', '', (string)$fill['phone']);
+    if ($fill) $pdo->prepare('UPDATE contacts SET ' . implode(',', array_map(fn($c) => "$c=?", array_keys($fill))) . ' WHERE id=?')->execute(array_merge(array_values($fill), [$keep]));
+    foreach (['deals', 'tasks', 'events', 'quotes'] as $t) $pdo->prepare("UPDATE $t SET contact_id=? WHERE contact_id=? AND workspace_id=?")->execute([$keep, $drop, $me['workspace_id']]);
+    $pdo->prepare("UPDATE contacts SET ref_cid=? WHERE ref_cid=? AND workspace_id=?")->execute([$keep, $drop, $me['workspace_id']]);
+    $pdo->prepare('INSERT INTO events(id,workspace_id,contact_id,kind,text,created_at) VALUES(?,?,?,?,?,?)')->execute([uuid(), $me['workspace_id'], $keep, 'note', 'אוחד עם הכרטיס "' . $D['biz'] . '"', now()]);
+    $pdo->prepare('DELETE FROM contacts WHERE id=?')->execute([$drop]);
+    $pdo->commit();
+  } catch (Throwable $e) { $pdo->rollBack(); error_log('mulacrm merge: ' . $e->getMessage()); out(['error' => 'save'], 500); }
+  log_me('edit', 'איחד שני כרטיסים', $K['biz'], 'הכרטיס "' . $D['biz'] . '" אוחד לתוכו' . ($fill ? "\nהושלמו: " . implode(', ', array_diff(array_keys($fill), ['phone_digits'])) : ''));
+  out(['ok' => true]);
+}
+if ($action === 'sessions') {
+  $q = db()->prepare('SELECT s.sk, s.ip, s.ua, s.method, s.created_at, s.last_seen, u.name, u.email FROM sessions_log s JOIN users u ON u.id=s.user_id JOIN members m ON m.user_id=s.user_id WHERE m.workspace_id=? AND s.revoked=0 AND s.last_seen > ?' . ($OWNER ? '' : ' AND s.user_id=?') . ' ORDER BY s.last_seen DESC');
+  $q->execute(array_merge([$me['workspace_id'], gmdate('Y-m-d\TH:i:s\Z', time() - 30 * 86400)], $OWNER ? [] : [$me['uid']]));
+  $rows = array_map(fn($r) => ['id' => substr(hash('sha256', $r['sk']), 0, 20), 'me' => hash_equals($r['sk'], (string)$me['sk']), 'ip' => $r['ip'], 'ua' => $r['ua'], 'method' => $r['method'], 'since' => $r['created_at'], 'seen' => $r['last_seen'], 'who' => trim((string)$r['name']) ?: $r['email']], $q->fetchAll());
+  out(['sessions' => $rows]);
+}
+if ($action === 'session_kill') {
+  csrf(); $b = body(); $id = (string)($b['id'] ?? ''); $all = !empty($b['others']);
+  $q = db()->prepare('SELECT s.sk, s.ua, s.ip, u.name, u.email FROM sessions_log s JOIN users u ON u.id=s.user_id JOIN members m ON m.user_id=s.user_id WHERE m.workspace_id=? AND s.revoked=0' . ($OWNER ? '' : ' AND s.user_id=?'));
+  $q->execute(array_merge([$me['workspace_id']], $OWNER ? [] : [$me['uid']]));
+  $n = 0;
+  foreach ($q->fetchAll() as $r) {
+    if (hash_equals($r['sk'], (string)$me['sk'])) continue;
+    if (!$all && substr(hash('sha256', $r['sk']), 0, 20) !== $id) continue;
+    db()->prepare('UPDATE sessions_log SET revoked=1 WHERE sk=?')->execute([$r['sk']]); $n++;
+    log_me('security', 'ניתק חיבור', trim((string)$r['name']) ?: $r['email'], 'כתובת ' . $r['ip']);
+  }
+  out(['ok' => true, 'n' => $n]);
+}
+if ($action === 'audit_list') {
+  if (!$OWNER) out(['error' => 'owner'], 403);
+  $days = max(1, min(AUDIT_DAYS, (int)($_GET['days'] ?? 90)));
+  $q = db()->prepare('SELECT id, who, at, ip, ua, kind, title, target, detail FROM audit WHERE workspace_id=? AND at > ? ORDER BY id DESC LIMIT 3000');
+  $q->execute([$me['workspace_id'], gmdate('Y-m-d\TH:i:s\Z', time() - $days * 86400)]);
+  out(['rows' => $q->fetchAll(), 'keep_days' => AUDIT_DAYS]);
+}
+
 $ws = $me['workspace_id']; $owner = $me['role'] === 'owner';
 
 if ($action === 'profile') {
   csrf(); $n = trim(mb_substr((string)(body()['name'] ?? ''), 0, 60)); if (mb_strlen($n) < 2) out(['error' => 'name'], 400);
-  db()->prepare('UPDATE users SET name=? WHERE id=?')->execute([$n, $me['uid']]); out(['ok' => true]);
+  db()->prepare('UPDATE users SET name=? WHERE id=?')->execute([$n, $me['uid']]); log_me('security', 'שינה את השם שלו', $n); out(['ok' => true]);
 }
 if ($action === 'password') {
   csrf();
   $p = (string)(body()['password'] ?? '');
   if (mb_strlen($p) < 10) out(['error' => 'weak'], 400);
   db()->prepare('UPDATE users SET pass=? WHERE id=?')->execute([password_hash($p, PASSWORD_DEFAULT), $me['uid']]);
-  out(['ok' => true]);
+  log_me('security', 'שינה סיסמה'); out(['ok' => true]);
 }
 // ---------- SUMIT (owner only). The API key is typed by the owner and stays on the server. ----------
 const SUMIT_PATHS = ['accounting/documents/list', 'accounting/documents/getdebtreport', 'accounting/documents/getdetails', 'accounting/documents/getdebt', 'accounting/customers/list', 'accounting/customers/get'];
@@ -284,7 +419,7 @@ if ($action === 'sumit_save') {
   $b = body(); $cid = (int)preg_replace('/\D/', '', (string)($b['company_id'] ?? '')); $key = trim((string)($b['api_key'] ?? ''));
   if (!$cid || strlen($key) < 10) out(['error' => 'bad'], 400);
   cfg_save(['sumit_company' => $cid, 'sumit_key' => $key]);
-  out(['ok' => true]);
+  log_me('security', 'חיבר או עדכן את סאמיט'); out(['ok' => true]);
 }
 if ($action === 'sumit') {
   csrf(); if (!$owner) out(['error' => 'owner'], 403);
@@ -378,6 +513,7 @@ if ($action === 'q_save') {
       ->execute([$ot, $mo, base_url() . '/q/' . $row['token'], $f['title'], $deal, $ws]);
   if ($status === 'sent' && !$wasSent) {
     q_event($row, 'quote_sent', 'נשלחה הצעת מחיר #' . $row['number'] . ($f['title'] ? ': ' . $f['title'] : ''));
+    log_me('quote', 'שלח הצעת מחיר #' . $row['number'], (string)($f['title'] ?? ''));
     $fu = date('Y-m-d', strtotime('+3 days'));
     $pdo->prepare('INSERT INTO tasks(id,workspace_id,contact_id,title,note,due_date,created_at,owner_id) VALUES(?,?,?,?,?,?,?,?)')
       ->execute([uuid(), $ws, $cid, 'פולואפ על הצעה #' . $row['number'], 'לבדוק במערכת אם פתח את ההצעה, ולהרים טלפון.', $fu, now(), $me['uid']]);
@@ -438,7 +574,7 @@ if ($action === 'q_del') {
   if ($row) { $n = db()->prepare('SELECT number, contact_id FROM quotes WHERE id=?'); $n->execute([$id]); $nr = $n->fetch();
     db()->prepare('DELETE FROM tasks WHERE workspace_id=? AND contact_id IS ? AND title=? AND done=0')->execute([$ws, $nr['contact_id'], 'פולואפ על הצעה #' . $nr['number']]); }
   db()->prepare('DELETE FROM quotes WHERE id=? AND workspace_id=?')->execute([$id, $ws]);
-  out(['ok' => true]);
+  log_me('delete', 'מחק הצעת מחיר', isset($nr['number']) ? '#' . $nr['number'] : ''); out(['ok' => true]);
 }
 if ($action === 'q_sig') {
   $q = db()->prepare("SELECT signature, signer_name, signer_ip, signer_ua, signed_at, sign_hash FROM quotes WHERE id=? AND workspace_id=? AND status='signed'"); $q->execute([(string)($_GET['id'] ?? ''), $ws]);
@@ -482,8 +618,9 @@ if ($action === 'sync') {
         foreach ($cols as $c) if (array_key_exists($c, $row)) $vals[$c] = $row[$c]; // a field an older screen does not send is left as it is
         if ($t === 'contacts') { if (array_key_exists('biz', $vals)) $vals['biz'] = trim((string)$vals['biz']) ?: 'ללא שם'; if (array_key_exists('phone', $vals)) $vals['phone_digits'] = preg_replace('/\D/', '', (string)$vals['phone']); }
         if ($t === 'tasks' && array_key_exists('done', $vals)) $vals['done'] = $vals['done'] ? 1 : 0;
-        $ex = $pdo->prepare("SELECT workspace_id FROM $t WHERE id=?"); $ex->execute([$row['id']]); $wsOf = $ex->fetchColumn();
+        $ex = $pdo->prepare("SELECT * FROM $t WHERE id=?"); $ex->execute([$row['id']]); $old = $ex->fetch(); $wsOf = $old ? $old['workspace_id'] : false;
         if ($wsOf !== false && $wsOf !== $ws) continue; // never touch another workspace
+        audit_change($t, $old ?: null, $vals, $row['id']);
         if ($wsOf === false) {
           $all = $vals + ['id' => $row['id'], 'workspace_id' => $ws, 'created_at' => now()];
           if ($t === 'events') $all['created_by'] = $me['uid']; else $all['owner_id'] = $me['uid'];
@@ -498,6 +635,7 @@ if ($action === 'sync') {
       }
       $del = array_values(array_filter($b[$t]['del'] ?? [], fn($id) => is_string($id) && preg_match('/^[\w-]{6,40}$/', $id)));
       if ($del && ($owner || $t !== 'events')) {
+        foreach ($del as $did) { $g = $pdo->prepare("SELECT * FROM $t WHERE id=? AND workspace_id=?"); $g->execute([$did, $ws]); if ($o = $g->fetch()) audit_change($t, $o, null, $did); }
         $pdo->prepare("DELETE FROM $t WHERE workspace_id=? AND id IN (" . implode(',', array_fill(0, count($del), '?')) . ')' . ($owner ? '' : ' AND owner_id=?'))
           ->execute(array_merge([$ws], $del, $owner ? [] : [$me['uid']]));
       }
