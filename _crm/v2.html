@@ -413,6 +413,48 @@ tr:last-child td{border:0}
 .llist{max-height:none}.duph{display:flex;align-items:center;gap:8px;background:#FFF6E8;border:1px solid #F5D9A8;border-radius:12px;padding:9px 11px;margin:0 0 6px;font-size:13px;color:#7A4A06}
 .duph>svg{width:16px;height:16px;flex:none;stroke:#92590F;fill:none}.duph span{flex:1;min-width:0}.duph .btn3{padding:6px 12px;font-size:13px}
 .mrg{display:block;margin:0 0 4px;font-size:12.5px}
+/* ===== one visual language for every screen (matches the contact card) ===== */
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:1.5px solid var(--line);border-radius:12px;padding:0 15px;font-size:14px;font-weight:600;transition:border-color .15s,background .15s}
+.btn2:hover{border-color:#7A2BD455;background:#FBF9FE}
+.btn3{border-radius:12px;min-height:40px;padding:0 16px;font-size:14px}
+.btn{border-radius:12px}
+.pill{border-radius:999px;border:1.5px solid var(--line);font-weight:600;color:var(--ink);transition:border-color .15s}
+.pill:hover{border-color:#7A2BD455}
+.pill.on{border-color:transparent}
+.inp{border-radius:12px}
+.panel{border-radius:20px}
+.ph b{font-size:17px}
+/* sales board cards */
+.bc{border-radius:16px}
+.card{border:1.5px solid transparent;border-radius:14px;padding:12px 13px;box-shadow:0 1px 2px #0000000a,0 6px 16px -10px #4a1a8a40;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#7A2BD440;transform:none}
+.card .nm{font-size:14.5px;font-weight:700}
+.card small{font-size:12.5px;margin-top:4px}
+.card.late small{color:#C2410C;font-weight:600}
+.card .stchip,.ci .stchip{font-size:12px;border-radius:8px;padding:3px 8px;margin-top:7px;background:#FFF4EA;color:#9A3F0C}
+.card .cph{margin-top:8px;font-size:13px;color:var(--ink)}
+.card .val{margin-top:8px}
+.vchip{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:#7A2BD412;color:#5B1FA8;font-variant-numeric:tabular-nums}
+.card .mv{border-radius:10px;border:1.5px solid var(--line);font-weight:600}
+.card.new{box-shadow:0 0 0 1.5px #F2522A66,0 6px 16px -10px #F2522A66}
+/* tables */
+th{font-size:12.5px;font-weight:600;color:var(--mut)}
+td{padding-top:12px;padding-bottom:12px}
+.tnm{display:flex;align-items:center;gap:10px;min-width:0}
+.tnm .av{width:34px;height:34px;font-size:14px;border-radius:10px;flex:none}
+.tnm span{min-width:0}.tnm b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.tnm small{display:block;color:var(--mut);font-size:12.5px}
+.chip2.newc{background:var(--g);color:#fff}
+tr.row:hover td{background:#FBF9FE}
+/* tasks everywhere */
+.task{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px}
+.task:hover{border-color:#7A2BD433}
+.task .tx b{font-weight:600}
+.task .t{box-shadow:none;background:#7A2BD410;border-radius:8px}
+.task .t.late{background:#FDF0EC}
+.task.done{opacity:.6}
+/* KPI tiles */
+.k{border-radius:20px}
 </style>
 </head>
 <body>
@@ -561,7 +603,7 @@ function fromHash(){const h=location.hash.slice(1);if(['board','leads','people',
 addEventListener('hashchange',()=>{fromHash();render()})
 function hero(title,sub,slim){if(slim)return`<section class="hero slim"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="srow"><div><h1>${title}</h1><p>${sub}</p></div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div></div></section>`;return`<section class="hero"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div><h1>${title}</h1><p>${sub}</p></section>`}
 
-function cardHTML(d){const c=C(d.cid);const won=d.stage===4,lost=d.stage===5;const late=!won&&!lost&&!!d.nextDate&&d.nextDate<iso(TODAY);return`<div class="card ${isNew(d)?'new':''} ${late?'late':''}" role="button" tabindex="0" draggable="true" ondragstart="event.dataTransfer.setData('t','${d.id}')" onclick="go('people','${d.cid}')" onkeydown="if(event.key==='Enter')go('people','${d.cid}')"><span class="nm" title="${esc(c.biz)}">${esc(c.biz)}</span><small>${won?(MO(d)?'<span class="rt">ריטיינר חודשי פעיל</span>':'עסקה סגורה')+(d.service&&!/סאמיט|ריטיינר/.test(d.service)?' · '+esc(d.service):d.service&&/ניהול קמפיינים|אחסון/.test(d.service)?' · '+esc(d.service.split(' · ')[0]):''):lost?(d.loss?'לא רלוונטי: '+esc(d.loss):'לא רלוונטי'):isNew(d)?'נכנס '+ago(d.created):!d.next?'<span class="nx">אין צעד הבא</span>':(late?'באיחור: ':'')+esc(d.next)+(late||!d.nextDate?'':' · '+heDate(d.nextDate))}</small>${d.statusNote?`<span class="stchip">${esc(d.statusNote)}</span>`:''}${c.phone?`<span class="cph"><span dir="ltr">${esc(c.phone)}</span>${waChip(c.phone)}</span>`:''}<span class="val">${money(OT(d),MO(d),1)}${d.link?` <a href="${esc(d.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:12px;font-weight:600;color:#7A2BD4;margin-inline-start:6px">הצעה ↖</a>`:''}</span><select class="mv" aria-label="העברה לשלב" onclick="event.stopPropagation()" onchange="const d=S.deals.find(x=>x.id==='${d.id}');+this.value===5?lossModal(d):setStage(d,+this.value)">${STAGES.map((s,i)=>`<option value="${i}" ${d.stage===i?'selected':''}>${i===d.stage?'שלב: ':'העברה ל'}${s}</option>`).join('')}</select></div>`}
+function cardHTML(d){const c=C(d.cid);const won=d.stage===4,lost=d.stage===5;const late=!won&&!lost&&!!d.nextDate&&d.nextDate<iso(TODAY);return`<div class="card ${isNew(d)?'new':''} ${late?'late':''}" role="button" tabindex="0" draggable="true" ondragstart="event.dataTransfer.setData('t','${d.id}')" onclick="go('people','${d.cid}')" onkeydown="if(event.key==='Enter')go('people','${d.cid}')"><span class="nm" title="${esc(c.biz)}">${esc(c.biz)}</span><small>${won?(MO(d)?'<span class="rt">ריטיינר חודשי פעיל</span>':'עסקה סגורה')+(d.service&&!/סאמיט|ריטיינר/.test(d.service)?' · '+esc(d.service):d.service&&/ניהול קמפיינים|אחסון/.test(d.service)?' · '+esc(d.service.split(' · ')[0]):''):lost?(d.loss?'לא רלוונטי: '+esc(d.loss):'לא רלוונטי'):isNew(d)?'נכנס '+ago(d.created):!d.next?'<span class="nx">אין צעד הבא</span>':(late?'באיחור: ':'')+esc(d.next)+(late||!d.nextDate?'':' · '+heDate(d.nextDate))}</small>${d.statusNote?`<span class="stchip">${esc(d.statusNote)}</span>`:''}${c.phone?`<span class="cph"><span dir="ltr">${esc(c.phone)}</span>${waChip(c.phone)}</span>`:''}<span class="val"><span class="vchip">${money(OT(d),MO(d),1)}</span>${d.link?` <a href="${esc(d.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:12px;font-weight:600;color:#7A2BD4;margin-inline-start:6px">הצעה ↖</a>`:''}</span><select class="mv" aria-label="העברה לשלב" onclick="event.stopPropagation()" onchange="const d=S.deals.find(x=>x.id==='${d.id}');+this.value===5?lossModal(d):setStage(d,+this.value)">${STAGES.map((s,i)=>`<option value="${i}" ${d.stage===i?'selected':''}>${i===d.stage?'שלב: ':'העברה ל'}${s}</option>`).join('')}</select></div>`}
 function boardHTML(n){return`<div class="board" style="--n:${n}">${STAGES.slice(0,n).map((s,i)=>{const ds=S.deals.filter(d=>d.stage===i);return`<div class="bc" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="drop(event,${i})"><h4><span>${s}</span><em>${ds.length}</em></h4>${n>5?`<div class="sum">${money(sOT(ds),sMO(ds),1)}</div>`:''}${ds.map(cardHTML).join('')}</div>`}).join('')}</div>`}
 function drop(e,i){e.preventDefault();const id=e.dataTransfer.getData('t');const d=S.deals.find(x=>x.id===id);if(!d||d.stage===i)return render();if(i===5){return lossModal(d)}setStage(d,i)}
 function setStage(d,i,loss){const old=d.stage;d.stage=i;if(loss)d.loss=loss;S.events.push({id:uid(),cid:d.cid,text:`עבר משלב "${STAGES[old]}" לשלב "${STAGES[i]}"${loss?' · סיבה: '+loss:''}`,ts:Date.now()});const pt=C(d.cid).type;if(i===4){C(d.cid).type='לקוח פעיל'}save();render();toast(`${C(d.cid).biz} עבר ל${STAGES[i]}`,()=>{d.stage=old;C(d.cid).type=pt;S.events.pop();save();render()})}
@@ -654,7 +696,7 @@ function home(){
  ${nt?`<button class="btn" style="margin-top:6px" onclick="go('people','${nt.cid}')">הצעד הבא: ${esc(nt.title)}</button>`:''}
  <button class="btn2" style="width:100%;margin-top:10px" onclick="addTask()">+ משימה חדשה</button></div></div></div>`;
 }
-function leadTable(ds,short){if(!ds.length)return'<div class="empty">לא נמצאו לידים</div>';return`<div style="overflow-x:auto"><table><tr><th>שם העסק</th><th>טלפון</th><th>מקור</th><th class="hide-m">שירות</th>${short?'':'<th>שלב</th><th class="hide-m">שווי</th>'}<th>נכנס</th></tr>${ds.map(d=>{const c=C(d.cid);return`<tr class="row" onclick="go('people','${d.cid}')"><td><b style="font-weight:600">${esc(c.biz)}</b>${isNew(d)?'<span class="badge">חדש</span>':''}</td><td>${phoneCell(c.phone)}</td><td><span class="src">${esc(c.source)}</span></td><td class="hide-m">${esc(d.service)}</td>${short?'':`<td><span class="stg">${STAGES[d.stage]}</span></td><td class="hide-m">${money(OT(d),MO(d),1)}</td>`}<td class="mut">${ago(d.created)}</td></tr>`}).join('')}</table></div>`}
+function leadTable(ds,short){if(!ds.length)return'<div class="empty">לא נמצאו לידים</div>';return`<div style="overflow-x:auto"><table><tr><th>שם העסק</th><th>טלפון</th><th>מקור</th><th class="hide-m">שירות</th>${short?'':'<th>שלב</th><th class="hide-m">שווי</th>'}<th>נכנס</th></tr>${ds.map(d=>{const c=C(d.cid);return`<tr class="row" onclick="go('people','${d.cid}')"><td><div class="tnm">${avHTML(c)}<span><b>${esc(c.biz)}</b>${c.name&&c.name!==c.biz?`<small>${esc(c.name)}</small>`:''}</span>${isNew(d)?'<span class="chip2 newc">חדש</span>':''}</div></td><td>${phoneCell(c.phone)}</td><td>${c.source?`<span class="chip2">${esc(c.source)}</span>`:'<span class="mut">לא ידוע</span>'}</td><td class="hide-m">${esc(d.service)}</td>${short?'':`<td><span class="chip2 st s${d.stage}">${STAGES[d.stage]}</span></td><td class="hide-m">${money(OT(d),MO(d),1)}</td>`}<td class="mut">${ago(d.created)}</td></tr>`}).join('')}</table></div>`}
 
 function boardV(){const open=S.deals.filter(d=>d.stage<4);return hero('לוח מכירות',`${open.length} עסקאות פתוחות · חד־פעמי ${ils(sOT(open))} · ריטיינר ${ils(sMO(open))} לחודש · מעבירים עסקה לשלב הבא בגרירה או מהרשימה בכרטיס`,1)+`<div class="wrap"><div class="panel">${boardHTML(6)}</div></div>`}
 function leadsV(){let ds=[...S.deals].sort((a,b)=>b.created-a.created);if(leadF.src)ds=ds.filter(d=>C(d.cid).source===leadF.src);if(leadF.q)ds=ds.filter(d=>(C(d.cid).biz+C(d.cid).name+C(d.cid).phone).includes(leadF.q));
