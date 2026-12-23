@@ -228,7 +228,7 @@ tr:last-child td{border:0}
 .empty{color:var(--mut);font-size:14px;padding:18px;text-align:center}
 .modal{position:fixed;inset:0;background:#16121F66;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal.on{display:flex}
-.mbox{background:#fff;border-radius:22px;padding:26px;width:100%;max-width:520px;box-shadow:0 30px 60px -20px #4a1a8a88;animation:up .25s both}
+.mbox{position:relative;background:#fff;border-radius:22px;padding:26px;width:100%;max-width:520px;box-shadow:0 30px 60px -20px #4a1a8a88;animation:up .25s both}
 .mbox h3{font-size:20px;font-weight:800;margin-bottom:4px}
 .mbox p{color:var(--mut);font-size:13.5px;margin-bottom:16px}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
@@ -541,6 +541,9 @@ tr.row:hover td{background:#FBF9FE}
 @media(max-width:860px){.fab{left:14px;bottom:calc(76px + env(safe-area-inset-bottom));height:44px;padding:0 14px 0 12px;font-size:13px}
  .fbox{left:8px;right:8px;width:auto;bottom:calc(70px + env(safe-area-inset-bottom));max-height:calc(100vh - 150px)}}
 @media(prefers-reduced-motion:reduce){.fbox{animation:none}.fab{transition:none}}
+.mcl{position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#8A8A92;font-size:16px;cursor:pointer}.mcl:hover{background:#F4F2F8;color:var(--ink)}.mcl:focus-visible{outline:2px solid #7B2FBE66}
+.mbox h3{padding-left:40px}
+.lossw{display:flex;gap:8px;margin:-4px 0 18px}.lossw input{flex:1}
 </style>
 </head>
 <body>
@@ -1027,7 +1030,8 @@ function tasksV(){const t0=iso(TODAY);let ts=[...S.tasks].sort((a,b)=>a.done-b.d
  const f={today:t=>!t.done&&t.date<=t0,late:t=>!t.done&&t.date<t0,next:t=>!t.done&&t.date>t0,done:t=>t.done,all:()=>true};ts=ts.filter(f[taskF]);
  return hero('משימות',`${openT().length} משימות להיום · ${S.tasks.filter(f.late).length} באיחור`,1)+`<div class="wrap"><div class="panel"><div class="bar"><div class="pills">${[['today','להיום'],['late','באיחור'],['next','הבאות'],['done','בוצעו'],['all','הכול']].map(([k,t])=>`<button class="pill ${taskF===k?'on':''}" onclick="taskF='${k}';render()">${t}</button>`).join('')}</div><button class="btn3" style="margin-right:auto" onclick="addTask()">+ משימה חדשה</button></div>${ts.length?ts.map(t=>taskRow(t)).join(''):'<div class="empty">אין כאן משימות</div>'}</div></div>`}
 
-function modal(h){document.getElementById('mbox').innerHTML=h;document.getElementById('modal').classList.add('on');setTimeout(()=>{const f=document.querySelector('#mbox input');f&&f.focus()},50)}
+function modal(h){document.getElementById('mbox').innerHTML='<button class="mcl" onclick="closeM();if(S)render()" aria-label="סגירה">✕</button>'+h;document.getElementById('modal').classList.add('on');setTimeout(()=>{const f=document.querySelector('#mbox input');f&&f.focus()},50)}
+if(!window.__mesc){window.__mesc=1;addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modal').classList.contains('on')){closeM();if(S)render()}});document.getElementById('modal').addEventListener('mousedown',e=>{if(e.target.id==='modal'){closeM();if(S)render()}})}
 function closeM(){document.getElementById('modal').classList.remove('on')}
 document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
@@ -1060,7 +1064,8 @@ function parseWhen(s){const N=new Date();let d=null,lab=[];const day=n=>{const x
 function editC(id){const c=C(id);const f=(k,l,t='text')=>`<label>${l}<input class="inp" id="e_${k}" type="${t}" value="${esc(c[k])}"></label>`;modal(`<h3>עריכת פרטים</h3><p>${esc(c.biz)}</p><div class="fg">${f('biz','שם העסק')}${f('name','איש קשר')}${f('phone','טלפון','tel')}${f('email','מייל','email')}${f('city','עיר')}${f('industry','תחום')}${f('website','אתר','url')}</div><div class="mact"><button class="btn" style="width:auto;padding:11px 22px" onclick="saveC('${id}')">שמירה</button><button class="btn2" onclick="closeM()">ביטול</button><button class="btn2" style="margin-right:auto;color:#C2410C" onclick="delC('${id}')">מחיקה</button></div>`)}
 function saveC(id){const c=C(id);['biz','name','phone','email','city','industry','website'].forEach(k=>c[k]=document.getElementById('e_'+k).value.trim());if(!c.biz){toast('צריך שם עסק');return}save();closeM();render();toast('הפרטים נשמרו')}
 function delC(id){const c=C(id);modal(`<h3>למחוק את ${esc(c.biz)}?</h3><p>יימחקו גם העסקאות, המשימות וציר הזמן שלו. אי אפשר לשחזר.</p><div class="mact"><button class="btn" style="width:auto;padding:11px 22px;background:#C2410C" onclick="S.contacts=S.contacts.filter(x=>x.id!=='${id}');S.deals=S.deals.filter(x=>x.cid!=='${id}');S.tasks=S.tasks.filter(x=>x.cid!=='${id}');S.events=S.events.filter(x=>x.cid!=='${id}');sel=null;save();closeM();go('people');toast('נמחק')">מחיקה סופית</button><button class="btn2" onclick="closeM()">ביטול</button></div>`)}
-function lossModal(d){modal(`<h3>למה ${esc(C(d.cid).biz)} לא רלוונטי?</h3><p>הסיבה נשמרת, כדי שבהמשך תראה למה עסקאות נופלות</p><div class="pills" style="margin-bottom:18px">${['מחיר','תזמון','בחר מתחרה','לא ענה','לא מתאים'].map(r=>`<button class="pill" onclick="closeM();setStage(S.deals.find(x=>x.id==='${d.id}'),5,'${r}')">${r}</button>`).join('')}</div><button class="btn2" onclick="closeM();render()">ביטול</button>`)}
+function lossOther(id){const v=(document.getElementById('lossx').value||'').trim();if(v.length<2){document.getElementById('lossx').focus();return}closeM();setStage(S.deals.find(x=>x.id===id),5,v)}
+function lossModal(d){modal(`<h3>למה ${esc(C(d.cid).biz)} לא רלוונטי?</h3><p>הסיבה נשמרת, כדי שבהמשך תראה למה עסקאות נופלות</p><div class="pills" style="margin-bottom:14px">${['מחיר','תזמון','בחר מתחרה','לא ענה','לא מתאים'].map(r=>`<button class="pill" onclick="closeM();setStage(S.deals.find(x=>x.id==='${d.id}'),5,'${r}')">${r}</button>`).join('')}</div><div class="lossw"><input class="inp" id="lossx" maxlength="200" placeholder="סיבה אחרת? כתוב אותה כאן" onkeydown="if(event.key==='Enter')lossOther('${d.id}')"><button class="btn" style="width:auto;padding:11px 20px" onclick="lossOther('${d.id}')">שמירה</button></div><button class="btn2" onclick="closeM();render()">ביטול</button>`)}
 
 function scrollMap(){const m={},cnt={};document.querySelectorAll('#main *').forEach(e=>{if(!e.scrollTop&&!e.scrollLeft)return;const k=e.id||e.className;cnt[k]=(cnt[k]||0)+1;m[k+'#'+cnt[k]]=[e.scrollTop,e.scrollLeft]});return m}
 function scrollBack(m){const cnt={};document.querySelectorAll('#main *').forEach(e=>{const k=e.id||e.className;if(!k)return;cnt[k]=(cnt[k]||0)+1;const v=m[k+'#'+cnt[k]];if(v){e.scrollTop=v[0];e.scrollLeft=v[1]}})}
