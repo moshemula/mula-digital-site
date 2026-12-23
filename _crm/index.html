@@ -455,6 +455,66 @@ tr.row:hover td{background:#FBF9FE}
 .task.done{opacity:.6}
 /* KPI tiles */
 .k{border-radius:20px}
+/* ===== chat ===== */
+.slk{display:grid;grid-template-columns:270px minmax(0,1fr);height:calc(100vh - 56px);margin:28px 28px 0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px -24px #4a1a8a40;border:1px solid var(--line)}
+.slk-l{background:linear-gradient(180deg,#2A1050,#3B1468);color:#fff;padding:16px 10px;overflow-y:auto}
+.chg{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:#ffffff99;margin:18px 10px 6px}
+.chg button{background:#ffffff1a;border:0;color:#fff;width:24px;height:24px;border-radius:8px;font-size:16px;cursor:pointer}
+.chi{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;color:#ffffffcc;font:inherit;font-size:14.5px;padding:7px 10px;border-radius:10px;cursor:pointer;text-align:right;position:relative}
+.chi>span:not(.chic):not(.av){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chi em{font-style:normal;font-size:11px;color:#ffffff80}
+.chi:hover{background:#ffffff14;color:#fff}.chi.on{background:#ffffff26;color:#fff;font-weight:700}
+.chi.un{color:#fff;font-weight:700}.chi>i{width:8px;height:8px;border-radius:50%;background:#F2522A;flex:none}
+.chic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#ffffff1a;flex:none;font-size:12px;font-weight:700}
+.chic svg{width:14px;height:14px;stroke:#fff;fill:none}.chic.bot{background:var(--g)}
+.chi .av{width:24px;height:24px;font-size:11px;border-radius:7px;flex:none}
+.chx{font-size:12.5px;color:#ffffff80;margin:4px 10px;line-height:1.6}
+.slk-m{display:flex;flex-direction:column;min-width:0;min-height:0}
+.slk-h{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.slk-h b{font-size:17px;display:flex;align-items:center;gap:7px}.slk-h b svg{width:18px;height:18px;stroke:#7A2BD4;fill:none}
+.slk-h span{color:var(--mut);font-size:13px;flex:1;min-width:160px}
+.slk-back{display:none;background:none;border:0;font-size:20px;cursor:pointer;color:var(--ink)}
+.slk-msgs{flex:1;overflow-y:auto;padding:12px 20px 8px;min-height:0}
+.dsep{text-align:center;margin:14px 0 8px;position:relative}.dsep:before{content:'';position:absolute;inset:50% 0 auto;border-top:1px solid var(--line)}
+.dsep span{position:relative;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600;color:var(--mut)}
+.msg{display:flex;gap:10px;padding:5px 8px;border-radius:12px;position:relative;margin-top:6px}
+.msg.grp{margin-top:0;padding-top:1px}
+.msg:hover{background:#FAF8FD}
+.mav{width:36px;height:36px;border-radius:11px;background:#F1E8FC;color:#5B1FA8;display:grid;place-items:center;font-weight:800;flex:none;font-size:15px}
+.msg.grp .mav{height:0;visibility:hidden}
+.mav.b{background:var(--g)}.mav.b svg{width:18px;height:18px;stroke:#fff;fill:none}
+.mb{flex:1;min-width:0}.mh{display:flex;gap:8px;align-items:baseline}.mh b{font-size:14.5px}.mh time{font-size:12px;color:var(--mut)}
+.mb p{font-size:14.5px;line-height:1.65;overflow-wrap:anywhere;margin-top:1px}
+.mb p a{color:var(--p)}.mb p.del{color:var(--mut);font-style:italic;font-size:13.5px}
+.edt{color:var(--mut);font-size:11.5px}
+.mnt{background:#F1E8FC;color:#5B1FA8;border-radius:6px;padding:0 4px;font-weight:600}
+.ctag{background:#FDECE6;color:#B5361A;border:0;border-radius:6px;padding:0 5px;font:inherit;font-weight:600;cursor:pointer}
+.msg.bot .mb p{background:#FBF9FE;border:1px solid #EFE7FA;border-radius:12px;padding:10px 12px;margin-top:4px}
+.bact{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.bact .btn2{min-height:34px;font-size:13px}
+.rxs{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.rx{border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 8px;font-size:13px;cursor:pointer}
+.rx.on{background:#F1E8FC;border-color:#7A2BD455}
+.mtools{position:absolute;top:-14px;left:12px;display:none;gap:2px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px;box-shadow:0 6px 16px -8px #0003}
+.msg:hover .mtools,.mtools:focus-within{display:flex}
+.mtools button{background:none;border:0;width:30px;height:28px;border-radius:7px;cursor:pointer;font-size:15px;display:grid;place-items:center}
+.mtools button:hover{background:var(--soft)}.mtools svg{width:15px;height:15px;stroke:var(--mut);fill:none}
+@media(hover:none){.mtools{display:flex;position:static;margin-top:4px;width:fit-content;box-shadow:none}}
+.slk-c{position:relative;display:flex;gap:8px;align-items:flex-end;margin:6px 16px 16px;border:1.5px solid var(--line);border-radius:16px;padding:8px 8px 8px 8px;background:#fff}
+.slk-c:focus-within{border-color:#7A2BD466;box-shadow:0 0 0 4px #7A2BD412}
+.slk-c textarea{flex:1;border:0;outline:0;resize:none;font:inherit;font-size:15px;line-height:1.5;padding:6px 8px;max-height:160px;background:none}
+.slk-send{width:40px;height:40px;border-radius:12px;border:0;background:var(--g);cursor:pointer;display:grid;place-items:center;flex:none}
+.slk-send svg{width:18px;height:18px;stroke:#fff;fill:none}
+.sugg{display:none;position:absolute;bottom:calc(100% + 6px);right:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px -14px #0004;padding:4px;min-width:220px;z-index:5}
+.sugg.on{display:block}.sugg button{display:block;width:100%;text-align:right;background:none;border:0;font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.sugg button:hover,.sugg button:first-child{background:#F6F1FC}
+.bhelp{background:linear-gradient(135deg,#7A2BD40d,#F2522A0d);border:1px solid #EFE7FA;border-radius:16px;padding:16px 18px;margin:8px 0 14px}
+.bhelp b{display:flex;align-items:center;gap:7px;font-size:15px}.bhelp b svg{width:17px;height:17px;stroke:#7A2BD4;fill:none}
+.bhelp p{font-size:14px;color:var(--mut);margin:4px 0 8px}.bhelp ul{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:1.9}
+.bhelp.sm{padding:10px 14px}.bhelp.sm ul{display:none}.bhelp.sm p{display:none}
+@media(max-width:860px){
+ .slk{margin:0;border-radius:0;height:calc(100vh - 64px - 70px);grid-template-columns:1fr;border:0}
+ .slk-m{display:none}.slk.open .slk-l{display:none}.slk.open .slk-m{display:flex}.slk-back{display:block}
+ .slk-h{padding:10px 12px}.slk-msgs{padding:8px 10px}.slk-c{margin:6px 8px 8px}
+}
 </style>
 </head>
 <body>
@@ -483,6 +543,10 @@ const ICON={
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
  tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+ hash:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',
+ send:'<path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l5-5"/>',
  log:'<path d="M7 3h10l3 3v15H4V3z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
  desk:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
@@ -567,7 +631,7 @@ function intakeInfo(){const u=location.origin+location.pathname.replace(/[^/]*$/
 async function boot(){
  if(!LIVE){try{S=JSON.parse(localStorage.getItem('mula-crm-demo'))}catch(e){}if(!S||!S.contacts)S=seed();fromHash();render();return}
  let st;try{st=await api('status')}catch(e){return}
- GID=st.google||null;setTimeout(loadSess,800);setInterval(loadSess,120000);if(GID&&!(window.google&&google.accounts)){const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;document.head.appendChild(sc)}
+ GID=st.google||null;setTimeout(loadSess,800);setInterval(loadSess,120000);setTimeout(chatMeta,1200);setInterval(()=>{if(view!=='chat')chatMeta()},30000);if(GID&&!(window.google&&google.accounts)){const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;document.head.appendChild(sc)}
  if(st.setup)return setupView();
  if(!st.logged)return loginView();
  try{await loadLive()}catch(e){return}
@@ -589,17 +653,17 @@ async function saveName(){const v=document.getElementById('nmv').value.trim();if
 const AVC=[['#EFE6FA','#6A23C0'],['#FCE7F1','#B0216A'],['#FFEDE3','#C2410C'],['#E6F0FF','#1D4ED8'],['#E6F6EC','#15803D'],['#FFF6DB','#A16207']];
 function avc(t){let h=0;for(const ch of String(t||''))h=(h*31+ch.charCodeAt(0))>>>0;const [b,f]=AVC[h%AVC.length];return`background:${b};color:${f}`}
 function nav(){
- const items=[['home','היום שלי'],['board','לוח מכירות'],['leads','לידים',newLeads().length?newLeads().length+' חדשים':''],['people','אנשי קשר'],['tasks','משימות',openT().length||'']];
+ const items=[['home','היום שלי'],['board','לוח מכירות'],['leads','לידים',newLeads().length?newLeads().length+' חדשים':''],['people','אנשי קשר'],['tasks','משימות',openT().length||'']].concat(LIVE?[['chat',"צ'אט",chatUnread()||'']]:[]);
  
  document.getElementById('side').innerHTML=`<a class="lg" href="./" aria-label="מולה דיגיטל, מסך הבית"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="132" height="60"><span>מערכת ניהול</span></a><div class="grp">עבודה יומית</div>`+
-  items.map(([k,t,b])=>`<button class="nv ${view===k?'on':''}" onclick="go('${k}')">${svg({home:'home',board:'board',leads:'leads',people:'people',tasks:'tasks'}[k])}${t}${b?`<em>${b}</em>`:''}</button>`).join('')+
+  items.map(([k,t,b])=>`<button class="nv ${view===k?'on':''}" onclick="go('${k}')">${svg({home:'home',board:'board',leads:'leads',people:'people',tasks:'tasks',chat:'chat'}[k])}${t}${b?`<em>${b}</em>`:''}</button>`).join('')+
   `<div class="grp">בדרך אליך</div>`+[['inbox','תיבת הודעות'],['cal','יומן']].map(([i,t])=>`<div class="nv soon">${svg(i)}${t}<em>בקרוב</em></div>`).join('')+
   `<div class="grp">ניהול</div><button class="nv ${view==='ceo'?'on':''}" onclick="go('ceo')">${svg('chart')}לוח בקרה למנכ"ל</button>`+(LIVE&&ME.role!=='member'?`<button class="nv ${view==='log'?'on':''}" onclick="go('log')">${svg('log')}יומן פעילות</button>`:'')+
   (LIVE?`<div class="grp">כסף ומכירות</div><a class="nv" href="hatzaot.html">${svg('quote')}הצעות מחיר</a><a class="nv" href="kesef.html">${svg('cash')}חדר בקרה כספי</a><div style="margin-top:auto"></div>`:`<button class="nv" style="margin-top:auto;font-size:13px;color:var(--mut)" onclick="try{localStorage.removeItem('mula-crm-demo')}catch(e){};S=seed();go('home');toast('נתוני הדוגמה אופסו')">איפוס נתוני הדוגמה</button>`)+(LIVE?`<button class="onl" onclick="sessModal()" aria-label="מי מחובר עכשיו"><i></i><span>${SESS?`מחוברים עכשיו: ${SESS.length===1?'מכשיר אחד':SESS.length+' מכשירים'}`:'מי מחובר עכשיו'}</span><small>ניהול</small></button>`:'')+`<button class="me" onclick="${LIVE?'setMenu()':''}" aria-label="הגדרות וחשבון"><span>${esc((ME.name||'משה מולה')[0])}</span><div>${esc(ME.name||'משה מולה')}<small>${ME.role==='member'?'משתמש':'מנהל'} · הגדרות</small></div>${svg('gear')}</button>`;
  document.getElementById('bnav').innerHTML=items.map(([k,t,b])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${svg(k)}${t}${b?`<em>${String(b).split(' ')[0]}</em>`:''}</button>`).join('')+(LIVE?`<button onclick="location.href='hatzaot.html'">${svg('quote')}הצעות</button><button onclick="location.href='kesef.html'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></svg>כספים</button>`:'');
 }
 function go(v,id){view=v;if(id!==undefined)sel=id;try{const h=v==='people'&&sel?sel:(v==='home'?'':v);if(location.hash.slice(1)!==h)history.replaceState(null,'',h?'#'+h:location.pathname)}catch(e){}render();window.scrollTo(0,0)}
-function fromHash(){const h=location.hash.slice(1);if(['board','leads','people','tasks','ceo','log'].includes(h))view=h;else if(h&&S.contacts.some(c=>c.id===h)){view='people';sel=h}}
+function fromHash(){const h=location.hash.slice(1);if(['board','leads','people','tasks','ceo','log','chat'].includes(h))view=h;else if(h&&S.contacts.some(c=>c.id===h)){view='people';sel=h}}
 addEventListener('hashchange',()=>{fromHash();render()})
 function hero(title,sub,slim){if(slim)return`<section class="hero slim"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="srow"><div><h1>${title}</h1><p>${sub}</p></div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div></div></section>`;return`<section class="hero"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div><h1>${title}</h1><p>${sub}</p></section>`}
 
@@ -718,6 +782,7 @@ function detail(c){if(!c.id)return'';const d=S.deals.filter(x=>x.cid===c.id).sor
    ${em?`<button class="act" onclick="mailMenu('${c.id}')">${svg('mail')}<span>מייל</span></button>`:''}
    ${LIVE?`<a class="act" href="hatzaot.html#new=${c.id}">${svg('quote')}<span>הצעת מחיר</span></a>`:''}
    <button class="act" onclick="addTask('${c.id}')">${svg('check')}<span>משימה</span></button>
+   ${LIVE?`<button class="act" onclick="chOpen('c:${c.id}')">${svg('chat')}<span>שיחה פנימית</span></button>`:''}
   </div>
  </header>
  <div class="cvg">
@@ -783,6 +848,86 @@ function mailMenu(id){const c=C(id),e=(c.email||'').trim();const who=e?e:'"'+(c.
  ${e?row('mailto:'+encodeURIComponent(e),'מייל חדש אליו','נפתח בתוכנת המייל שלך','out'):''}</div>`)}
 
 
+
+// ================= internal chat, like a small Slack =================
+// Channels, direct messages, a thread per client, and "העוזר": write in plain Hebrew and it updates the cards.
+let CM=null,CH=localStorage.getItem('mula-ch')||'bot',CMSG={},CSEEN={},CSINCE={},chatT=null,chatMetaT=null,UNDO=null;
+try{CSEEN=JSON.parse(localStorage.getItem('mula-seen')||'{}')}catch(e){}
+const chName=ch=>ch==='bot'?'העוזר':ch.startsWith('g:')?'# '+((CM&&CM.channels.find(x=>'g:'+x.id===ch)||{}).name||''):ch.startsWith('c:')?((C(ch.slice(2))||{}).biz||'לקוח'):ch.startsWith('dm:')?((CM&&CM.users.find(u=>!u.me&&ch.includes(u.id))||{}).name||'הודעה ישירה'):'';
+const dmCh=u=>{const p=[CM.me,u].sort();return'dm:'+p[0]+':'+p[1]};
+function chatUnread(){if(!CM)return 0;let n=0;for(const[k,v]of Object.entries(CM.last||{}))if(k!=='bot'&&v.last>(CSEEN[k]||0))n++;return n}
+async function chatMeta(){if(!LIVE)return;try{CM=await api('chat_meta');if(view!=='chat')nav();else drawChList()}catch(e){}}
+async function chatPull(ch,full){const L=CMSG[ch]||(CMSG[ch]=[]);const after=full?0:(L.length?L[L.length-1].id:0);try{const r=await api('chat_list&ch='+encodeURIComponent(ch)+'&after='+after+'&since='+encodeURIComponent(CSINCE[ch]||'9999'));CSINCE[ch]=r.now;let ch2=false;for(const m of r.rows){const i=L.findIndex(x=>x.id===m.id);if(i>=0)L[i]=m;else L.push(m);ch2=true}L.sort((a,b)=>a.id-b.id);if(ch2||full)return true}catch(e){}return false}
+function markSeen(ch){const L=CMSG[ch]||[];if(L.length){CSEEN[ch]=L[L.length-1].id;try{localStorage.setItem('mula-seen',JSON.stringify(CSEEN))}catch(e){}}}
+function chatV(){if(!CM)chatMeta();return`<div class="slk"><aside class="slk-l" id="chl">${chList()}</aside><section class="slk-m"><header class="slk-h" id="chh">${chHead()}</header><div class="slk-msgs" id="chm" role="log" aria-live="polite"></div><div class="slk-c"><div class="sugg" id="sugg"></div><textarea id="cin" rows="1" placeholder="${CH==='bot'?'למשל: דיברתי עם אתי דנה, אחזור אליה מחר בבוקר':(CH.startsWith('g:')?'הודעה לערוץ '+esc(chName(CH).slice(2)):'הודעה ל'+esc(chName(CH)))+' · @ לתיוג חבר צוות · # לתיוג לקוח'}" onkeydown="chKey(event)" oninput="chInput(this)"></textarea><button class="slk-send" onclick="chSend()" aria-label="שליחה">${svg('send')}</button></div></section></div>`}
+function chList(){if(!CM)return'<div class="empty sm">טוען...</div>';const it=(ch,ic,label,extra='')=>{const l=(CM.last||{})[ch];const un=ch!=='bot'&&l&&l.last>(CSEEN[ch]||0);return`<button class="chi ${CH===ch?'on':''} ${un?'un':''}" onclick="chOpen('${ch}')">${ic}<span>${esc(label)}</span>${extra}${un?'<i></i>':''}</button>`};
+ const others=CM.users.filter(u=>!u.me);const cl=Object.keys(CM.last||{}).filter(k=>k.startsWith('c:')&&C(k.slice(2))).sort((a,b)=>CM.last[b].last-CM.last[a].last);
+ return it('bot',`<span class="chic bot">${svg('spark')}</span>`,'העוזר','<em>מעדכן כרטיסים</em>')+
+ `<div class="chg">ערוצים<button onclick="chNew()" aria-label="ערוץ חדש">+</button></div>`+CM.channels.map(c=>it('g:'+c.id,`<span class="chic">${svg('hash')}</span>`,c.name)).join('')+
+ `<div class="chg">הודעות ישירות</div>`+(others.length?others.map(u=>it(dmCh(u.id),`<span class="chic av2">${esc(u.name[0]||'?')}</span>`,u.name)).join(''):'<p class="chx">כשתצרף משתמשים נוספים למערכת, הם יופיעו כאן.</p>')+
+ (cl.length?`<div class="chg">שיחות על לקוחות</div>`+cl.map(k=>it(k,avHTML(C(k.slice(2))),C(k.slice(2)).biz)).join(''):'')}
+function chHead(){const isC=CH.startsWith('c:');return`<button class="slk-back" onclick="document.querySelector('.slk').classList.remove('open')" aria-label="חזרה לערוצים">→</button><b>${CH==='bot'?svg('spark'):''}${esc(chName(CH))}</b><span>${CH==='bot'?'כותבים כמו למזכירה, והעוזר מעדכן את הכרטיס, פותח משימות ומכניס ליומן':CH.startsWith('g:')?'ערוץ צוות':isC?'שיחה פנימית על הלקוח':'הודעה ישירה'}</span>${isC?`<button class="btn2" onclick="go('people','${CH.slice(2)}')">פתיחת הכרטיס</button>`:''}`}
+function drawChList(){const e=document.getElementById('chl');if(e)e.innerHTML=chList();const h=document.getElementById('chh');if(h)h.innerHTML=chHead()}
+function linkify(t){let h=esc(t);h=h.replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');h=h.replace(/@([\u0590-\u05FFA-Za-z][\u0590-\u05FFA-Za-z0-9'"״]*(?: [\u0590-\u05FFA-Za-z][\u0590-\u05FFA-Za-z'"״]*)?)/g,'<span class="mnt">@$1</span>');h=h.replace(/\[\[c:([A-Za-z0-9-]+)\|([^\]]+)\]\]/g,'<button class="ctag" onclick="go(\'people\',\'$1\')">#$2</button>');return h.replace(/\n/g,'<br>')}
+function drawMsgs(keep){const box=document.getElementById('chm');if(!box)return;const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;const L=CMSG[CH]||[];
+ if(!L.length){box.innerHTML=CH==='bot'?botHelp():`<div class="empty">אין עדיין הודעות ב${esc(chName(CH))}. כתבו את הראשונה.</div>`;return}
+ let lastDay='',lastWho='',lastAt=0;box.innerHTML=(CH==='bot'?botHelp(1):'')+L.map(m=>{const d=new Date(m.at);const day=d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});let h='';if(day!==lastDay){h+=`<div class="dsep"><span>${day}</span></div>`;lastDay=day;lastWho=''}
+  const grp=lastWho===m.who&&d-lastAt<5*60e3;lastWho=m.who;lastAt=d;const bot=m.kind==='bot';
+  if(m.kind==='deleted')return h+`<div class="msg ${grp?'grp':''}"><div class="mb"><p class="del">ההודעה נמחקה</p></div></div>`;
+  const rx=Object.entries(m.reacts||{});
+  return h+`<div class="msg ${grp?'grp':''} ${bot?'bot':''}" data-id="${m.id}">${grp?'<span class="mav"></span>':`<span class="mav ${bot?'b':''}">${bot?svg('spark'):esc((m.who||'?')[0])}</span>`}<div class="mb">${grp?'':`<div class="mh"><b>${esc(m.who||'')}</b><time>${d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}</time></div>`}<p>${linkify(m.text)}${m.edited?' <small class="edt">(נערך)</small>':''}</p>${bot&&m.cid&&C(m.cid)?`<div class="bact"><button class="btn2" onclick="go('people','${m.cid}')">פתיחת הכרטיס של ${esc(C(m.cid).biz)}</button>${UNDO&&UNDO.mid===m.id?`<button class="btn2" onclick="botUndo()">ביטול העדכון</button>`:''}</div>`:''}${rx.length?`<div class="rxs">${rx.map(([e,u])=>`<button class="rx ${u.includes(ME.name||'')?'on':''}" title="${esc(u.join(', '))}" onclick="chReact(${m.id},'${e}')">${e} ${u.length}</button>`).join('')}</div>`:''}</div>
+  ${m.kind==='deleted'?'':`<div class="mtools">${['👍','❤️','✅','😂'].map(e=>`<button onclick="chReact(${m.id},'${e}')" aria-label="תגובה ${e}">${e}</button>`).join('')}${m.mine?`<button onclick="chEdit(${m.id})" aria-label="עריכה">${svg('edit')}</button><button onclick="chDel(${m.id})" aria-label="מחיקה">${svg('trash')}</button>`:''}</div>`}</div>`}).join('');
+ if(atBottom||!keep)box.scrollTop=box.scrollHeight}
+async function chOpen(ch){CH=ch;try{localStorage.setItem('mula-ch',ch)}catch(e){};if(view!=='chat'){go('chat');return}document.querySelector('.slk')?.classList.add('open');drawChList();const ci=document.getElementById('cin');if(ci){ci.placeholder=ch==='bot'?'למשל: דיברתי עם אתי דנה, אחזור אליה מחר בבוקר':(ch.startsWith('g:')?'הודעה לערוץ '+chName(ch).slice(2):'הודעה ל'+chName(ch))+' · @ לתיוג חבר צוות · # לתיוג לקוח'}drawMsgs();await chatPull(ch,!CMSG[ch]);drawMsgs();markSeen(ch);nav();drawChList();ci&&ci.focus()}
+function chatAfter(){drawMsgs();clearInterval(chatT);chatT=setInterval(async()=>{if(view!=='chat'){clearInterval(chatT);return}if(await chatPull(CH)){drawMsgs(1);markSeen(CH)}},4000);chatPull(CH,!CMSG[CH]).then(()=>{drawMsgs();markSeen(CH);drawChList()});if(innerWidth<=860&&localStorage.getItem('mula-ch'))document.querySelector('.slk')?.classList.add('open')}
+function chKey(e){const sg=document.getElementById('sugg');if(sg&&sg.classList.contains('on')&&(e.key==='Enter'||e.key==='Tab')){e.preventDefault();sg.querySelector('button')?.click();return}if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();chSend()}}
+function chInput(t){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,160)+'px';const v=t.value.slice(0,t.selectionStart);const m=v.match(/([@#])([^\s@#]{0,20})$/);const sg=document.getElementById('sugg');if(!m){sg.classList.remove('on');return}
+ const q=m[2];const L=m[1]==='@'?(CM?CM.users:[]).filter(u=>u.name.includes(q)).slice(0,6).map(u=>[u.name,'@'+u.name+' ']):S.contacts.filter(c=>c.biz.includes(q)||(c.name||'').includes(q)).slice(0,6).map(c=>[c.biz,`[[c:${c.id}|${c.biz}]] `]);
+ if(!L.length){sg.classList.remove('on');return}sg.innerHTML=L.map(([l,ins],i)=>`<button onmousedown="event.preventDefault();chIns(${JSON.stringify(m[0]).replace(/"/g,'&quot;')},${JSON.stringify(ins).replace(/"/g,'&quot;')})">${m[1]==='@'?'@':'#'}${esc(l)}</button>`).join('');sg.classList.add('on')}
+function chIns(tok,ins){const t=document.getElementById('cin');const pos=t.selectionStart;const before=t.value.slice(0,pos).replace(new RegExp(tok.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$'),ins);t.value=before+t.value.slice(pos);t.focus();t.selectionStart=t.selectionEnd=before.length;document.getElementById('sugg').classList.remove('on')}
+async function chSend(){const t=document.getElementById('cin');const v=t.value.trim();if(!v)return;t.value='';t.style.height='auto';const ch=CH;
+ let reply=null;if(ch==='bot')reply=botRun(v); // runs inside the click, so the Google calendar window may open
+ const tmp={id:1e12,who:ME.name||'אני',at:new Date().toISOString(),kind:'msg',text:v,mine:true,reacts:{}};(CMSG[ch]=CMSG[ch]||[]).push(tmp);drawMsgs();
+ try{await api('chat_send',{ch,text:v});if(reply){const r=await api('chat_send',{ch,text:reply.text,kind:'bot',cid:reply.cid||''});if(UNDO&&UNDO.pending){UNDO.mid=r.id;UNDO.pending=false}}CMSG[ch]=CMSG[ch].filter(x=>x!==tmp);await chatPull(ch);drawMsgs();markSeen(ch);chatMeta()}catch(e){toast('ההודעה לא נשלחה')}}
+async function chReact(id,e){try{await api('chat_react',{id,e});await chatPull(CH);drawMsgs(1)}catch(x){}}
+function chEdit(id){const m=(CMSG[CH]||[]).find(x=>x.id===id);modal(`<h3>עריכת הודעה</h3><textarea class="inp" id="cedt" rows="4" style="width:100%">${esc(m.text)}</textarea><div class="mact"><button class="btn" style="width:auto;padding:11px 22px" onclick="chEditSave(${id})">שמירה</button><button class="btn2" onclick="closeM()">ביטול</button></div>`)}
+async function chEditSave(id){const v=document.getElementById('cedt').value.trim();if(!v)return;try{await api('chat_edit',{id,text:v});closeM();await chatPull(CH);drawMsgs(1)}catch(e){toast('העריכה לא נשמרה')}}
+async function chDel(id){try{await api('chat_del',{id});await chatPull(CH);drawMsgs(1);toast('ההודעה נמחקה')}catch(e){toast('המחיקה לא הצליחה')}}
+function chNew(){modal(`<h3>ערוץ חדש</h3><p>למשל: קמפיינים, אתרים בבנייה, רעיונות.</p><input class="inp" id="chn" placeholder="שם הערוץ" style="width:100%" onkeydown="if(event.key==='Enter')chNewSave()"><div class="mact"><button class="btn" style="width:auto;padding:11px 22px" onclick="chNewSave()">פתיחה</button><button class="btn2" onclick="closeM()">ביטול</button></div>`);setTimeout(()=>document.getElementById('chn')?.focus(),50)}
+async function chNewSave(){const n=document.getElementById('chn').value.trim();if(n.length<2)return;try{const r=await api('chat_newch',{name:n});closeM();await chatMeta();chOpen('g:'+r.id)}catch(e){toast('לא הצלחתי לפתוח ערוץ')}}
+// ---------- the assistant: plain Hebrew in, card updates out ----------
+function botHelp(small){return`<div class="bhelp ${small?'sm':''}"><b>${svg('spark')}מה אני יודע לעשות</b><p>כתבו לי כמו למזכירה, ואני מעדכן את הכרטיס בעצמי:</p><ul><li>"דיברתי עם אתי דנה, אחזור אליה מחר בבוקר": רישום בציר הזמן, ומשימה עם תזכורת ביומן</li><li>"שלחתי הצעה לאופני יבנה, 4,500 ₪ לחודש": שלב "הצעה נשלחה" והסכום</li><li>"סגרנו עם רן אשכנזי": העסקה עוברת ל"נסגר"</li><li>"הטלפון של יהב שלום 052-1234567": שומר את הטלפון בכרטיס</li><li>"ליד חדש: דני כהן, מסעדה ברחובות, 050-1234567": פותח ליד חדש</li><li>"תזכיר לי ביום חמישי בשעה 10 לשלוח חשבונית": משימה בלי לקוח</li></ul></div>`}
+const nrm=x=>String(x||'').replace(/[״"'׳]/g,'').replace(/בע.?מ/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+function botFind(t){const T=' '+nrm(t)+' ';const sc=[];for(const c of S.contacts){let s=0;const b=nrm(c.biz),n=nrm(c.name);if(b.length>=3&&T.includes(b))s=100+b.length;else if(n.length>=3&&T.includes(n))s=90+n.length;else{const w=b.split(' ').filter(x=>x.length>=3&&!['סוכנות','ביטוח','משרד','מרכז','חברת','בעמ'].includes(x));const hit=w.filter(x=>T.includes(' '+x+' ')||T.includes(' ל'+x+' ')||T.includes(' ב'+x+' ')||T.includes(' מ'+x+' ')||T.includes(' ו'+x+' ')||T.includes(' ש'+x+' ')||T.includes(' ה'+x+' '));if(hit.length)s=40+hit.join('').length+(hit.length===w.length?20:0);const nf=(n.split(' ')[0]||'');if(nf.length>=3&&(T.includes(' '+nf+' ')||T.includes(' ל'+nf+' ')||T.includes(' עם '+nf)))s=Math.max(s,35+nf.length)}if(s)sc.push([s,c])}sc.sort((a,b)=>b[0]-a[0]);if(!sc.length)return{none:1};if(sc.length>1&&sc[1][0]>=sc[0][0]-3)return{many:sc.slice(0,4).map(x=>x[1])};return{c:sc[0][1]}}
+function botRun(t,forceCid){const out=[];let cid='';UNDO=null;
+ const tag=t.match(/\[\[c:([A-Za-z0-9-]+)\|/);const plain=t.replace(/\[\[c:[A-Za-z0-9-]+\|([^\]]+)\]\]/g,'$1');
+ const phone=(plain.match(/(?:\+972|0)\d{1,2}[- ]?\d{3}[- ]?\d{4}/)||[''])[0];const email=(plain.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[''])[0];
+ const snap={contacts:JSON.stringify(S.contacts),deals:JSON.stringify(S.deals),tasks:JSON.stringify(S.tasks),events:JSON.stringify(S.events)};
+ // a new lead
+ const nl=plain.match(/^\s*(?:ליד חדש|לקוח חדש)\s*[:,-]?\s*(.+)$/);
+ let c=null;
+ const dupP=phone&&S.contacts.find(x=>String(x.phone||'').replace(/\D/g,'').slice(-9)===phone.replace(/\D/g,'').slice(-9));
+ if(nl&&dupP){return{text:'כבר יש כרטיס עם הטלפון הזה: '+`[[c:${dupP.id}|${dupP.biz}]]`+'. לא פתחתי כפילות.',cid:dupP.id}}
+ if(nl){const parts=nl[1].split(/[,،]/).map(x=>x.trim()).filter(Boolean);const nm=parts[0]||'ליד חדש';const rest=parts.slice(1).filter(x=>x!==phone&&x!==email&&!/^\d[\d -]+$/.test(x));c={id:uid(),biz:nm,name:nm,phone:phone||'',email:email||'',city:'',industry:rest[0]||'',source:'',type:'ליד',website:'',notes:plain,refCid:'',refName:'',refReward:'',refStatus:''};S.contacts.push(c);S.deals.push({id:uid(),cid:c.id,stage:0,service:rest[0]||'',value:0,oneTime:0,monthly:0,next:'ליצור קשר',nextDate:iso(TODAY),created:Date.now(),details:plain,link:'',statusNote:''});out.push('פתחתי ליד חדש: '+nm+(phone?' · '+phone:''))}
+ else{const f=forceCid?{c:C(forceCid)}:tag?{c:C(tag[1])}:botFind(plain);
+  if(f.many){return{text:'למי התכוונת? יש כמה התאמות: '+f.many.map(x=>`[[c:${x.id}|${x.biz}]]`).join(' · ')+'\nכתוב שוב עם השם המלא, או תייג עם #.'}}
+  c=f.c||null}
+ const w=parseWhen(plain);
+ if(!c){if(w){const tt={id:uid(),title:cleanT(plain),date:w.date,time:w.time,cid:'',note:plain,done:false,gcal:''};S.tasks.push(tt);save();if(LIVE&&GID)gcalAdd(tt,10);UNDO={snap,pending:true};return{text:'פתחתי משימה: '+tt.title+' · '+heDate(tt.date)+' בשעה '+tt.time+(LIVE&&GID?' · מוסיף ליומן גוגל':'')}}
+  return{text:'לא מצאתי לקוח בהודעה. כתוב את שם העסק או איש הקשר, או תייג אותו עם #. לליד חדש כתוב: "ליד חדש: שם, עיסוק, טלפון".'}}
+ cid=c.id;const d=S.deals.filter(x=>x.cid===c.id).sort((a,b)=>b.created-a.created)[0];
+ if(!nl)S.events.push({id:uid(),cid:c.id,text:plain,ts:Date.now()}),out.push('רשמתי בציר הזמן');
+ if(phone&&!nl&&String(c.phone||'').replace(/\D/g,'')!==phone.replace(/\D/g,'')){out.push(c.phone?'עדכנתי טלפון ל־'+phone+' (היה '+c.phone+')':'שמרתי טלפון '+phone);c.phone=phone}
+ if(email&&!nl&&c.email!==email){out.push('שמרתי מייל '+email);c.email=email}
+ if(d){const st=[[/לא רלוונטי|לא מעוניין|ירד מהפרק|ויתר/,5],[/סגרנו|נסגר|חתם|סגר איתי|אישר את ההצעה|שילם/,4],[/שלחתי (לו |לה )?(את )?(ה)?הצעה|הצעת מחיר נשלחה|שלחתי הצעת/,3],[/קבענו פגישה|נפגשנו|פגישה ב|אבחון/,2],[/דיברתי|שוחחתי|דיברנו|שוחחנו|התקשרתי|חזרתי אליו|חזרתי אליה/,1]];
+  for(const[re,i]of st){if(re.test(plain)){if((i>d.stage&&d.stage<4)||i===5&&d.stage!==5){const old=d.stage;d.stage=i;if(i===4)c.type='לקוח פעיל';if(i===5)d.loss=d.loss||'';S.events.push({id:uid(),cid:c.id,text:`עבר משלב "${STAGES[old]}" לשלב "${STAGES[i]}"`,ts:Date.now()});out.push('העברתי לשלב "'+STAGES[i]+'"')}break}}
+  const mm=plain.match(/(\d[\d,.]*)\s*(?:אלף\s*)?(?:₪|ש"ח|שח|שקל|ש״ח)\s*(לחודש|בחודש|חודשי)?/);if(mm){let n=+mm[1].replace(/,/g,'');if(/אלף/.test(mm[0]))n*=1000;if(n>0){if(mm[2]){d.monthly=n;out.push('ריטיינר '+n.toLocaleString('he-IL')+' ₪ לחודש')}else{d.oneTime=n;out.push('סכום חד־פעמי '+n.toLocaleString('he-IL')+' ₪')}}}
+ }
+ if(w){const tt={id:uid(),title:'לחזור ל'+(c.name||c.biz),date:w.date,time:w.time,cid:c.id,note:plain,done:false,gcal:''};S.tasks.push(tt);if(d&&d.stage<4){d.next=tt.title;d.nextDate=tt.date}out.push('פתחתי משימה ל'+heDate(tt.date)+' בשעה '+tt.time+(LIVE&&GID?' עם תזכורת ביומן גוגל':''));save();if(LIVE&&GID)gcalAdd(tt,10)}else save();
+ UNDO={snap,pending:true};
+ return{text:(nl?'':'עדכנתי את הכרטיס של '+`[[c:${c.id}|${c.biz}]]`+':\n')+out.map(x=>'• '+x).join('\n'),cid}}
+function cleanT(t){let x=t.replace(/^(תזכיר לי|תזכורת|להזכיר לי|תזכירי לי)\s*[:,-]?\s*/,'').replace(/(?:ב?יום\s+)?(ראשון|שני|שלישי|רביעי|חמישי|שישי)(?=\s|$)/,'').replace(/(?:בשעה|ב-?|ב־)\s*\d{1,2}(?::\d{2})?/,'').replace(/מחרתיים|מחר|היום|בבוקר|בצהריים|אחר הצהריים|אחה"צ|בערב|בעוד\s+\S+\s*(ימים|יום)?/g,'').replace(/\s{2,}/g,' ').replace(/^\s*[,.-]\s*|\s*[,.-]\s*$/g,'').trim();return(x||t).slice(0,120)}
+function botUndo(){if(!UNDO)return;for(const k of ['contacts','deals','tasks','events'])S[k]=JSON.parse(UNDO.snap[k]);UNDO=null;save();drawMsgs(1);toast('העדכון בוטל. אם נפתח אירוע ביומן גוגל, צריך למחוק אותו שם')}
 // ---------- merging two cards of the same client ----------
 function normB(x){return String(x||'').replace(/בע"?מ|בע״מ|[^\u0590-\u05FFa-z0-9]/gi,'').toLowerCase()}
 function dupsOf(c){const n=normB(c.biz),d=String(c.phone||'').replace(/\D/g,'').slice(-9),e=(c.email||'').toLowerCase();return S.contacts.filter(x=>x.id!==c.id&&((d.length>=9&&String(x.phone||'').replace(/\D/g,'').slice(-9)===d)||(e&&(x.email||'').toLowerCase()===e)||(n.length>=4&&(normB(x.biz).startsWith(n)||n.startsWith(normB(x.biz))&&normB(x.biz).length>=4))))}
@@ -875,7 +1020,7 @@ function scrollBack(m){const cnt={};document.querySelectorAll('#main *').forEach
 function render(){const y=scrollY,sm=scrollMap(),ae=document.activeElement,aid=ae&&ae.id&&ae.closest&&ae.closest('#main')?ae.id:'';let ss=null;try{ss=[ae.selectionStart,ae.selectionEnd]}catch(e){}
  render0();scrollBack(sm);scrollTo({top:y,behavior:'instant'});
  if(aid){const f=document.getElementById(aid);if(f&&f!==document.activeElement){f.focus({preventScroll:true});try{if(ss&&ss[0]!=null)f.setSelectionRange(ss[0],ss[1])}catch(e){}}}}
-function render0(){nav();const m=document.getElementById('main');m.innerHTML={home,board:boardV,leads:leadsV,people:peopleV,tasks:tasksV,ceo:ceoV,log:logV}[view]();if(view==='people'){drawPeople();const b=document.getElementById('backb');if(b&&innerWidth<=860)b.style.display='inline-block'}}
+function render0(){nav();const m=document.getElementById('main');m.innerHTML={home,board:boardV,leads:leadsV,people:peopleV,tasks:tasksV,ceo:ceoV,log:logV,chat:chatV}[view]();if(view==='chat')chatAfter();if(view==='people'){drawPeople();const b=document.getElementById('backb');if(b&&innerWidth<=860)b.style.display='inline-block'}}
 boot();
 </script>
 </body>

@@ -42,6 +42,9 @@ function db(): PDO {
   CREATE TABLE IF NOT EXISTS sessions_log (sk TEXT PRIMARY KEY, user_id TEXT NOT NULL, ip TEXT DEFAULT '', ua TEXT DEFAULT '', method TEXT DEFAULT '', created_at TEXT NOT NULL, last_seen TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0);
   CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id TEXT, user_id TEXT, who TEXT DEFAULT '', at TEXT NOT NULL, ip TEXT DEFAULT '', ua TEXT DEFAULT '', kind TEXT NOT NULL, title TEXT NOT NULL, target TEXT DEFAULT '', detail TEXT DEFAULT '');
   CREATE INDEX IF NOT EXISTS ix_a_ws ON audit(workspace_id, at);
+  CREATE TABLE IF NOT EXISTS chat (id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id TEXT NOT NULL, ch TEXT NOT NULL, user_id TEXT, who TEXT DEFAULT '', at TEXT NOT NULL, kind TEXT DEFAULT 'msg', text TEXT NOT NULL, cid TEXT DEFAULT '', edited INTEGER DEFAULT 0, edited_at TEXT, reacts TEXT DEFAULT '');
+  CREATE TABLE IF NOT EXISTS chat_channels (id TEXT NOT NULL, workspace_id TEXT NOT NULL, name TEXT NOT NULL, created_by TEXT, created_at TEXT NOT NULL, PRIMARY KEY (workspace_id, id));
+  CREATE INDEX IF NOT EXISTS ix_chat ON chat(workspace_id, ch, id);
   CREATE TABLE IF NOT EXISTS catalog (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, type TEXT NOT NULL DEFAULT 'item', name TEXT NOT NULL, descr TEXT DEFAULT '', price INTEGER DEFAULT 0, kind TEXT DEFAULT 'once', items TEXT DEFAULT '[]', sort INTEGER DEFAULT 0, created_at TEXT NOT NULL);
   SQL);
   foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN website TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN notes TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_cid TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_name TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_reward TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_status TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN status_note TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0", "ALTER TABLE tasks ADD COLUMN gcal TEXT DEFAULT ''"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
@@ -345,6 +348,61 @@ function audit_change(string $t, ?array $old, ?array $new, string $id): void {
   if (!$ch) return;
   $kind = ($t === 'deals' && isset($new['stage']) && (string)$old['stage'] !== (string)$new['stage']) ? 'stage' : 'edit';
   log_me($kind, 'עדכן ' . $noun, $target, implode("\n", $ch));
+}
+// ---------- internal chat, like a small Slack: channels, direct messages, a channel per client, and a private assistant ----------
+// ch values: 'g:<id>' a channel · 'dm:<uid>:<uid>' direct messages · 'c:<contact id>' a client's thread · 'bot' the user's own assistant
+function chat_ch(string $ch): string {
+  global $me;
+  if ($ch === 'bot') return 'bot:' . $me['uid'];
+  if (preg_match('/^g:[a-z0-9-]{1,40}$/', $ch) || preg_match('/^c:[A-Za-z0-9-]{6,64}$/', $ch)) return $ch;
+  if (preg_match('/^dm:([A-Za-z0-9-]+):([A-Za-z0-9-]+)$/', $ch, $m) && in_array($me['uid'], [$m[1], $m[2]], true)) { $p = [$m[1], $m[2]]; sort($p); return 'dm:' . $p[0] . ':' . $p[1]; }
+  out(['error' => 'channel'], 400);
+}
+if ($action === 'chat_meta') {
+  $pdo = db();
+  $c = $pdo->prepare('SELECT id, name, created_at FROM chat_channels WHERE workspace_id=? ORDER BY created_at'); $c->execute([$me['workspace_id']]); $chs = $c->fetchAll();
+  if (!$chs) { $pdo->prepare('INSERT INTO chat_channels(id,workspace_id,name,created_by,created_at) VALUES(?,?,?,?,?)')->execute(['general', $me['workspace_id'], 'כללי', $me['uid'], now()]); $chs = [['id' => 'general', 'name' => 'כללי', 'created_at' => now()]]; }
+  $u = $pdo->prepare('SELECT u.id, u.name, u.email FROM users u JOIN members m ON m.user_id=u.id WHERE m.workspace_id=?'); $u->execute([$me['workspace_id']]);
+  $l = $pdo->prepare("SELECT ch, MAX(id) AS last, COUNT(*) AS n FROM chat WHERE workspace_id=? AND (ch LIKE 'g:%' OR ch LIKE 'c:%' OR ch LIKE ? OR ch LIKE ? OR ch=?) GROUP BY ch");
+  $l->execute([$me['workspace_id'], 'dm:' . $me['uid'] . ':%', 'dm:%:' . $me['uid'], 'bot:' . $me['uid']]);
+  $last = []; foreach ($l->fetchAll() as $r) $last[str_starts_with($r['ch'], 'bot:') ? 'bot' : $r['ch']] = ['last' => (int)$r['last'], 'n' => (int)$r['n']];
+  out(['channels' => $chs, 'users' => array_map(fn($x) => ['id' => $x['id'], 'name' => trim((string)$x['name']) ?: $x['email'], 'me' => $x['id'] === $me['uid']], $u->fetchAll()), 'last' => $last, 'me' => $me['uid']]);
+}
+if ($action === 'chat_newch') {
+  csrf(); $b = body(); $name = trim(mb_substr(preg_replace('/\s+/u', ' ', (string)($b['name'] ?? '')), 0, 40)); if (mb_strlen($name) < 2) out(['error' => 'name'], 400);
+  $id = substr(bin2hex(random_bytes(6)), 0, 10);
+  db()->prepare('INSERT INTO chat_channels(id,workspace_id,name,created_by,created_at) VALUES(?,?,?,?,?)')->execute([$id, $me['workspace_id'], $name, $me['uid'], now()]);
+  log_me('add', 'פתח ערוץ בצ\'אט', '#' . $name); out(['ok' => true, 'id' => $id]);
+}
+if ($action === 'chat_list') {
+  $ch = chat_ch((string)($_GET['ch'] ?? 'g:general')); $after = max(0, (int)($_GET['after'] ?? 0));
+  $q = db()->prepare('SELECT id, user_id, who, at, kind, text, cid, edited, reacts FROM chat WHERE workspace_id=? AND ch=? AND (id>? OR (edited_at IS NOT NULL AND edited_at > ?)) ORDER BY id DESC LIMIT 400');
+  $q->execute([$me['workspace_id'], $ch, $after, (string)($_GET['since'] ?? '9999')]); $rows = array_reverse($q->fetchAll());
+  foreach ($rows as &$r) { $r['mine'] = $r['user_id'] === $me['uid']; $r['uid'] = $r['user_id']; unset($r['user_id']); $r['reacts'] = json_decode((string)$r['reacts'], true) ?: new stdClass; }
+  out(['rows' => $rows, 'now' => now()]);
+}
+if ($action === 'chat_send') {
+  csrf(); $b = body(); $ch = chat_ch((string)($b['ch'] ?? 'g:general'));
+  $text = trim(mb_substr((string)($b['text'] ?? ''), 0, 4000)); if ($text === '') out(['error' => 'empty'], 400);
+  $kind = (($b['kind'] ?? '') === 'bot' && str_starts_with($ch, 'bot:')) ? 'bot' : 'msg';
+  db()->prepare('INSERT INTO chat(workspace_id,ch,user_id,who,at,kind,text,cid) VALUES(?,?,?,?,?,?,?,?)')->execute([$me['workspace_id'], $ch, $kind === 'bot' ? null : $me['uid'], $kind === 'bot' ? 'העוזר' : $WHO, now(), $kind, $text, mb_substr((string)($b['cid'] ?? ''), 0, 64)]);
+  out(['ok' => true, 'id' => (int)db()->lastInsertId()]);
+}
+if ($action === 'chat_edit' || $action === 'chat_del' || $action === 'chat_react') {
+  csrf(); $b = body(); $id = (int)($b['id'] ?? 0);
+  $g = db()->prepare('SELECT * FROM chat WHERE id=? AND workspace_id=?'); $g->execute([$id, $me['workspace_id']]); $m = $g->fetch();
+  if (!$m) out(['error' => 'not_found'], 404);
+  chat_ch(str_starts_with($m['ch'], 'bot:') ? 'bot' : $m['ch']); // the caller must be allowed in that channel
+  if ($action === 'chat_react') {
+    $e = mb_substr((string)($b['e'] ?? ''), 0, 8); $r = json_decode((string)$m['reacts'], true) ?: [];
+    $list = $r[$e] ?? []; $list = in_array($WHO, $list, true) ? array_values(array_diff($list, [$WHO])) : array_merge($list, [$WHO]);
+    if ($list) $r[$e] = $list; else unset($r[$e]);
+    db()->prepare('UPDATE chat SET reacts=?, edited_at=? WHERE id=?')->execute([json_encode($r, JSON_UNESCAPED_UNICODE), now(), $id]); out(['ok' => true]);
+  }
+  if ($m['user_id'] !== $me['uid']) out(['error' => 'not_yours'], 403);
+  if ($action === 'chat_edit') { $t = trim(mb_substr((string)($b['text'] ?? ''), 0, 4000)); if ($t === '') out(['error' => 'empty'], 400); db()->prepare('UPDATE chat SET text=?, edited=1, edited_at=? WHERE id=?')->execute([$t, now(), $id]); }
+  else db()->prepare("UPDATE chat SET text='', kind='deleted', edited_at=? WHERE id=?")->execute([now(), $id]);
+  out(['ok' => true]);
 }
 if ($action === 'merge') {
   // Two cards of the same client become one: everything moves to the card you keep, empty fields are filled from the other, and the other card is deleted.
