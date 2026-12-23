@@ -515,6 +515,32 @@ tr.row:hover td{background:#FBF9FE}
  .slk-m{display:none}.slk.open .slk-l{display:none}.slk.open .slk-m{display:flex}.slk-back{display:block}
  .slk-h{padding:10px 12px}.slk-msgs{padding:8px 10px}.slk-c{margin:6px 8px 8px}
 }
+
+/* floating assistant */
+.fab{position:fixed;left:22px;bottom:22px;z-index:45;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:24px;background:var(--g);color:#fff;font:inherit;font-size:14px;font-weight:600;box-shadow:0 10px 28px -8px #7B2FBE88;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.fab:hover{transform:translateY(-2px);box-shadow:0 14px 32px -8px #7B2FBEaa}.fab:focus-visible{outline:3px solid #7B2FBE55;outline-offset:3px}
+.fab svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9}
+.fab.hide,.fab.open{display:none}
+.fbox{position:fixed;left:22px;bottom:22px;z-index:46;width:370px;max-height:min(560px,calc(100vh - 44px));display:none;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 24px 60px -18px #2a0f5299,0 0 0 1px #ECE8F3;overflow:hidden;animation:fbin .2s ease}
+.fbox.on{display:flex}@keyframes fbin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fbh{display:flex;align-items:center;gap:9px;padding:13px 16px;background:var(--g);color:#fff}
+.fbh b{font-size:15px;flex:1;display:flex;align-items:center;gap:7px}.fbh b svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9}
+.fbh button{color:#fff;opacity:.85;font-size:13px;padding:4px 6px;border-radius:8px}.fbh button:hover{opacity:1;background:#ffffff22}
+.fbb{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#FBFAFD;min-height:120px}
+.fbm{max-width:88%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.55;word-wrap:break-word}
+.fbm.me{align-self:flex-start;background:#fff;border:1px solid #ECE8F3;border-bottom-right-radius:4px}
+.fbm.bot{align-self:flex-end;background:#F4EEFB;color:#2a1845;border-bottom-left-radius:4px}
+.fbm .ctag{font-size:13px}.fbm .bact{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}.fbm .bact .btn2{font-size:12px;padding:5px 10px}
+.fbx{font-size:13px;color:#5b5670;line-height:1.6}.fbx b{display:block;color:var(--ink);margin-bottom:4px}
+.fbx button{display:block;width:100%;text-align:right;margin-top:6px;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid #ECE8F3;font:inherit;font-size:13px;color:#3f3f46;cursor:pointer}.fbx button:hover{border-color:#cdb8ec}
+.fbctx{font-size:12px;color:#6b5a8a;background:#F4EEFB;padding:6px 14px;border-top:1px solid #ECE8F3}
+.fbc{display:flex;align-items:flex-end;gap:8px;padding:10px;border-top:1px solid #ECE8F3;background:#fff}
+.fbc textarea{flex:1;resize:none;border:1px solid #E4DFEE;border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;max-height:120px;outline:none}.fbc textarea:focus{border-color:#a77fdc;box-shadow:0 0 0 3px #7B2FBE1f}
+.fbc button{width:40px;height:40px;flex:none;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center}.fbc button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9}
+.fbm.wait{opacity:.6}
+@media(max-width:860px){.fab{left:14px;bottom:calc(76px + env(safe-area-inset-bottom));height:44px;padding:0 14px 0 12px;font-size:13px}
+ .fbox{left:8px;right:8px;width:auto;bottom:calc(70px + env(safe-area-inset-bottom));max-height:calc(100vh - 150px)}}
+@media(prefers-reduced-motion:reduce){.fbox{animation:none}.fab{transition:none}}
 </style>
 </head>
 <body>
@@ -895,6 +921,28 @@ async function chEditSave(id){const v=document.getElementById('cedt').value.trim
 async function chDel(id){try{await api('chat_del',{id});await chatPull(CH);drawMsgs(1);toast('ההודעה נמחקה')}catch(e){toast('המחיקה לא הצליחה')}}
 function chNew(){modal(`<h3>ערוץ חדש</h3><p>למשל: קמפיינים, אתרים בבנייה, רעיונות.</p><input class="inp" id="chn" placeholder="שם הערוץ" style="width:100%" onkeydown="if(event.key==='Enter')chNewSave()"><div class="mact"><button class="btn" style="width:auto;padding:11px 22px" onclick="chNewSave()">פתיחה</button><button class="btn2" onclick="closeM()">ביטול</button></div>`);setTimeout(()=>document.getElementById('chn')?.focus(),50)}
 async function chNewSave(){const n=document.getElementById('chn').value.trim();if(n.length<2)return;try{const r=await api('chat_newch',{name:n});closeM();await chatMeta();chOpen('g:'+r.id)}catch(e){toast('לא הצלחתי לפתוח ערוץ')}}
+
+// ---------- floating assistant: available on every screen ----------
+let FAB_OPEN=false,FAB_BUSY=false;
+function fabMount(){let b=document.getElementById('fab');if(!b){b=document.createElement('button');b.id='fab';b.className='fab';b.setAttribute('aria-label','פתיחת העוזר');b.innerHTML=svg('spark')+'<span>העוזר</span>';b.onclick=fabToggle;document.body.appendChild(b);const p=document.createElement('div');p.id='fbox';p.className='fbox';p.setAttribute('role','dialog');p.setAttribute('aria-label','העוזר');document.body.appendChild(p);addEventListener('keydown',e=>{if(e.key==='Escape'&&FAB_OPEN)fabToggle(false)})}
+ b.classList.toggle('hide',view==='chat');if(view==='chat'&&FAB_OPEN)fabToggle(false);if(FAB_OPEN)fabCtx()}
+function fabCtxC(){return view==='people'&&sel&&C(sel)?C(sel):null}
+function fabToggle(on){FAB_OPEN=typeof on==='boolean'?on:!FAB_OPEN;const p=document.getElementById('fbox'),b=document.getElementById('fab');b.classList.toggle('open',FAB_OPEN);p.classList.toggle('on',FAB_OPEN);if(!FAB_OPEN)return;
+ p.innerHTML=`<div class="fbh"><b>${svg('spark')}העוזר</b>${LIVE?`<button onclick="fabToggle(false);CH='bot';go('chat')">כל ההיסטוריה</button>`:''}<button onclick="fabToggle(false)" aria-label="סגירה">✕</button></div><div class="fbb" id="fbb"></div><div class="fbctx" id="fbctx" hidden></div><div class="fbc"><textarea id="fbin" rows="1" placeholder="מה קרה? כתוב לי ואני אעדכן" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();fabSend()}" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea><button onclick="fabSend()" aria-label="שליחה">${svg('send')}</button></div>`;
+ fabCtx();fabDraw();setTimeout(()=>document.getElementById('fbin')?.focus(),30);
+ if(LIVE&&!fabToggle.pulled){fabToggle.pulled=1;chatPull('bot',!CMSG.bot).then(fabDraw)}}
+function fabCtx(){const el=document.getElementById('fbctx');if(!el)return;const c=fabCtxC();el.hidden=!c;if(c)el.textContent='פתוח עכשיו: '+c.biz+'. אם לא תכתוב שם של לקוח, העדכון ייכנס לכרטיס הזה.'}
+function fabDraw(){const box=document.getElementById('fbb');if(!box)return;const L=(CMSG.bot||[]).slice(-8);
+ if(!L.length){const ex=['דיברתי עם אתי דנה, אחזור אליה מחר בבוקר','שלחתי הצעה לאופני יבנה, 4,500 ₪ לחודש','תזכיר לי ביום חמישי בשעה 10 לשלוח חשבונית'];box.innerHTML=`<div class="fbx"><b>כתוב לי מה קרה, ואני מעדכן את המערכת</b>ציר זמן, שלב בעסקה, סכומים, טלפון, מייל, משימות ותזכורות ביומן. לחץ על דוגמה כדי לנסות:${ex.map(x=>`<button onclick="document.getElementById('fbin').value=this.textContent;document.getElementById('fbin').focus()">${esc(x)}</button>`).join('')}</div>`;return}
+ box.innerHTML=L.map(m=>{const bot=m.kind==='bot';return`<div class="fbm ${bot?'bot':'me'} ${m.id===1e12?'wait':''}">${linkify(m.text)}${bot&&UNDO&&UNDO.mid===m.id?`<div class="bact"><button class="btn2" onclick="botUndo();fabDraw();if(view!=='chat')render()">ביטול העדכון</button></div>`:''}</div>`}).join('');box.scrollTop=box.scrollHeight}
+async function fabSend(){const t=document.getElementById('fbin');const v=t.value.trim();if(!v||FAB_BUSY)return;t.value='';t.style.height='auto';
+ const plain=v.replace(/\[\[c:[A-Za-z0-9-]+\|([^\]]+)\]\]/g,'$1');const cc=fabCtxC();
+ const force=cc&&!/^\s*(ליד חדש|לקוח חדש)/.test(plain)&&!/\[\[c:/.test(v)&&botFind(plain).none?cc.id:undefined;
+ const reply=botRun(v,force); // inside the click, so the Google calendar window may open
+ const L=CMSG.bot=CMSG.bot||[];const tmp={id:1e12,kind:'msg',text:v,at:new Date().toISOString()};L.push(tmp);
+ const tb={id:1e12+1,kind:'bot',text:reply.text,cid:reply.cid||'',at:tmp.at};L.push(tb);if(UNDO&&UNDO.pending&&!LIVE){UNDO.mid=tb.id;UNDO.pending=false}fabDraw();if(view!=='chat')render();
+ if(!LIVE){tmp.id=Date.now();return fabDraw()}
+ FAB_BUSY=true;try{await api('chat_send',{ch:'bot',text:v});const r=await api('chat_send',{ch:'bot',text:reply.text,kind:'bot',cid:reply.cid||''});if(UNDO&&UNDO.pending){UNDO.mid=r.id;UNDO.pending=false}CMSG.bot=L.filter(x=>x!==tmp&&x!==tb);await chatPull('bot');markSeen('bot')}catch(e){toast('ההודעה לא נשמרה בהיסטוריה, אבל העדכון בוצע')}FAB_BUSY=false;fabDraw()}
 // ---------- the assistant: plain Hebrew in, card updates out ----------
 function botHelp(small){return`<div class="bhelp ${small?'sm':''}"><b>${svg('spark')}מה אני יודע לעשות</b><p>כתבו לי כמו למזכירה, ואני מעדכן את הכרטיס בעצמי:</p><ul><li>"דיברתי עם אתי דנה, אחזור אליה מחר בבוקר": רישום בציר הזמן, ומשימה עם תזכורת ביומן</li><li>"שלחתי הצעה לאופני יבנה, 4,500 ₪ לחודש": שלב "הצעה נשלחה" והסכום</li><li>"סגרנו עם רן אשכנזי": העסקה עוברת ל"נסגר"</li><li>"הטלפון של יהב שלום 052-1234567": שומר את הטלפון בכרטיס</li><li>"ליד חדש: דני כהן, מסעדה ברחובות, 050-1234567": פותח ליד חדש</li><li>"תזכיר לי ביום חמישי בשעה 10 לשלוח חשבונית": משימה בלי לקוח</li></ul></div>`}
 const nrm=x=>String(x||'').replace(/[״"'׳]/g,'').replace(/בע.?מ/g,'').replace(/\s+/g,' ').trim().toLowerCase();
@@ -1020,7 +1068,7 @@ function scrollBack(m){const cnt={};document.querySelectorAll('#main *').forEach
 function render(){const y=scrollY,sm=scrollMap(),ae=document.activeElement,aid=ae&&ae.id&&ae.closest&&ae.closest('#main')?ae.id:'';let ss=null;try{ss=[ae.selectionStart,ae.selectionEnd]}catch(e){}
  render0();scrollBack(sm);scrollTo({top:y,behavior:'instant'});
  if(aid){const f=document.getElementById(aid);if(f&&f!==document.activeElement){f.focus({preventScroll:true});try{if(ss&&ss[0]!=null)f.setSelectionRange(ss[0],ss[1])}catch(e){}}}}
-function render0(){nav();const m=document.getElementById('main');m.innerHTML={home,board:boardV,leads:leadsV,people:peopleV,tasks:tasksV,ceo:ceoV,log:logV,chat:chatV}[view]();if(view==='chat')chatAfter();if(view==='people'){drawPeople();const b=document.getElementById('backb');if(b&&innerWidth<=860)b.style.display='inline-block'}}
+function render0(){nav();const m=document.getElementById('main');m.innerHTML={home,board:boardV,leads:leadsV,people:peopleV,tasks:tasksV,ceo:ceoV,log:logV,chat:chatV}[view]();if(view==='chat')chatAfter();fabMount();if(view==='people'){drawPeople();const b=document.getElementById('backb');if(b&&innerWidth<=860)b.style.display='inline-block'}}
 boot();
 </script>
 </body>
