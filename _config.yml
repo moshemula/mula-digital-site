@@ -1,6 +1,7 @@
 # GitHub Pages (Jekyll): קבצים פנימיים שלא מתפרסמים באתר.
 # הם נשארים בריפו ומשמשים את הכלים והמשימות, אבל לא נגישים בכתובת באתר.
 exclude:
+  - tools_3d
   - CLAUDE.md
   - README.md
   - content-strategy.md
