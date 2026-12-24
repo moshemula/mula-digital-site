@@ -469,6 +469,17 @@
   @media (max-width:560px){.hx-stage{height:440px;}.hx-main--phone{width:190px;border-width:7px;border-radius:30px;}.hx-main--browser{width:88%;}
     .hx-c1{width:160px;top:6px;}.hx-c3{width:135px;bottom:14px;}.hx-metric{bottom:30px;inset-inline-end:6px;padding:12px 14px;max-width:190px;}.hx-metric b{font-size:30px;}.hx-metric b.sm{font-size:20px;}
     .hx-stage::before{width:340px;height:340px;}.hx-track img{height:170px;}.hx-wall{margin-top:24px;padding-bottom:40px;}}
+
+    .faq-list{max-width:780px;margin-inline:auto;}
+    .faq{border-bottom:1px solid var(--line);padding:clamp(16px,2.2vw,20px) 0;}
+    .faq:first-child{border-top:1px solid var(--line);}
+    .faq summary{font-family:var(--f-display);font-weight:700;font-size:clamp(16px,1.9vw,18px);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:clamp(10px,1.6vw,16px);transition:color .2s;min-width:0;text-align:start;line-height:1.45;}
+    .faq summary:hover{color:var(--purple);}
+    .faq summary::-webkit-details-marker{display:none;}
+    .faq summary::after{content:"";width:24px;height:24px;flex-shrink:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%237B2FBE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s var(--ease);}
+    .faq[open] summary::after{transform:rotate(45deg);}
+    .faq .ans{padding:14px 0 4px;color:var(--soft);font-size:clamp(15.5px,1.8vw,17px);line-height:1.7;}
+  #faq .cs-faq-h{max-width:780px;margin:0 auto 28px;text-align:start;font-size:clamp(26px,3.6vw,38px);font-weight:900;}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEHNCC9X6F"></script>
@@ -486,6 +497,7 @@
   <link rel="stylesheet" href="assets/mega-wow.css?v=5" />
 <link rel="stylesheet" href="assets/motion.css?v=1" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "בית", "item": "https://muladigital.co.il/"}, {"@type": "ListItem", "position": 2, "name": "סילבי ויסוצקי עיצוב גבות", "item": "https://muladigital.co.il/case-silvi"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "כמה עולה פנייה מפרסום לקליניקת גבות?", "acceptedAnswer": {"@type": "Answer", "text": "אצל סילבי ויסוצקי פתיחת שיחה עלתה כ-22 ₪ בממוצע. זה הנתון של הקליניקה הזו. המחיר משתנה לפי האזור, השירות והמודעות עצמן."}}, {"@type": "Question", "name": "איזה תקציב פרסום היה לקמפיין?", "acceptedAnswer": {"@type": "Answer", "text": "כ-4,789 ₪ לכל התקופה, שהביאו 215 שיחות חדשות עם לקוחות פוטנציאליות. זה תקציב הפרסום בלבד."}}, {"@type": "Question", "name": "מה מפרסמים חוץ מתמונות לפני ואחרי?", "acceptedAnswer": {"@type": "Answer", "text": "סרטונים קצרים, תוצאות אמיתיות ותוכן שמראה מי בעלת המקצוע ואיך היא עובדת. לכל שירות הכנו כמה גרסאות, כדי לבדוק מה גורם לנשים לעצור ולפנות."}}, {"@type": "Question", "name": "כבר עבדתי עם קמפיינר וזה לא הצליח. מה עושים אחרת?", "acceptedAnswer": {"@type": "Answer", "text": "גם סילבי הגיעה אחרי ניסיון כזה. התחלנו באפיון של הלקוחה ובמסר ברור, ורק אחר כך עלו מודעות. משם בדקנו כל שבוע מה עובד והחלפנו את מה שלא."}}]}</script>
 </head>
 <body>
   <a href="#case-content" class="skip-link">דלג לתוכן</a>
@@ -843,6 +855,19 @@
             <a href="https://www.linkedin.com/in/moshemula/" target="_blank" rel="noopener">לינקדאין</a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="cs-section" id="faq" style="background:var(--surface);">
+    <div class="wrap-full">
+      <h2 class="cs-faq-h reveal">מה בעלות קליניקה שואלות על פרסום?</h2>
+      <div class="faq-list reveal">
+        <details class="faq" open><summary>כמה עולה פנייה מפרסום לקליניקת גבות?</summary><div class="ans">אצל סילבי ויסוצקי פתיחת שיחה עלתה כ-22 ₪ בממוצע. זה הנתון של הקליניקה הזו. המחיר משתנה לפי האזור, השירות והמודעות עצמן.</div></details>
+        <details class="faq"><summary>איזה תקציב פרסום היה לקמפיין?</summary><div class="ans">כ-4,789 ₪ לכל התקופה, שהביאו 215 שיחות חדשות עם לקוחות פוטנציאליות. זה תקציב הפרסום בלבד.</div></details>
+        <details class="faq"><summary>מה מפרסמים חוץ מתמונות לפני ואחרי?</summary><div class="ans">סרטונים קצרים, תוצאות אמיתיות ותוכן שמראה מי בעלת המקצוע ואיך היא עובדת. לכל שירות הכנו כמה גרסאות, כדי לבדוק מה גורם לנשים לעצור ולפנות.</div></details>
+        <details class="faq"><summary>כבר עבדתי עם קמפיינר וזה לא הצליח. מה עושים אחרת?</summary><div class="ans">גם סילבי הגיעה אחרי ניסיון כזה. התחלנו באפיון של הלקוחה ובמסר ברור, ורק אחר כך עלו מודעות. משם בדקנו כל שבוע מה עובד והחלפנו את מה שלא.</div></details>
       </div>
     </div>
   </section>
