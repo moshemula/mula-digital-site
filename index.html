@@ -14,7 +14,7 @@
 
   <!-- ===================== SEO / META ===================== -->
   <title>סוכנות שיווק דיגיטלי שמביאה לעסקים לקוחות | Mula Digital</title>
-  <meta name="description" content="126 עסקים כבר צומחים איתנו. בניית אתרים, קידום אורגני, קמפיינים בגוגל וברשתות, אוטומציות AI ו-CRM - מערכת צמיחה אחת מחוברת ומדידה." />
+  <meta name="description" content="שיווק דיגיטלי לעסקים במקום אחד: בניית אתרים, קידום אורגני, קמפיינים בגוגל וברשתות, אוטומציות AI ו-CRM. 126 עסקים כבר קיבלו ליווי אישי ממשה מולה." />
   <meta name="author" content="Mula Digital · משה מולה" />
   <meta name="theme-color" content="#0B0B0F" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -30,7 +30,7 @@
   <meta property="og:locale" content="he_IL" />
   <meta property="og:site_name" content="Mula Digital" />
   <meta property="og:title" content="Mula Digital · מערכת שמביאה לעסק שלכם יותר לקוחות" />
-  <meta property="og:description" content="לא עוד אתר. מערכת צמיחה אחת שמחברת אסטרטגיה, אתר, SEO, קמפיינים, AI, CRM ווואטסאפ." />
+  <meta property="og:description" content="מערכת צמיחה אחת שמחברת אסטרטגיה, אתר, SEO, קמפיינים, AI, CRM ווואטסאפ." />
   <meta property="og:image" content="https://muladigital.co.il/assets/og/og-home.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -45,7 +45,8 @@
   <!-- Google Fonts: Heebo (display) + Assistant (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
   <link rel="preconnect" href="https://images.unsplash.com" />
 
   <!-- JSON-LD: LocalBusiness -->
@@ -1172,7 +1173,7 @@
       <div class="hero-deco hero-deco-4"></div>
       <div class="hero-deco hero-deco-5"></div>
       <div class="hero-inner">
-        <h1 class="hero-title" id="heroTitle">סוכנות הדיגיטל<span class="hero-title-big">שמביאה לעסקים לקוחות.</span></h1>
+        <h1 class="hero-title" id="heroTitle">סוכנות הדיגיטל <span class="hero-title-big">שמביאה לעסקים לקוחות.</span></h1>
         <p class="hero-lead">סוכנות שיווק דיגיטלי שבונה לעסקים מערכת צמיחה שלמה: בניית אתרים, קידום אורגני, פרסום ברשתות חברתיות ואינסטגרם, קמפיינים בגוגל, אוטומציות AI ו-CRM. הכל מחובר, הכל מדיד, הכל עובד.</p>
 
         <!-- proof ticker - real Google reviews -->
@@ -2272,7 +2273,7 @@
 
       if(heroTitle){
         var bigSpan=heroTitle.querySelector('.hero-title-big');
-        var mainText=heroTitle.childNodes[0].textContent;
+        var mainText=heroTitle.childNodes[0].textContent.trim();
 
         heroTitle.setAttribute('aria-label', mainText+' '+bigSpan.textContent);
         var frag=document.createDocumentFragment();
@@ -2291,10 +2292,13 @@
         var enterTl=gsap.timeline({defaults:{ease:'power4.out'}});
         enterTl.from('.hero .eyebrow',{y:30,opacity:0,duration:.7,delay:.15});
         enterTl.to(heroTitle.querySelectorAll(':scope > .split-char'),{opacity:1,duration:.04,stagger:.03},'<+=.3');
-        bigSpan.style.opacity='0';bigSpan.style.transform='translateY(40px) scale(.92)';
+        /* במובייל הכותרת גלויה מהרגע הראשון (מהירות טעינה), רק התנועה נשארת */
+        var heroMob=window.matchMedia('(max-width:760px)').matches;
+        if(!heroMob){bigSpan.style.opacity='0';}
+        bigSpan.style.transform=heroMob?'translateY(14px)':'translateY(40px) scale(.92)';
         bigSpan.style.transition='opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)';
         setTimeout(function(){bigSpan.style.opacity='1';bigSpan.style.transform='none';},900);
-        enterTl.from('.hero-lead',{y:30,opacity:0,duration:.8},'<+=.2');
+        enterTl.from('.hero-lead',heroMob?{y:14,duration:.6}:{y:30,opacity:0,duration:.8},'<+=.2');
         enterTl.from('.hero-proof',{y:20,opacity:0,duration:.6},'<+=.1');
         enterTl.from('.hero-actions .btn',{y:30,opacity:0,scale:.9,duration:.7,stagger:.12,ease:'back.out(1.7)'},'<+=.1');
         enterTl.from('.hero-trust .t-item',{y:20,opacity:0,duration:.5,stagger:.08},'<+=.05');
