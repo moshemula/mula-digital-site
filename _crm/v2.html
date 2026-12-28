@@ -2,13 +2,16 @@
 <html dir="rtl" lang="he">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex,nofollow">
 <title>מולה דיגיטל | מערכת ניהול לקוחות</title>
 <link rel="icon" href="https://muladigital.co.il/assets/favicon.png">
 <link rel="apple-touch-icon" href="https://muladigital.co.il/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#7A2BD4">
+<link rel="manifest" href="manifest-v2.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <meta name="claude:search" content="גרסת הדגמה לחיצה של מערכת ניהול לקוחות בעברית, בסגנון מערכות כמו הַיילבל. כוללת מסך יומי עם מדדים, לוח מכירות עם גרירה בין שלבים, רשימת לידים לפי מקור, כרטיס לקוח עם ציר זמן ומשימות. עיצוב בהיר עם כותרת בגרדיאנט סגול לאדום וסרגל צד מימין, על נתוני דוגמה.">
 <style>
 
@@ -544,6 +547,227 @@ tr.row:hover td{background:#FBF9FE}
 .mcl{position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#8A8A92;font-size:16px;cursor:pointer}.mcl:hover{background:#F4F2F8;color:var(--ink)}.mcl:focus-visible{outline:2px solid #7B2FBE66}
 .mbox h3{padding-left:40px}
 .lossw{display:flex;gap:8px;margin:-4px 0 18px}.lossw input{flex:1}
+/* ================= mobile app layer (up to 860px). Desktop never loads these screens. ================= */
+.x-only{display:none}
+@media(max-width:860px){
+ :root{--gb:linear-gradient(90deg,#6421BC,#AE226B 55%,#CB3C17);--mut:#655F7A;--tap:44px;--nav:64px}
+ html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain;background:var(--bg)}
+ button,a,select,label,summary{touch-action:manipulation}
+ .x-only{display:initial}
+ main{padding-bottom:calc(var(--nav) + 34px + env(safe-area-inset-bottom))}
+ .fab{display:none!important}
+ svg{flex:none}
+ /* top bar */
+ .x-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;min-height:58px;padding:calc(6px + env(safe-area-inset-top)) 14px 6px;background:var(--gb);color:#fff}
+ .x-top h1{flex:1;min-width:0;font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}
+ .x-top .x-logo{display:block;width:74px;height:auto;background:#fff;border-radius:9px;padding:4px 7px;box-sizing:content-box}
+ .x-top .x-gap{flex:1}
+ .x-top h1.fd{opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}.x-top h1.fd.on{opacity:1;transform:none}
+ .x-ib{width:var(--tap);height:var(--tap);border-radius:13px;display:grid;place-items:center;color:#fff;background:#ffffff24;flex:none}
+ .x-ib:active{background:#ffffff4d}
+ .x-ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ .x-ib.bk{margin-inline-start:-6px;background:none}
+ .x-sub{background:var(--gb);color:#fff;padding:2px 16px 18px;border-radius:0 0 22px 22px;font-size:14.5px;line-height:1.5}
+ .x-sub h2{font-size:27px;font-weight:800;line-height:1.2;margin:6px 0 4px}
+ .x-sub p{color:#fff}
+ .x-sub b{font-weight:700}
+ .wrap{padding:0 12px;margin-top:14px!important}
+ .panel{padding:16px;border-radius:18px;box-shadow:0 1px 3px #2a0f5212}
+ /* bottom navigation: five clear targets */
+ .bnav{display:flex;align-items:stretch;padding:0 4px env(safe-area-inset-bottom);height:calc(var(--nav) + env(safe-area-inset-bottom));box-shadow:0 -1px 0 #E6E0EF,0 -8px 24px -14px #4a1a8a44}
+ .bnav button{flex:1;gap:3px;justify-content:center;font-size:12.5px;font-weight:500;color:#5D5770;padding:0;border-radius:14px;min-width:0}
+ .bnav svg{width:24px;height:24px;stroke-linecap:round;stroke-linejoin:round}
+ .bnav button.on{color:#7A2BD4;font-weight:700}
+ .bnav button.on svg{stroke:#7A2BD4;fill:#7A2BD41f}
+ .bnav button:active{background:var(--soft)}
+ .bnav em{top:5px;left:calc(50% - 33px);min-width:19px;height:19px;line-height:19px;padding:0 5px;font-size:11.5px;font-weight:700;text-align:center;background:#D9381E;box-shadow:0 0 0 2px #fff}
+ .bnav .x-plus{flex:0 0 70px;position:relative}
+ .bnav .x-plus i{width:54px;height:54px;border-radius:18px;background:var(--g);display:grid;place-items:center;margin-top:-18px;box-shadow:0 8px 18px -6px #7A2BD499,0 0 0 4px #fff}
+ .bnav .x-plus svg{width:28px;height:28px;stroke:#fff;stroke-width:2.3}
+ .bnav .x-plus:active i{transform:scale(.94)}
+ .kb .bnav{display:none}
+ .kb main{padding-bottom:24px}
+ /* headings + key numbers */
+ .x-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 4px 8px;min-height:32px}
+ .x-h b{font-size:18px;font-weight:800}
+ .x-h button{color:var(--p);font-weight:700;font-size:14.5px;min-height:var(--tap);padding:0 6px;margin:-6px 0}
+ .x-k{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .x-k button{background:#fff;border-radius:18px;padding:13px 15px;text-align:right;min-height:92px;box-shadow:0 1px 3px #2a0f5212;display:flex;flex-direction:column;justify-content:space-between}
+ .x-k button:active{background:var(--soft)}
+ .x-k span{font-size:13.5px;color:#4E4862;font-weight:500;line-height:1.3}
+ .x-k b{font-size:29px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+ .x-k .hot b{color:#C93A12}
+ /* cards */
+ .x-l{display:flex;flex-direction:column;gap:10px}
+ .x-c{background:#fff;border-radius:18px;box-shadow:0 1px 3px #2a0f5212;overflow:hidden}
+ .x-cb{display:block;width:100%;text-align:right;padding:14px 16px 12px}
+ .x-cb:active{background:var(--soft)}
+ .x-cb .t{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+ .x-cb .t b{font-size:16.5px;font-weight:700;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+ .x-cb .do{font-size:15px;color:#3D3752;margin-top:3px;line-height:1.45}
+ .x-cb .mt{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+ .x-tag{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--soft);color:#4E4862;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+ .x-tag.late{background:#FDECE6;color:#B5361A}.x-tag.today{background:#F1E8FC;color:#5B1FA8}.x-tag.ok{background:#E7F6EC;color:#12692F}.x-tag.m{background:#F1E8FC;color:#5B1FA8}.x-tag.n{background:#FFF1E6;color:#9A3C0C;white-space:normal;border-radius:10px;flex:0 1 auto}
+ .x-a{display:flex;border-top:1px solid var(--line)}
+ .x-a>*{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;color:#3D3752;text-decoration:none;min-width:0}
+ .x-a>*+*{border-inline-start:1px solid var(--line)}
+ .x-a>*:active{background:var(--soft)}
+ .x-a svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ .x-a .w{color:#12692F}.x-a .c,.x-a .g{color:#6A23C0}
+ /* rows */
+ .x-r{display:flex;align-items:center;background:#fff;border-radius:16px;box-shadow:0 1px 3px #2a0f5212;padding-inline-end:6px}
+ .x-r>button{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:right;padding:11px 12px;min-height:68px;border-radius:16px}
+ .x-r>button:active{background:var(--soft)}
+ .x-r .av{width:42px;height:42px;font-size:17px}
+ .x-r .i{min-width:0;flex:1}
+ .x-r .i b{display:block;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .x-r .i small{display:block;font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+ .x-r>a{width:var(--tap);height:var(--tap);border-radius:13px;display:grid;place-items:center;flex:none;color:#6A23C0}
+ .x-r>a.w{color:#12692F}
+ .x-r>a:active{background:var(--soft)}
+ .x-r>a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ /* filters and tabs that stay in reach while scrolling */
+ .x-fil{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 12px;background:var(--bg);scroll-padding:0 40px}
+ .x-fil::-webkit-scrollbar{display:none}
+ .x-fil button{flex:none;min-height:var(--tap);padding:0 16px;border-radius:999px;background:#fff;color:#3D3752;font-size:14.5px;font-weight:600;border:1.5px solid #E2DCEC;display:flex;align-items:center;gap:7px;white-space:nowrap}
+ .x-fil button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+ .x-fil em{font-style:normal;font-size:13px;font-weight:700;opacity:.75;font-variant-numeric:tabular-nums}
+ .x-fil+.wrap{margin-top:2px!important}
+ .x-seg{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:20;display:flex;background:#fff;box-shadow:0 1px 0 var(--line),0 6px 14px -12px #2a0f5266}
+ .x-seg button{flex:1;min-height:50px;font-size:14.5px;font-weight:600;color:var(--mut);position:relative;min-width:0}
+ .x-seg button.on{color:var(--ink);font-weight:800}
+ .x-seg button.on:after{content:'';position:absolute;bottom:0;right:14%;left:14%;height:3px;border-radius:3px 3px 0 0;background:var(--g)}
+ .x-sum{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:#4E4862;padding:0 4px 10px}
+ .x-sum b{color:var(--ink)}
+ .x-se{position:relative;margin-bottom:10px}
+ .x-se input{width:100%;height:50px;border-radius:15px;border:1.5px solid #E2DCEC;background:#fff;font-size:16px;padding:0 46px 0 14px;outline:0}
+ .x-se input:focus{border-color:var(--p)}
+ .x-se svg{position:absolute;right:14px;top:14px;width:22px;height:22px;stroke:var(--mut);fill:none;stroke-width:1.9;stroke-linecap:round}
+ .x-e{background:#fff;border-radius:18px;padding:30px 20px;text-align:center;color:#4E4862;font-size:15px;line-height:1.6}
+ .x-e b{display:block;font-size:17px;color:var(--ink);margin-bottom:2px}
+ /* pipeline summary */
+ .x-p{background:#fff;border-radius:18px;padding:4px 0;box-shadow:0 1px 3px #2a0f5212}
+ .x-p button{display:grid;grid-template-columns:112px 1fr 30px;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 16px;text-align:right;font-size:14.5px;font-weight:600}
+ .x-p button:active{background:var(--soft)}
+ .x-p i{display:block;height:10px;border-radius:6px;background:#EFEBF5;overflow:hidden}.x-p i u{display:block;height:100%;border-radius:6px;background:var(--g)}
+ .x-p b{text-align:left;font-size:16px;font-variant-numeric:tabular-nums}
+ /* contact card */
+ .x-id{background:#fff;padding:14px 16px 16px}
+ .x-id .r{display:flex;gap:13px;align-items:center}
+ .x-id .av{width:54px;height:54px;font-size:22px;border-radius:17px}
+ .x-id .r>div:last-child{min-width:0;flex:1}
+ .x-id h2{font-size:19px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+ .x-id p{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+ .x-id .chips{margin-top:10px}.x-id .chip2{font-size:13px;padding:5px 11px}
+ .x-id .ph1{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:3px}
+ .x-id .ph1 a,.x-id .ph1 button{color:var(--ink);font-size:14.5px;font-weight:600;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .x-q{display:flex;gap:8px;margin-top:14px}
+ .x-q>*{flex:1;min-width:0;min-height:62px;border-radius:15px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;color:#3D3752;text-decoration:none;white-space:nowrap}
+ .x-q>*:active{filter:brightness(.95)}
+ .x-q svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .x-q .c{background:#6A23C0;color:#fff}.x-q .w{background:#17803F;color:#fff}.x-q .miss{background:#FDECE6;color:#B5361A}
+ .x-st{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border-radius:14px;background:var(--soft);padding:0 14px;margin:0 0 14px;font-size:15.5px;font-weight:700;text-align:right}
+ .x-st small{font-size:13.5px;font-weight:600;color:var(--p);margin-inline-start:auto}
+ .x-st .sdot,.x-o .sdot{width:11px;height:11px;margin:0;flex:none}
+ .stps{margin:2px 0 10px}.stps .stp{pointer-events:none}.stps .stp span{display:none}
+ .cvm,.cva{gap:12px}
+ .dgrid .fld{padding:9px 13px}
+ .fld>span,.nl,.kl{font-size:13.5px}
+ .fld input,.fld select,.nrow input,.nrow input[type=date],.nta,.src2 select.inp,.src2 input.inp{font-size:16px!important}
+ .fld input,.fld select,.nrow input{min-height:32px}
+ .fld:focus-within,.nxt:focus-within{box-shadow:inset 0 0 0 2px #7A2BD466}
+ .nrow{flex-wrap:wrap}.nrow input:first-child{flex:1 1 100%}.nrow input[type=date]{background:#fff;border-radius:10px;padding:0 10px;min-height:var(--tap);color:var(--ink);width:100%}
+ .lnk{min-height:var(--tap);display:inline-flex;align-items:center;font-size:14.5px}
+ .ph{min-height:32px;margin-bottom:10px}.ph .lnk{margin-block:-8px}.ph .lnk svg{stroke:currentColor;fill:none;stroke-width:1.9;width:17px;height:17px}
+ .qd summary{min-height:var(--tap)}.qd summary a{min-height:var(--tap);display:inline-flex;align-items:center;font-size:14.5px}
+ .kc .kr{min-height:52px;grid-template-columns:20px 70px minmax(0,1fr) auto;padding:4px 0}
+ .kv a,.kbtn{display:flex;align-items:center;min-height:var(--tap);font-size:15.5px}
+ .kbtn{display:block;line-height:44px}
+ .kmiss{min-height:36px;padding:3px 14px;font-size:14px}
+ .kc .wachip{min-width:var(--tap);min-height:var(--tap);display:grid;place-items:center;border-radius:12px}.kc .wachip svg{width:20px;height:20px}
+ .refto{min-height:52px}.src2 select.inp,.src2 input.inp{min-height:40px}.kmiss{min-height:40px}
+ .ev b{font-size:15px;line-height:1.5}.ev small{font-size:13px}
+ .evx{opacity:1}.evx button{width:40px;height:40px;margin-top:-8px}
+ .evx svg,.gcl svg{stroke:currentColor;fill:none;stroke-width:1.8;width:18px;height:18px}
+ .addrow{align-items:stretch}.addrow .inp{height:50px;border-radius:14px}.addrow .btn3{border-radius:14px;padding:0 18px;font-size:15px}
+ /* tasks */
+ .task{background:#fff;border:0;border-radius:18px;box-shadow:0 1px 3px #2a0f5212;padding:6px 6px 6px 8px;gap:2px;margin:0;flex-wrap:nowrap}
+ .panel .task{box-shadow:none;background:var(--soft);margin-bottom:8px}
+ .chk{width:48px;height:48px;border:0;background:none;position:relative}
+ .chk:before{content:'';position:absolute;inset:10px;border-radius:10px;border:2.2px solid #9D93B3;background:#fff}
+ .chk.on{background:none}.chk.on:before{background:#17803F;border-color:#17803F}.chk.on:after{position:relative;width:12px;height:7px;border-width:2.5px}
+ .task .tx{padding:8px 4px;min-height:48px}
+ .task b{font-size:15.5px;line-height:1.35}.task small{font-size:13.5px;line-height:1.45;display:block}
+ .task .t{order:0;padding:5px 8px;font-size:13.5px;box-shadow:none;background:none}
+ .gcl{width:42px;height:42px;box-shadow:none;background:none}
+ /* every window opens as a sheet from the bottom, under the thumb */
+ .modal{align-items:flex-end;padding:0;backdrop-filter:none;background:#16121F8c}
+ .mbox{max-width:none;border-radius:24px 24px 0 0;padding:26px 16px calc(16px + env(safe-area-inset-bottom));max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;animation:x-up .22s cubic-bezier(.2,.8,.2,1)}
+ @keyframes x-up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+ .mbox:before{content:'';position:absolute;top:9px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:5px;background:#D9D2E5}
+ .mbox h3{font-size:21px;padding-left:50px;line-height:1.3}.mbox p{font-size:14.5px;line-height:1.5}
+ .mcl{width:var(--tap);height:var(--tap);top:16px;left:10px;font-size:19px;color:#4E4862;background:var(--soft);border-radius:50%}
+ .mbox .inp{min-height:50px;border-radius:14px;width:100%}
+ .fg{gap:13px}.fg label{font-size:14px}
+ .mact,.lossw{gap:10px}
+ .mact{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:#fff;padding:10px 0 calc(16px + env(safe-area-inset-bottom));margin-bottom:calc(-16px - env(safe-area-inset-bottom));z-index:2}
+ .mact .btn{flex:2;width:auto!important;padding:0 14px!important;min-height:52px;font-size:16px;display:grid;place-items:center;text-decoration:none}
+ .mact .btn2{flex:1;min-height:52px;font-size:15px;border-radius:14px;margin:0!important;padding:0 8px}
+ .mbox>.btn2,.lossw .btn{min-height:50px;border-radius:14px}
+ .mbox .pill{min-height:46px;padding:0 18px;font-size:15px}
+ .mbox .pills{gap:8px}
+ .setl button,.setl a{min-height:58px}
+ .gck input[type=checkbox]{width:24px;height:24px}
+ .x-o{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 14px;border-radius:14px;font-size:16px;font-weight:600;text-align:right;color:var(--ink);text-decoration:none}
+ .x-o:active,.x-o.on{background:var(--soft)}
+ .x-o small{margin-inline-start:auto;font-size:13.5px;font-weight:600;color:var(--p)}
+ .x-o>svg{width:23px;height:23px;stroke:#6A23C0;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .x-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+ .x-g>*{position:relative;min-height:92px;border-radius:18px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;text-align:center;padding:6px}
+ .x-g>*:active{background:#EDE6F7}
+ .x-g>.on{box-shadow:inset 0 0 0 2px #7A2BD4}
+ .x-g svg{width:26px;height:26px;stroke:#6A23C0;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .x-g em{position:absolute;top:9px;left:9px;font-style:normal;background:#D9381E;color:#fff;font-size:12px;font-weight:700;min-width:21px;height:21px;line-height:21px;border-radius:12px;padding:0 6px}
+ .x-d{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:4px 0 12px}
+ .x-d button{min-height:52px;border-radius:14px;background:var(--soft);font-size:15.5px;font-weight:700;border:1.5px solid transparent}
+ .x-d button small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+ .x-d button:active,.x-d button.on{border-color:#7A2BD4;background:#F1E8FC}
+ .x-lb{display:block;font-size:14px;color:#4E4862;font-weight:600;margin:0 0 12px}.x-lb .inp{margin-top:6px}
+ .mbox.full{height:92dvh}
+ .toast{bottom:calc(var(--nav) + 26px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 24px);font-size:15px;min-height:50px;padding:6px 18px;border-radius:15px;line-height:1.35}
+ .undo{min-height:var(--tap);padding:0 8px;white-space:nowrap;color:#FFC2DC}
+ /* assistant */
+ .fbox{left:0;right:0;bottom:0;border-radius:24px 24px 0 0;max-height:88dvh;z-index:48;box-shadow:0 0 0 100vmax #16121F8c;animation:x-up .22s}
+ .fbh{min-height:58px}.fbh button{min-width:var(--tap);min-height:var(--tap);font-size:14.5px;opacity:1}
+ .fbm,.fbx,.fbx button{font-size:15px}.fbx button{min-height:48px}
+ .fbc{padding-bottom:calc(10px + env(safe-area-inset-bottom))}.fbc textarea{font-size:16px;min-height:48px}.fbc button{width:48px;height:48px}
+ /* manager dashboard, log, chat */
+ .k .s a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;padding:0 4px;font-weight:700}
+ .kpis{gap:10px}.k{animation:none;box-shadow:0 1px 3px #2a0f5212;min-width:0}.k .l{font-size:13.5px}.k .s{font-size:13px;line-height:1.45}.k .v{font-size:26px}.k .v.sm{font-size:19px;line-height:1.35;margin-top:6px}
+ .cgrid2{gap:12px;margin-top:12px!important}
+ .ph{flex-wrap:wrap}
+ .fr{grid-template-columns:104px 1fr 28px}.fl{font-size:14px}
+ .ar{min-height:58px}
+ table.ct{display:block}table.ct tbody{display:block}table.ct tr:first-child{display:none}
+ table.ct tr{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+ table.ct tr:last-child{border:0}
+ table.ct td{padding:0;border:0;font-size:14px;color:#4E4862}
+ table.ct td:nth-child(1){font-size:15px;color:var(--ink)}
+ table.ct td:nth-child(2):before{content:'לידים: '}table.ct td:nth-child(3):before{content:'נסגרו: '}table.ct td:nth-child(4):before{content:'אחוז סגירה: '}
+ table.ct td:nth-child(5){grid-column:1/-1;font-weight:600}
+ .lkinds{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.lchip{flex:none;min-height:var(--tap);font-size:14px}
+ .bar .inp{width:100%!important;max-width:none!important;min-height:48px}
+ .lrow small{font-size:13px}
+ .slk{height:calc(100dvh - 58px - var(--nav) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ .kb .slk{height:calc(100dvh - 58px - env(safe-area-inset-top))}
+ .chi{min-height:52px;font-size:15.5px}.chg button{width:var(--tap);height:var(--tap)}.slk-back{min-width:var(--tap);min-height:var(--tap)}
+ .slk-send{width:48px!important;height:48px!important}.slk-c textarea{font-size:16px}
+ .slk-h span{display:none}
+ .mtools button{min-width:40px;min-height:40px}
+}
+@media(max-width:860px) and (prefers-reduced-motion:reduce){.mbox,.fbox{animation:none}}
+@media(max-width:350px){.x-q>*{font-size:12px}.x-a>*{font-size:13px;gap:4px}.x-top{padding-inline:10px}.x-k b{font-size:25px}}
 </style>
 </head>
 <body>
@@ -684,17 +908,18 @@ function avc(t){let h=0;for(const ch of String(t||''))h=(h*31+ch.charCodeAt(0))>
 function nav(){
  const items=[['home','היום שלי'],['board','לוח מכירות'],['leads','לידים',newLeads().length?newLeads().length+' חדשים':''],['people','אנשי קשר'],['tasks','משימות',openT().length||'']].concat(LIVE?[['chat',"צ'אט",chatUnread()||'']]:[]);
  
- document.getElementById('side').innerHTML=`<a class="lg" href="./" aria-label="מולה דיגיטל, מסך הבית"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="132" height="60"><span>מערכת ניהול</span></a><div class="grp">עבודה יומית</div>`+
+ document.getElementById('side').innerHTML=`<a class="lg" href="v2.html" aria-label="מולה דיגיטל, מסך הבית"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="132" height="60"><span>מערכת ניהול</span></a><div class="grp">עבודה יומית</div>`+
   items.map(([k,t,b])=>`<button class="nv ${view===k?'on':''}" onclick="go('${k}')">${svg({home:'home',board:'board',leads:'leads',people:'people',tasks:'tasks',chat:'chat'}[k])}${t}${b?`<em>${b}</em>`:''}</button>`).join('')+
   `<div class="grp">בדרך אליך</div>`+[['inbox','תיבת הודעות'],['cal','יומן']].map(([i,t])=>`<div class="nv soon">${svg(i)}${t}<em>בקרוב</em></div>`).join('')+
   `<div class="grp">ניהול</div><button class="nv ${view==='ceo'?'on':''}" onclick="go('ceo')">${svg('chart')}לוח בקרה למנכ"ל</button>`+(LIVE&&ME.role!=='member'?`<button class="nv ${view==='log'?'on':''}" onclick="go('log')">${svg('log')}יומן פעילות</button>`:'')+
-  (LIVE?`<div class="grp">כסף ומכירות</div><a class="nv" href="hatzaot.html">${svg('quote')}הצעות מחיר</a><a class="nv" href="kesef.html">${svg('cash')}חדר בקרה כספי</a><div style="margin-top:auto"></div>`:`<button class="nv" style="margin-top:auto;font-size:13px;color:var(--mut)" onclick="try{localStorage.removeItem('mula-crm-demo')}catch(e){};S=seed();go('home');toast('נתוני הדוגמה אופסו')">איפוס נתוני הדוגמה</button>`)+(LIVE?`<button class="onl" onclick="sessModal()" aria-label="מי מחובר עכשיו"><i></i><span>${SESS?`מחוברים עכשיו: ${SESS.length===1?'מכשיר אחד':SESS.length+' מכשירים'}`:'מי מחובר עכשיו'}</span><small>ניהול</small></button>`:'')+`<button class="me" onclick="${LIVE?'setMenu()':''}" aria-label="הגדרות וחשבון"><span>${esc((ME.name||'משה מולה')[0])}</span><div>${esc(ME.name||'משה מולה')}<small>${ME.role==='member'?'משתמש':'מנהל'} · הגדרות</small></div>${svg('gear')}</button>`;
- document.getElementById('bnav').innerHTML=items.map(([k,t,b])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${svg(k)}${t}${b?`<em>${String(b).split(' ')[0]}</em>`:''}</button>`).join('')+(LIVE?`<button onclick="location.href='hatzaot.html'">${svg('quote')}הצעות</button><button onclick="location.href='kesef.html'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></svg>כספים</button>`:'');
+  (LIVE?`<div class="grp">כסף ומכירות</div><a class="nv" href="hatzaot-v2.html">${svg('quote')}הצעות מחיר</a><a class="nv" href="kesef-v2.html">${svg('cash')}חדר בקרה כספי</a><div style="margin-top:auto"></div>`:`<button class="nv" style="margin-top:auto;font-size:13px;color:var(--mut)" onclick="try{localStorage.removeItem('mula-crm-demo')}catch(e){};S=seed();go('home');toast('נתוני הדוגמה אופסו')">איפוס נתוני הדוגמה</button>`)+(LIVE?`<button class="onl" onclick="sessModal()" aria-label="מי מחובר עכשיו"><i></i><span>${SESS?`מחוברים עכשיו: ${SESS.length===1?'מכשיר אחד':SESS.length+' מכשירים'}`:'מי מחובר עכשיו'}</span><small>ניהול</small></button>`:'')+`<button class="me" onclick="${LIVE?'setMenu()':''}" aria-label="הגדרות וחשבון"><span>${esc((ME.name||'משה מולה')[0])}</span><div>${esc(ME.name||'משה מולה')}<small>${ME.role==='member'?'משתמש':'מנהל'} · הגדרות</small></div>${svg('gear')}</button>`;
+ const dn=S&&S.contacts?mDue().n:0,oth=['leads','tasks','ceo','log','chat'].includes(view),un=newLeads().length+(LIVE?chatUnread():0);
+ document.getElementById('bnav').innerHTML=`<button class="${view==='home'?'on':''}" onclick="go('home')">${svg('home')}היום${dn?`<em>${dn>99?'99+':dn}</em>`:''}</button><button class="${view==='board'?'on':''}" onclick="go('board')">${svg('board')}מכירות</button><button class="x-plus" onclick="mAdd()" aria-label="הוספה"><i>${svg('plus')}</i></button><button class="${view==='people'?'on':''}" onclick="go('people',null)">${svg('people')}לקוחות</button><button class="${oth?'on':''}" onclick="mMore()">${svg('more')}עוד${un?`<em>${un}</em>`:''}</button>`;
 }
-function go(v,id){view=v;if(id!==undefined)sel=id;try{const h=v==='people'&&sel?sel:(v==='home'?'':v);if(location.hash.slice(1)!==h)history.replaceState(null,'',h?'#'+h:location.pathname)}catch(e){}render();window.scrollTo(0,0)}
-function fromHash(){const h=location.hash.slice(1);if(['board','leads','people','tasks','ceo','log','chat'].includes(h))view=h;else if(h&&S.contacts.some(c=>c.id===h)){view='people';sel=h}}
-addEventListener('hashchange',()=>{fromHash();render()})
-function hero(title,sub,slim){if(slim)return`<section class="hero slim"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="srow"><div><h1>${title}</h1><p>${sub}</p></div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div></div></section>`;return`<section class="hero"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div><h1>${title}</h1><p>${sub}</p></section>`}
+function go(v,id){if(MOB()&&(v!=='people'||id!==sel))mTab='deal';view=v;if(id!==undefined)sel=id;try{const h=v==='people'&&sel?sel:(v==='home'?'':v);if(location.hash.slice(1)!==h){const u=h?'#'+h:location.pathname+location.search;if(MOB())mPush(u);else history.replaceState(null,'',u)}}catch(e){}render();window.scrollTo(0,0)}
+function fromHash(){const h=location.hash.slice(1);if(MOB()){if(!h)view='home';if(h==='people')sel=null;if(h==='add'||h==='more'){view='home';mOpen=h==='add'?mAdd:mMore;history.replaceState(null,'',location.pathname+location.search)}}if(['board','leads','people','tasks','ceo','log','chat'].includes(h))view=h;else if(h&&S.contacts.some(c=>c.id===h)){view='people';sel=h}}
+addEventListener('hashchange',()=>{if(!S||!S.contacts||MOB()&&Date.now()-mPops<400)return;fromHash();render()})
+function hero(title,sub,slim){if(MOB())return mHero(title,view==='log'?'':sub);if(slim)return`<section class="hero slim"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="srow"><div><h1>${title}</h1><p>${sub}</p></div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div></div></section>`;return`<section class="hero"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div><h1>${title}</h1><p>${sub}</p></section>`}
 
 function cardHTML(d){const c=C(d.cid);const won=d.stage===4,lost=d.stage===5;const late=!won&&!lost&&!!d.nextDate&&d.nextDate<iso(TODAY);return`<div class="card ${isNew(d)?'new':''} ${late?'late':''}" role="button" tabindex="0" draggable="true" ondragstart="event.dataTransfer.setData('t','${d.id}')" onclick="go('people','${d.cid}')" onkeydown="if(event.key==='Enter')go('people','${d.cid}')"><span class="nm" title="${esc(c.biz)}">${esc(c.biz)}</span><small>${won?(MO(d)?'<span class="rt">ריטיינר חודשי פעיל</span>':'עסקה סגורה')+(d.service&&!/סאמיט|ריטיינר/.test(d.service)?' · '+esc(d.service):d.service&&/ניהול קמפיינים|אחסון/.test(d.service)?' · '+esc(d.service.split(' · ')[0]):''):lost?(d.loss?'לא רלוונטי: '+esc(d.loss):'לא רלוונטי'):isNew(d)?'נכנס '+ago(d.created):!d.next?'<span class="nx">אין צעד הבא</span>':(late?'באיחור: ':'')+esc(d.next)+(late||!d.nextDate?'':' · '+heDate(d.nextDate))}</small>${d.statusNote?`<span class="stchip">${esc(d.statusNote)}</span>`:''}${c.phone?`<span class="cph"><span dir="ltr">${esc(c.phone)}</span>${waChip(c.phone)}</span>`:''}<span class="val"><span class="vchip">${money(OT(d),MO(d),1)}</span>${d.link?` <a href="${esc(d.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:12px;font-weight:600;color:#7A2BD4;margin-inline-start:6px">הצעה ↖</a>`:''}</span><select class="mv" aria-label="העברה לשלב" onclick="event.stopPropagation()" onchange="const d=S.deals.find(x=>x.id==='${d.id}');+this.value===5?lossModal(d):setStage(d,+this.value)">${STAGES.map((s,i)=>`<option value="${i}" ${d.stage===i?'selected':''}>${i===d.stage?'שלב: ':'העברה ל'}${s}</option>`).join('')}</select></div>`}
 function boardHTML(n){return`<div class="board" style="--n:${n}">${STAGES.slice(0,n).map((s,i)=>{const ds=S.deals.filter(d=>d.stage===i);return`<div class="bc" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="drop(event,${i})"><h4><span>${s}</span><em>${ds.length}</em></h4>${n>5?`<div class="sum">${money(sOT(ds),sMO(ds),1)}</div>`:''}${ds.map(cardHTML).join('')}</div>`}).join('')}</div>`}
@@ -733,7 +958,7 @@ function ceoV(){
  const att=open.map(d=>({d,late:d.nextDate&&d.nextDate<iso(TODAY),none:!d.next})).filter(x=>x.late||x.none).sort((a,b)=>(a.d.nextDate||'').localeCompare(b.d.nextDate||'')).slice(0,7);
  const big=[...open].sort((a,b)=>(OT(b)+MO(b)*12)-(OT(a)+MO(a)*12)).slice(0,5);
  const pills=[[30,'30 יום'],[90,'3 חודשים'],[365,'שנה']].map(([v,t])=>`<button class="pill ${CP===v?'on':''}" onclick="CP=${v};render()">${t}</button>`).join('');
- return `<section class="hero">${hero('','',true).match(/<div class="mtop">[\s\S]*?<\/div>/)?.[0]||''}<h1>לוח בקרה למנכ"ל</h1><p>התמונה המלאה של המכירות שלך, במקום אחד</p><div class="cpills">${pills}</div></section>
+ return (MOB()?hero('לוח מנכ"ל')+`<div class="x-fil">${pills}</div>`:`<section class="hero">${hero('','',true).match(/<div class="mtop">[\s\S]*?<\/div>/)?.[0]||''}<h1>לוח בקרה למנכ"ל</h1><p>התמונה המלאה של המכירות שלך, במקום אחד</p><div class="cpills">${pills}</div></section>`)+`
  <div class="wrap"><div class="kpis">
   <div class="k"><div class="l">לידים חדשים</div><div class="v">${leads.length}</div><span class="s">${delta(leads.length,leadsPrev.length)} מול התקופה הקודמת</span></div>
   <div class="k"><div class="l">נסגרו בתקופה</div><div class="v">${wonP.length}</div><span class="s">${money(sOT(wonP),sMO(wonP),1)} ${delta(wonP.length,wonPrev.length)}</span></div>
@@ -744,7 +969,7 @@ function ceoV(){
   <div class="k"><div class="l">ריטיינר חודשי מלקוחות שנסגרו</div><div class="v sm">${money(0,mrr,1)}</div><span class="s">${won.filter(d=>MO(d)).length} לקוחות בריטיינר</span></div>
   <div class="k"><div class="l">עסקה ממוצעת (חד־פעמי)</div><div class="v sm">${money(avg,0,1)}</div><span class="s">לפי ${won.length} עסקאות שנסגרו</span></div>
   <div class="k"><div class="l">זמן ממוצע עד סגירה</div><div class="v">${cyc===null?'—':cyc<1?'פחות מיום':cyc+' ימים'}</div><span class="s">מהליד ועד הסגירה, בתקופה</span></div>
-  <div class="k"><div class="l">הצעות שנצפו ולא נחתמו</div><div class="v">${LIVE?qSeen.length:'—'}</div><span class="s">${LIVE?`${qOpen.length} הצעות פתוחות · <a href="hatzaot.html">להצעות</a>`:'זמין במערכת החיה'}</span></div>
+  <div class="k"><div class="l">הצעות שנצפו ולא נחתמו</div><div class="v">${LIVE?qSeen.length:'—'}</div><span class="s">${LIVE?`${qOpen.length} הצעות פתוחות · <a href="hatzaot-v2.html">להצעות</a>`:'זמין במערכת החיה'}</span></div>
  </div>
  <div class="cgrid2">
   <div class="panel"><div class="ph"><b>משפך המכירות</b><span class="mut">כמה עסקאות בכל שלב, ובכמה כסף</span></div>
@@ -765,7 +990,7 @@ function ceoV(){
    ${att.length?att.map(({d,late})=>`<button class="ar" onclick="go('people','${d.cid}')"><span><b>${esc(C(d.cid).biz)}</b><small>${late?'באיחור מ־'+heDate(d.nextDate)+': '+esc(d.next):'אין צעד הבא'}</small></span><em>${money(OT(d),MO(d),1)}</em></button>`).join(''):'<div class="empty">הכל מעודכן. אין עסקאות תקועות.</div>'}</div>
   <div class="panel"><div class="ph"><b>העסקאות הגדולות בצנרת</b><span class="mut">לפי שווי שנתי</span></div>
    ${big.map(d=>`<button class="ar" onclick="go('people','${d.cid}')"><span><b>${esc(C(d.cid).biz)}</b><small>${STAGES[d.stage]}${d.statusNote?' · '+esc(d.statusNote):''}</small></span><em>${money(OT(d),MO(d),1)}</em></button>`).join('')||'<div class="empty">אין עסקאות פתוחות</div>'}
-   ${LIVE?`<a class="lnk" href="kesef.html" style="display:inline-block;margin-top:10px">להכנסות בפועל, בחדר הבקרה הכספי ←</a>`:''}</div>
+   ${LIVE?`<a class="lnk" href="kesef-v2.html" style="display:inline-block;margin-top:10px">להכנסות בפועל, בחדר הבקרה הכספי ←</a>`:''}</div>
  </div></div>`}
 function home(){
  const open=S.deals.filter(d=>d.stage<4);const wk=S.deals.filter(d=>Date.now()-d.created<7*864e5).length;
@@ -809,7 +1034,7 @@ function detail(c){if(!c.id)return'';const d=S.deals.filter(x=>x.cid===c.id).sor
   <div class="chd-act">
    ${ph?`<a class="act call" href="tel:${esc(ph)}">${svg('phone')}<span>שיחה</span></a><a class="act wa" href="${waUrl(ph)}" target="_blank" rel="noopener">${svg('wa')}<span>וואטסאפ</span></a>`:`<button class="act miss" onclick="editC('${c.id}')">${svg('phone')}<span>להוסיף טלפון</span></button>`}
    ${em?`<button class="act" onclick="mailMenu('${c.id}')">${svg('mail')}<span>מייל</span></button>`:''}
-   ${LIVE?`<a class="act" href="hatzaot.html#new=${c.id}">${svg('quote')}<span>הצעת מחיר</span></a>`:''}
+   ${LIVE?`<a class="act" href="hatzaot-v2.html#new=${c.id}">${svg('quote')}<span>הצעת מחיר</span></a>`:''}
    <button class="act" onclick="addTask('${c.id}')">${svg('check')}<span>משימה</span></button>
    ${LIVE?`<button class="act" onclick="chOpen('c:${c.id}')">${svg('chat')}<span>שיחה פנימית</span></button>`:''}
   </div>
@@ -830,7 +1055,7 @@ function dealCard(c,d){const lost=d.stage===5,won=d.stage===4;const late=!won&&!
  const steps=STAGES.slice(0,5).map((s,i)=>`<button class="stp ${i<d.stage&&!lost?'done':''} ${i===d.stage?'cur':''}" onclick="setStage(S.deals.find(x=>x.id==='${d.id}'),${i})" title="${s}"><i></i><span>${s}</span></button>`).join('');
  const num=(k,v,l)=>`<label class="fld"><span>${l}</span><div class="nin"><input inputmode="numeric" value="${v?(+v).toLocaleString('he-IL'):''}" placeholder="0" onfocus="this.value=this.value.replace(/\\D/g,'')" onchange="setNext('${d.id}','${k}',+this.value.replace(/\\D/g,'')||0)"><em>₪${k==='monthly'?' לחודש':''}</em></div></label>`;
  return`<section class="panel deal"><div class="ph"><b>העסקה</b>${lost?`<span class="lostb">לא רלוונטי${d.loss?' · '+esc(d.loss):''}</span>`:`<button class="lnk mut" onclick="lossModal(S.deals.find(x=>x.id==='${d.id}'))">סימון כלא רלוונטי</button>`}</div>
- <div class="stps ${lost?'off':''}">${steps}</div>
+ ${MOB()?`<button class="x-st" onclick="mMove('${d.id}')"><span class="sdot s${d.stage}"></span>${STAGES[d.stage]}<small>לשנות שלב</small></button>`:''}<div class="stps ${lost?'off':''}">${steps}</div>
  <div class="dgrid">
   <label class="fld wide"><span>השירות</span><input value="${esc(d.service||'')}" placeholder="למשל: אתר ומעטפת שיווק" onchange="setNext('${d.id}','service',this.value.trim())"></label>
   ${num('oneTime',OT(d),'חד־פעמי')}${num('monthly',MO(d),'ריטיינר')}
@@ -888,7 +1113,7 @@ function chatUnread(){if(!CM)return 0;let n=0;for(const[k,v]of Object.entries(CM
 async function chatMeta(){if(!LIVE)return;try{CM=await api('chat_meta');if(view!=='chat')nav();else drawChList()}catch(e){}}
 async function chatPull(ch,full){const L=CMSG[ch]||(CMSG[ch]=[]);const after=full?0:(L.length?L[L.length-1].id:0);try{const r=await api('chat_list&ch='+encodeURIComponent(ch)+'&after='+after+'&since='+encodeURIComponent(CSINCE[ch]||'9999'));CSINCE[ch]=r.now;let ch2=false;for(const m of r.rows){const i=L.findIndex(x=>x.id===m.id);if(i>=0)L[i]=m;else L.push(m);ch2=true}L.sort((a,b)=>a.id-b.id);if(ch2||full)return true}catch(e){}return false}
 function markSeen(ch){const L=CMSG[ch]||[];if(L.length){CSEEN[ch]=L[L.length-1].id;try{localStorage.setItem('mula-seen',JSON.stringify(CSEEN))}catch(e){}}}
-function chatV(){if(!CM)chatMeta();return`<div class="slk"><aside class="slk-l" id="chl">${chList()}</aside><section class="slk-m"><header class="slk-h" id="chh">${chHead()}</header><div class="slk-msgs" id="chm" role="log" aria-live="polite"></div><div class="slk-c"><div class="sugg" id="sugg"></div><textarea id="cin" rows="1" placeholder="${CH==='bot'?'למשל: דיברתי עם אתי דנה, אחזור אליה מחר בבוקר':(CH.startsWith('g:')?'הודעה לערוץ '+esc(chName(CH).slice(2)):'הודעה ל'+esc(chName(CH)))+' · @ לתיוג חבר צוות · # לתיוג לקוח'}" onkeydown="chKey(event)" oninput="chInput(this)"></textarea><button class="slk-send" onclick="chSend()" aria-label="שליחה">${svg('send')}</button></div></section></div>`}
+function chatV(){if(!CM)chatMeta();return(MOB()?mTop("צ'אט"):'')+`<div class="slk"><aside class="slk-l" id="chl">${chList()}</aside><section class="slk-m"><header class="slk-h" id="chh">${chHead()}</header><div class="slk-msgs" id="chm" role="log" aria-live="polite"></div><div class="slk-c"><div class="sugg" id="sugg"></div><textarea id="cin" rows="1" placeholder="${CH==='bot'?'למשל: דיברתי עם אתי דנה, אחזור אליה מחר בבוקר':(CH.startsWith('g:')?'הודעה לערוץ '+esc(chName(CH).slice(2)):'הודעה ל'+esc(chName(CH)))+' · @ לתיוג חבר צוות · # לתיוג לקוח'}" onkeydown="chKey(event)" oninput="chInput(this)"></textarea><button class="slk-send" onclick="chSend()" aria-label="שליחה">${svg('send')}</button></div></section></div>`}
 function chList(){if(!CM)return'<div class="empty sm">טוען...</div>';const it=(ch,ic,label,extra='')=>{const l=(CM.last||{})[ch];const un=ch!=='bot'&&l&&l.last>(CSEEN[ch]||0);return`<button class="chi ${CH===ch?'on':''} ${un?'un':''}" onclick="chOpen('${ch}')">${ic}<span>${esc(label)}</span>${extra}${un?'<i></i>':''}</button>`};
  const others=CM.users.filter(u=>!u.me);const cl=Object.keys(CM.last||{}).filter(k=>k.startsWith('c:')&&C(k.slice(2))).sort((a,b)=>CM.last[b].last-CM.last[a].last);
  return it('bot',`<span class="chic bot">${svg('spark')}</span>`,'העוזר','<em>מעדכן כרטיסים</em>')+
@@ -932,7 +1157,7 @@ function fabMount(){let b=document.getElementById('fab');if(!b){b=document.creat
 function fabCtxC(){return view==='people'&&sel&&C(sel)?C(sel):null}
 function fabToggle(on){FAB_OPEN=typeof on==='boolean'?on:!FAB_OPEN;const p=document.getElementById('fbox'),b=document.getElementById('fab');b.classList.toggle('open',FAB_OPEN);p.classList.toggle('on',FAB_OPEN);if(!FAB_OPEN)return;
  p.innerHTML=`<div class="fbh"><b>${svg('spark')}העוזר</b>${LIVE?`<button onclick="fabToggle(false);CH='bot';go('chat')">כל ההיסטוריה</button>`:''}<button onclick="fabToggle(false)" aria-label="סגירה">✕</button></div><div class="fbb" id="fbb"></div><div class="fbctx" id="fbctx" hidden></div><div class="fbc"><textarea id="fbin" rows="1" placeholder="מה קרה? כתוב לי ואני אעדכן" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();fabSend()}" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea><button onclick="fabSend()" aria-label="שליחה">${svg('send')}</button></div>`;
- fabCtx();fabDraw();setTimeout(()=>document.getElementById('fbin')?.focus(),30);
+ fabCtx();fabDraw();if(!MOB())setTimeout(()=>document.getElementById('fbin')?.focus(),30);
  if(LIVE&&!fabToggle.pulled){fabToggle.pulled=1;chatPull('bot',!CMSG.bot).then(fabDraw)}}
 function fabCtx(){const el=document.getElementById('fbctx');if(!el)return;const c=fabCtxC();el.hidden=!c;if(c)el.textContent='פתוח עכשיו: '+c.biz+'. אם לא תכתוב שם של לקוח, העדכון ייכנס לכרטיס הזה.'}
 function fabDraw(){const box=document.getElementById('fbb');if(!box)return;const L=(CMSG.bot||[]).slice(-8);
@@ -1026,13 +1251,13 @@ function infoBlock(c){const row=(l,v,href)=>`<div class="ir"><span>${l}</span>${
  return`<div class="b info" style="margin-bottom:16px"><div class="l" style="display:flex;justify-content:space-between;align-items:center"><span>פרטי הלקוח</span><button class="btn3" onclick="editC('${c.id}')">עריכת פרטים</button></div><div class="igrid">${row('עיר',c.city)}${row('תחום',c.industry)}${row('אתר',c.website,site)}${row('מקור',c.source)}${row('סוג',c.type)}</div>
  <div class="l" style="margin-top:14px">מה הוא ביקש, ומה חשוב לדעת עליו</div><textarea rows="${Math.max(3,(c.notes||'').split('\n').length)}" placeholder="מה הלקוח ביקש, מה כאב לו, מה סיכמנו בשיחה" onchange="setC('${c.id}','notes',this.value)" class="nta">${esc(c.notes||'')}</textarea></div>`}
 function setNext(id,k,v){const d=S.deals.find(x=>x.id===id);d[k]=v;save();toast(k==='statusNote'?'המצב עודכן':k==='link'||k==='details'?'ההצעה עודכנה':k==='oneTime'||k==='monthly'?'הסכום עודכן':'הצעד הבא עודכן');nav()}
-function addNote(cid){const i=document.getElementById('note');const txt=i.value.trim();if(!txt)return;S.events.push({id:uid(),cid,text:txt,ts:Date.now()});save();render();const w=parseWhen(txt);if(w){addTask(cid,{title:'לחזור ל'+(C(cid).name||C(cid).biz),date:w.date,time:w.time,note:txt,hint:w.label})}else toast('ההערה נוספה',null,['להפוך למשימה',()=>addTask(cid,{note:txt})])}
+function addNote(cid){const i=document.getElementById('note');const txt=i.value.trim();if(!txt)return;i.value='';S.events.push({id:uid(),cid,text:txt,ts:Date.now()});save();render();const w=parseWhen(txt);if(w){addTask(cid,{title:'לחזור ל'+(C(cid).name||C(cid).biz),date:w.date,time:w.time,note:txt,hint:w.label})}else toast('ההערה נוספה',null,['להפוך למשימה',()=>addTask(cid,{note:txt})])}
 
 function tasksV(){const t0=iso(TODAY);let ts=[...S.tasks].sort((a,b)=>a.done-b.done||(a.date+a.time).localeCompare(b.date+b.time));
  const f={today:t=>!t.done&&t.date<=t0,late:t=>!t.done&&t.date<t0,next:t=>!t.done&&t.date>t0,done:t=>t.done,all:()=>true};ts=ts.filter(f[taskF]);
  return hero('משימות',`${openT().length} משימות להיום · ${S.tasks.filter(f.late).length} באיחור`,1)+`<div class="wrap"><div class="panel"><div class="bar"><div class="pills">${[['today','להיום'],['late','באיחור'],['next','הבאות'],['done','בוצעו'],['all','הכול']].map(([k,t])=>`<button class="pill ${taskF===k?'on':''}" onclick="taskF='${k}';render()">${t}</button>`).join('')}</div><button class="btn3" style="margin-right:auto" onclick="addTask()">+ משימה חדשה</button></div>${ts.length?ts.map(t=>taskRow(t)).join(''):'<div class="empty">אין כאן משימות</div>'}</div></div>`}
 
-function modal(h){document.getElementById('mbox').innerHTML='<button class="mcl" onclick="closeM();if(S)render()" aria-label="סגירה">✕</button>'+h;document.getElementById('modal').classList.add('on');setTimeout(()=>{const f=document.querySelector('#mbox input');f&&f.focus()},50)}
+function modal(h){document.getElementById('mbox').innerHTML='<button class="mcl" onclick="closeM();if(S)render()" aria-label="סגירה">✕</button>'+h;document.getElementById('modal').classList.add('on');document.getElementById('mbox').scrollTop=0;document.getElementById('mbox').classList.remove('full');if(!MOB())setTimeout(()=>{const f=document.querySelector('#mbox input');f&&f.focus()},50)}
 if(!window.__mesc){window.__mesc=1;addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modal').classList.contains('on')){closeM();if(S)render()}});document.getElementById('modal').addEventListener('mousedown',e=>{if(e.target.id==='modal'){closeM();if(S)render()}})}
 function closeM(){document.getElementById('modal').classList.remove('on')}
 document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
@@ -1073,9 +1298,126 @@ function scrollMap(){const m={},cnt={};document.querySelectorAll('#main *').forE
 function scrollBack(m){const cnt={};document.querySelectorAll('#main *').forEach(e=>{const k=e.id||e.className;if(!k)return;cnt[k]=(cnt[k]||0)+1;const v=m[k+'#'+cnt[k]];if(v){e.scrollTop=v[0];e.scrollLeft=v[1]}})}
 // Every re-render keeps you where you were: page scroll, the contact list, the board, and the field you were typing in.
 function render(){const y=scrollY,sm=scrollMap(),ae=document.activeElement,aid=ae&&ae.id&&ae.closest&&ae.closest('#main')?ae.id:'';let ss=null;try{ss=[ae.selectionStart,ae.selectionEnd]}catch(e){}
- render0();scrollBack(sm);scrollTo({top:y,behavior:'instant'});
+ const nt=document.getElementById('note'),nv=nt&&nt.value,ns=sel;render0();if(nv&&ns===sel){const n2=document.getElementById('note');if(n2&&!n2.value)n2.value=nv}scrollBack(sm);scrollTo({top:y,behavior:'instant'});
  if(aid){const f=document.getElementById(aid);if(f&&f!==document.activeElement){f.focus({preventScroll:true});try{if(ss&&ss[0]!=null)f.setSelectionRange(ss[0],ss[1])}catch(e){}}}}
-function render0(){nav();const m=document.getElementById('main');m.innerHTML={home,board:boardV,leads:leadsV,people:peopleV,tasks:tasksV,ceo:ceoV,log:logV,chat:chatV}[view]();if(view==='chat')chatAfter();fabMount();if(view==='people'){drawPeople();const b=document.getElementById('backb');if(b&&innerWidth<=860)b.style.display='inline-block'}}
+function render0(){nav();const m=document.getElementById('main');m.innerHTML=MOB()&&MV[view]?MV[view]():{home,board:boardV,leads:leadsV,people:peopleV,tasks:tasksV,ceo:ceoV,log:logV,chat:chatV}[view]();if(view==='chat')chatAfter();fabMount();if(MOB())return mAfter();if(view==='people'){drawPeople();const b=document.getElementById('backb');if(b&&innerWidth<=860)b.style.display='inline-block'}}
+// ================= mobile app layer: its own screens, same data and same actions =================
+const MOB=()=>matchMedia('(max-width:860px)').matches;
+matchMedia('(max-width:860px)').addEventListener('change',()=>{if(S&&S.contacts)render()});
+ICON.search='<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';ICON.back='<path d="m9 5 7 7-7 7"/>';ICON.plus='<path d="M12 5v14M5 12h14"/>';ICON.more='<path d="M4 7h16M4 12h16M4 17h16"/>';ICON.clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ICON.move='<path d="M20 12H5M11 6l-6 6 6 6"/>';
+let mStage=null,mTab='deal',mTask='now',mType='all',mShow=40;
+const dealOf=cid=>S.deals.filter(x=>x.cid===cid).sort((a,b)=>b.created-a.created)[0];
+const D=id=>S.deals.find(x=>x.id===id);
+const yearly=d=>OT(d)+MO(d)*12;
+const lateBy=s=>Math.round((TODAY-new Date(s+'T00:00:00'))/864e5);
+const dueTag=s=>{if(!s)return'<span class="x-tag">בלי תאריך</span>';const n=lateBy(s);return n>0?`<span class="x-tag late">${n===1?'באיחור מאתמול':n===2?'באיחור של יומיים':`באיחור של ${n} ימים`}</span>`:n===0?'<span class="x-tag today">היום</span>':`<span class="x-tag">${heDate(s)}</span>`};
+// Everything that waits for you: tasks, and follow-ups that sit on open deals.
+function mDue(){const t0=iso(TODAY);const ts=S.tasks.filter(t=>!t.done&&t.date<=t0).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const cov=new Set(ts.map(t=>t.cid+'|'+t.title));
+ const ds=S.deals.filter(d=>d.stage<4&&(!d.next||(d.nextDate&&d.nextDate<=t0))&&!cov.has(d.cid+'|'+d.next)).sort((a,b)=>(a.stage===0?0:1)-(b.stage===0?0:1)||yearly(b)-yearly(a));
+ return{ts,ds,n:ts.length+ds.length}}
+function mTop(title,o={}){return`<header class="x-top">${o.back?`<button class="x-ib bk" onclick="mBack()" aria-label="חזרה">${svg('back')}</button>`:''}${o.logo?`<img class="x-logo" src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="74" height="34"><span class="x-gap"></span>`:`<h1 class="${o.back?'fd':''}">${title}</h1>`}<button class="x-ib" onclick="mSearch()" aria-label="חיפוש">${svg('search')}</button><button class="x-ib" onclick="fabToggle(true)" aria-label="העוזר">${svg('spark')}</button></header>`}
+function mHero(title,sub){return mTop(title)+(sub?`<div class="x-sub"><p>${sub}</p></div>`:'')}
+const callA=(p,t)=>p?`<a class="c" href="tel:${esc(p)}">${svg('phone')}${t?'שיחה':''}</a>`:'';
+const waA=(p,t)=>p?`<a class="w" href="${waUrl(p)}" target="_blank" rel="noopener" aria-label="וואטסאפ">${svg('wa')}${t?'וואטסאפ':''}</a>`:'';
+// a deal that needs action
+function mDeal(d,o={}){const c=C(d.cid),ph=(c.phone||'').trim(),m=money(OT(d),MO(d),1),open=d.stage<4;
+ return`<article class="x-c"><button class="x-cb" onclick="go('people','${d.cid}')"><span class="t"><b>${esc(c.biz)}</b>${o.stage?`<span class="chip2 st s${d.stage}">${STAGES[d.stage]}</span>`:''}</span><div class="do">${open?(d.next?esc(d.next):'אין צעד הבא, כדאי לקבוע אחד'):d.stage===5?(d.loss?'הסיבה: '+esc(d.loss):'לא רלוונטי'):esc(d.service||'עסקה סגורה')}</div>
+ <span class="mt">${isNew(d)&&!o.stage?'<span class="x-tag ok">נכנס היום</span>':''}${open&&d.next?dueTag(d.nextDate):''}${m!=='—'?`<span class="x-tag m">${m}</span>`:''}${d.statusNote?`<span class="x-tag n">${esc(d.statusNote)}</span>`:''}</span></button>
+ <div class="x-a">${callA(ph,1)}${waA(ph,1)}${!ph?`<button onclick="editC('${c.id}')">${svg('phone')}להוסיף טלפון</button>`:''}${o.stage?`<button class="g" onclick="mNext('${d.id}')">${svg('check')}טיפלתי</button>`:`<button class="g" onclick="mMove('${d.id}')">${svg('move')}שלב</button>`}</div></article>`}
+function mRow(c,d,sub){const ph=(c.phone||'').trim();return`<div class="x-r"><button onclick="go('people','${c.id}')">${avHTML(c)}<span class="i"><b>${esc(c.biz)}</b><small>${sub}</small></span></button>${ph?`<a href="tel:${esc(ph)}" aria-label="שיחה אל ${esc(c.biz)}">${svg('phone')}</a><a class="w" href="${waUrl(ph)}" target="_blank" rel="noopener" aria-label="וואטסאפ אל ${esc(c.biz)}">${svg('wa')}</a>`:''}</div>`}
+const stTxt=d=>`<span class="sdot s${d?d.stage:9}"></span>${d?STAGES[d.stage]:'בלי עסקה'}`;
+
+// ---------- today ----------
+function mHome(){const h=new Date().getHours(),hi=h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';const nm=(ME.name||'משה').split(' ')[0];const du=mDue(),wait=S.deals.filter(d=>d.stage===3).length,wk=S.deals.filter(d=>Date.now()-d.created<7*864e5).length,mrr=sMO(S.deals.filter(d=>d.stage===4)),nl=newLeads().length;
+ const top=[...du.ts.map(t=>taskRow(t)),...du.ds.map(d=>mDeal(d,{stage:1}))].slice(0,5);const mx=Math.max(1,...[0,1,2,3].map(i=>S.deals.filter(d=>d.stage===i).length));
+ const rec=[...S.deals].sort((a,b)=>b.created-a.created).slice(0,4);
+ return mTop('',{logo:1})+`<div class="x-sub"><h2>${hi}, ${esc(nm)}</h2><p>${TODAY.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})}${du.n?` · <b>${du.n===1?'דבר אחד מחכה':du.n+' דברים מחכים'} לטיפול</b>`:' · הכול מטופל'}${nl?` · ${nl===1?'ליד חדש אחד':nl+' לידים חדשים'}`:''}</p></div>
+ <div class="wrap"><div class="x-k"><button class="${du.n?'hot':''}" onclick="mTask='now';go('tasks')"><span>לטפל עכשיו</span><b>${du.n}</b></button><button onclick="mStage=3;go('board')"><span>הצעות שמחכות לתשובה</span><b>${wait}</b></button><button onclick="leadF.src='';go('leads')"><span>לידים חדשים השבוע</span><b>${wk}</b></button><button onclick="go('ceo')"><span>ריטיינר חודשי פעיל</span><b>${ils(mrr)}</b></button></div>
+ <div class="x-h"><b>מתחילים מכאן</b>${du.n>top.length?`<button onclick="mTask='now';go('tasks')">לכל ה־${du.n}</button>`:''}</div>
+ <div class="x-l">${top.join('')||'<div class="x-e"><b>אין מה לרדוף אחריו היום</b>כל המשימות והמעקבים מטופלים.</div>'}</div>
+ <div class="x-h"><b>איפה עומדות העסקאות</b></div><div class="x-p">${[0,1,2,3].map(i=>{const n=S.deals.filter(d=>d.stage===i).length;return`<button onclick="mStage=${i};go('board')"><span>${STAGES[i]}</span><i><u style="width:${n/mx*100}%"></u></i><b>${n}</b></button>`}).join('')}</div>
+ <div class="x-h"><b>לידים אחרונים</b><button onclick="go('leads')">לכולם</button></div><div class="x-l">${rec.map(d=>mRow(C(d.cid),d,`${ago(d.created)}${C(d.cid).source?' · '+esc(C(d.cid).source):''}`)).join('')}</div></div>`}
+
+// ---------- sales: one stage at a time, full width ----------
+function mBoard(){if(mStage===null){mStage=[3,2,1,0].find(i=>S.deals.some(d=>d.stage===i))??0}
+ const ds=S.deals.filter(d=>d.stage===mStage).sort((a,b)=>mStage>3?b.created-a.created:(a.nextDate||'9').localeCompare(b.nextDate||'9'));const m=money(sOT(ds),sMO(ds),1);
+ return mHero('מכירות')+`<nav class="x-fil" id="xfil" aria-label="שלבי המכירה">${STAGES.map((s,i)=>`<button class="${mStage===i?'on':''}" onclick="mSetStage(${i})">${s}<em>${S.deals.filter(d=>d.stage===i).length}</em></button>`).join('')}</nav>
+ <div class="wrap" id="xsw"><div class="x-sum"><span>${ds.length===1?'עסקה אחת':ds.length+' עסקאות'}</span>${m!=='—'?`<b>${m}</b>`:''}</div><div class="x-l">${ds.map(d=>mDeal(d)).join('')||'<div class="x-e"><b>אין כאן עסקאות</b>אפשר להחליק הצידה, או לבחור שלב אחר למעלה.</div>'}</div></div>`}
+function mSetStage(i){mStage=i;render();scrollTo({top:0,behavior:'instant'})}
+function mMove(id){const d=D(id);modal(`<h3>לאיזה שלב להעביר?</h3><p>${esc(C(d.cid).biz)}</p>${STAGES.map((s,i)=>`<button class="x-o ${i===d.stage?'on':''}" onclick="${i===d.stage?'closeM()':i===5?`lossModal(D('${id}'))`:`closeM();setStage(D('${id}'),${i})`}"><span class="sdot s${i}"></span>${s}${i===d.stage?'<small>כאן עכשיו</small>':''}</button>`).join('')}`)}
+// "I handled it": log what was done, set the next step and its date in two taps
+function mNext(id){const d=D(id);const dd=n=>{const x=new Date(TODAY);x.setDate(x.getDate()+n);return iso(x)};const ch=[['מחר',1],['בעוד 3 ימים',3],['בעוד שבוע',7],['בעוד חודש',30]];
+ modal(`<h3>${esc(C(d.cid).biz)}</h3><p>${d.next?'מה שהיה לעשות: '+esc(d.next):'עוד לא נקבע צעד הבא'}</p>
+ <label class="x-lb">מה קרה? (לא חובה, נכנס לציר הזמן)<input class="inp" id="xn1" placeholder="למשל: דיברנו, מחכה לאישור"></label>
+ <label class="x-lb">הצעד הבא<input class="inp" id="xn2" value="${esc(d.next||'')}"></label>
+ <div class="x-lb" style="margin-bottom:6px">מתי לחזור לזה?</div><div class="x-d">${ch.map(([t,n])=>`<button type="button" onclick="mNextSave('${id}','${dd(n)}')">${t}<small>${new Date(dd(n)+'T00:00:00').toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'})}</small></button>`).join('')}</div>
+ <label class="x-lb">או תאריך אחר<input class="inp" type="date" min="${iso(TODAY)}" onchange="if(this.value)mNextSave('${id}',this.value)"></label>
+ <button class="x-o" onclick="mMove('${id}')">${svg('move')}להעביר לשלב אחר</button>`)}
+function mNextSave(id,date){const d=D(id),o={next:d.next,nextDate:d.nextDate};const a=document.getElementById('xn1').value.trim(),b=document.getElementById('xn2').value.trim();if(!b){toast('צריך לכתוב מה הצעד הבא');document.getElementById('xn2').focus();return}
+ let ev=null;if(a){ev={id:uid(),cid:d.cid,text:a,ts:Date.now()};S.events.push(ev)}d.next=b;d.nextDate=date;save();closeM();render();toast('נקבע מעקב: '+heDate(date),()=>{Object.assign(d,o);if(ev)S.events=S.events.filter(e=>e!==ev);save();render()})}
+
+// ---------- leads ----------
+const digits=s=>String(s||'').replace(/\D/g,'');
+function hit(c,x){x=x.trim().toLowerCase();if(!x)return true;const dg=digits(x);const d=dealOf(c.id);if(/^[\d\s+()-]+$/.test(x)&&dg)return digits(c.phone).includes(dg);return[c.biz,c.name,c.email,c.city,c.industry,c.notes,d&&d.service,d&&d.statusNote].join(' ').toLowerCase().includes(x)}
+const seBox=(ph,v,fn)=>`<div class="x-se">${svg('search')}<input type="search" enterkeyhint="search" autocomplete="off" placeholder="${ph}" aria-label="${ph}" value="${esc(v)}" oninput="${fn}"></div>`;
+function mLeadList(){let ds=[...S.deals].sort((a,b)=>b.created-a.created).filter(d=>(!leadF.src||C(d.cid).source===leadF.src)&&hit(C(d.cid),leadF.q));return(ds.slice(0,mShow).map(d=>mRow(C(d.cid),d,`${stTxt(d)} · ${ago(d.created)}`)).join('')||'<div class="x-e"><b>לא נמצאו לידים</b>אפשר לנסות שם אחר או מקור אחר.</div>')+(ds.length>mShow?`<button class="btn2" style="min-height:50px" onclick="mShow+=40;render()">להציג עוד</button>`:'')}
+function mLeads(){window.PILLS=['',...new Set(S.contacts.map(c=>c.source).filter(Boolean))];const n=s=>S.deals.filter(d=>!s||C(d.cid).source===s).length;return mHero('לידים')+`<nav class="x-fil" id="xfil" aria-label="סינון לפי מקור">${PILLS.map((s,i)=>`<button class="${leadF.src===s?'on':''}" onclick="leadF.src=PILLS[${i}];render()">${esc(s)||'כל המקורות'}<em>${n(s)}</em></button>`).join('')}</nav><div class="wrap">${seBox('שם, טלפון או עסק',leadF.q,"leadF.q=this.value;document.getElementById('xl').innerHTML=mLeadList()")}<div class="x-l" id="xl">${mLeadList()}</div></div>`}
+
+// ---------- clients and contacts ----------
+const MT={all:['כולם',()=>true],act:['לקוחות פעילים',c=>c.type==='לקוח פעיל'],open:['בתהליך',c=>S.deals.some(d=>d.cid===c.id&&d.stage<4)],off:['לא רלוונטי',c=>{const d=dealOf(c.id);return d&&d.stage===5}]};
+function mPeopleList(){const L=S.contacts.filter(MT[mType][1]).filter(c=>hit(c,q)).sort((a,b)=>a.biz.localeCompare(b.biz,'he'));return L.map(c=>mRow(c,0,stTxt(dealOf(c.id))+(c.name&&c.name!==c.biz?' · '+esc(c.name):''))).join('')||'<div class="x-e"><b>לא נמצאו אנשי קשר</b>אפשר לנסות שם, טלפון או עיר.</div>'}
+function mPeople(){if(sel&&C(sel).id)return mCard(C(sel));return mHero('לקוחות')+`<nav class="x-fil" id="xfil" aria-label="סינון">${Object.entries(MT).map(([k,[t,f]])=>`<button class="${mType===k?'on':''}" onclick="mType='${k}';render()">${t}<em>${S.contacts.filter(f).length}</em></button>`).join('')}</nav><div class="wrap">${seBox('שם, טלפון או עיר',q,"q=this.value;document.getElementById('xl').innerHTML=mPeopleList()")}<div class="x-l" id="xl">${mPeopleList()}</div></div>`}
+function mCard(c){const d=dealOf(c.id),ph=(c.phone||'').trim(),em=(c.email||'').trim();const ev=S.events.filter(e=>e.cid===c.id).sort((a,b)=>b.ts-a.ts),ts=S.tasks.filter(t=>t.cid===c.id).sort((a,b)=>a.done-b.done||a.date.localeCompare(b.date)),ot=ts.filter(t=>!t.done).length;
+ const sub=[c.name&&c.name!==c.biz?c.name:'',c.industry,c.city].filter(Boolean).map(esc).join(' · ');const val=d?money(OT(d),MO(d),1):'—';
+ const body={deal:()=>`${d?dealCard(c,d):'<div class="x-e"><b>אין עסקה לאיש הקשר הזה</b></div>'}<section class="panel"><div class="ph"><b>מה הוא ביקש, ומה חשוב לזכור</b></div><textarea rows="${Math.max(4,(c.notes||'').split('\n').length)}" placeholder="מה הלקוח ביקש, מה כאב לו, מה סיכמנו" onchange="setC('${c.id}','notes',this.value)" class="nta">${esc(c.notes||'')}</textarea></section>`,
+  tasks:()=>`<button class="btn" onclick="addTask('${c.id}')">+ משימה חדשה</button><div class="x-l">${ts.map(t=>taskRow(t,0)).join('')||'<div class="x-e"><b>אין משימות ללקוח הזה</b></div>'}</div>`,
+  log:()=>`<section class="panel"><div class="addrow"><input class="inp" id="note" enterkeyhint="done" placeholder="מה קרה? למשל: אחזור אליו מחר" aria-label="רישום חדש בציר הזמן" onkeydown="if(event.key==='Enter')addNote('${c.id}')"><button class="btn3" onclick="addNote('${c.id}')">הוספה</button></div>${ev.map(e=>`<div class="ev"><i></i><div class="evb"><span class="evx"><button onclick="editEv('${e.id}')" aria-label="עריכה">${svg('edit')}</button><button onclick="delEv('${e.id}')" aria-label="מחיקה">${svg('trash')}</button></span><b>${esc(e.text)}</b>${e.msg?`<p class="evmsg">${esc(e.msg)}</p>`:''}<small>${ago(e.ts)}</small></div></div>`).join('')||'<div class="empty">אין עדיין רישומים</div>'}</section>`,
+  info:()=>`${contactCard(c)}${sourceCard(c)}${LIVE?`<button class="btn2" style="min-height:52px" onclick="chOpen('c:${c.id}')">שיחה פנימית על הלקוח</button>`:''}`}[mTab]();
+ return mTop(esc(c.biz),{back:1})+`<section class="x-id"><div class="r">${avHTML(c)}<div><h2>${esc(c.biz)}</h2>${sub?`<p>${sub}</p>`:''}<div class="ph1">${ph?`<span dir="ltr" style="font-size:15px;font-weight:600">${esc(ph)}</span>`:''}</div></div></div>
+ <div class="chips">${d?`<span class="chip2 st s${d.stage}">${STAGES[d.stage]}</span>`:''}${c.type==='לקוח פעיל'?'<span class="chip2 ok">לקוח פעיל</span>':''}${val!=='—'?`<span class="chip2 money">${val}</span>`:''}</div>
+ <div class="x-q">${ph?`<a class="c" href="tel:${esc(ph)}">${svg('phone')}שיחה</a><a class="w" href="${waUrl(ph)}" target="_blank" rel="noopener">${svg('wa')}וואטסאפ</a>`:`<button class="miss" onclick="editC('${c.id}')">${svg('phone')}להוסיף טלפון</button>`}${em?`<button onclick="mailMenu('${c.id}')">${svg('mail')}מייל</button>`:''}${LIVE?`<a href="hatzaot-v2.html#new=${c.id}">${svg('quote')}הצעה</a>`:''}<button onclick="addTask('${c.id}')">${svg('tasks')}משימה</button></div></section>
+ <nav class="x-seg" aria-label="חלקי הכרטיס">${[['deal','עסקה'],['tasks','משימות'+(ot?` (${ot})`:'')],['log','ציר זמן'],['info','פרטים']].map(([k,t])=>`<button class="${mTab===k?'on':''}" onclick="mSetTab('${k}')">${t}</button>`).join('')}</nav><div class="wrap"><div class="x-l">${body}</div></div>`}
+function mSetTab(k){const s=document.querySelector('.x-seg'),pin=s&&s.getBoundingClientRect().top<=60;mTab=k;render();if(pin){const i=document.querySelector('.x-id');scrollTo({top:i?i.offsetHeight:0,behavior:'instant'})}}
+
+// ---------- tasks and follow-ups in one list ----------
+function mTasks(){const t0=iso(TODAY),du=mDue();const nx=[...S.tasks.filter(t=>!t.done&&t.date>t0).map(t=>[t.date+t.time,taskRow(t)]),...S.deals.filter(d=>d.stage<4&&d.next&&(!d.nextDate||d.nextDate>t0)&&!S.tasks.some(t=>!t.done&&t.cid===d.cid&&t.title===d.next)).map(d=>[d.nextDate||'9',mDeal(d,{stage:1})])].sort((a,b)=>a[0].localeCompare(b[0]));const dn=S.tasks.filter(t=>t.done).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ const e=(b,t)=>`<div class="x-e"><b>${b}</b>${t}</div>`;
+ const body=mTask==='now'?(du.n?(du.ts.length?`<div class="x-h" style="margin-top:4px"><b>משימות</b></div><div class="x-l">${du.ts.map(t=>taskRow(t)).join('')}</div>`:'')+(du.ds.length?`<div class="x-h" style="${du.ts.length?'':'margin-top:4px'}"><b>מעקבים על עסקאות</b></div><div class="x-l">${du.ds.map(d=>mDeal(d,{stage:1})).join('')}</div>`:''):e('הכול מטופל','אין משימות או מעקבים שמחכים לך היום.')):mTask==='next'?`<div class="x-l">${nx.map(x=>x[1]).join('')||e('אין משהו מתוכנן קדימה','')}</div>`:`<div class="x-l">${dn.map(t=>taskRow(t)).join('')||e('עוד לא סומנו משימות שבוצעו','')}</div>`;
+ return mHero('משימות ומעקבים')+`<nav class="x-fil" id="xfil" aria-label="סינון משימות">${[['now','לטפל עכשיו',du.n],['next','בהמשך',nx.length],['done','בוצעו',dn.length]].map(([k,t,n])=>`<button class="${mTask===k?'on':''}" onclick="mTask='${k}';render();scrollTo({top:0,behavior:'instant'})">${t}<em>${n}</em></button>`).join('')}</nav><div class="wrap">${body}<button class="btn" style="margin-top:14px" onclick="addTask()">+ משימה חדשה</button></div>`}
+
+// ---------- sheets: more, quick add, search ----------
+function mMore(){const nl=newLeads().length,du=mDue().n,it=(k,ic,t,n)=>`<button class="${view===k?'on':''}" onclick="closeM();${k==='tasks'?"mTask='now';":''}go('${k}')">${svg(ic)}${t}${n?`<em>${n}</em>`:''}</button>`;
+ modal(`<h3>כל המערכת</h3><div class="x-g">${it('tasks','tasks','משימות ומעקבים',du)}${it('leads','leads','לידים',nl)}${LIVE?`<a href="hatzaot-v2.html">${svg('quote')}הצעות מחיר</a><a href="kesef-v2.html">${svg('cash')}כספים</a>`:''}${it('ceo','chart','לוח מנכ"ל')}${LIVE?it('chat','chat',"צ'אט",chatUnread()):''}<button onclick="closeM();fabToggle(true)">${svg('spark')}העוזר</button>${LIVE&&ME.role!=='member'?it('log','log','יומן פעילות'):''}${LIVE?`<button onclick="setMenu()">${svg('gear')}הגדרות</button>`:''}</div>${LIVE&&ME.role!=='member'?`<button class="x-o" style="margin-top:8px" onclick="sessModal()">${svg('shield')}מי מחובר עכשיו${SESS?`<small>${SESS.length===1?'מכשיר אחד':SESS.length+' מכשירים'}</small>`:''}</button>`:''}`)}
+function mAdd(){const c=view==='people'&&sel?C(sel):null;modal(`<h3>מה להוסיף?</h3>${c&&c.id?`<p>הכרטיס הפתוח: ${esc(c.biz)}</p>`:'<p></p>'}
+ <button class="x-o" onclick="addLead()">${svg('leads')}ליד חדש</button><button class="x-o" onclick="addTask('${c&&c.id?c.id:''}')">${svg('tasks')}משימה חדשה${c&&c.id?'<small>ללקוח הזה</small>':''}</button>${LIVE?`<a class="x-o" href="hatzaot-v2.html#new${c&&c.id?'='+c.id:''}">${svg('quote')}הצעת מחיר${c&&c.id?'<small>ללקוח הזה</small>':''}</a>`:''}<button class="x-o" onclick="closeM();fabToggle(true)">${svg('spark')}לספר לעוזר מה קרה</button>`)}
+let RECENT=[];try{RECENT=JSON.parse(localStorage.getItem('mula-recent')||'[]')}catch(e){}
+function mSeen(id){RECENT=[id,...RECENT.filter(x=>x!==id)].slice(0,8);try{localStorage.setItem('mula-recent',JSON.stringify(RECENT))}catch(e){}}
+function mFound(x){const L=x.trim()?S.contacts.filter(c=>hit(c,x)).slice(0,30):RECENT.map(C).filter(c=>c.id);return(x.trim()?'':L.length?'<div class="x-h" style="margin-top:4px"><b>נפתחו לאחרונה</b></div>':'')+`<div class="x-l">${L.map(c=>mRow(c,0,stTxt(dealOf(c.id))+(c.name&&c.name!==c.biz?' · '+esc(c.name):'')).replace('onclick="go(','onclick="closeM();go(')).join('')||(x.trim()?`<div class="x-e"><b>לא נמצא</b>אין במערכת "${esc(x)}".</div>`:'<div class="x-e">מחפשים לפי שם, עסק, טלפון, מייל, עיר או שירות.</div>')}</div>`}
+function mSearch(){modal(`<h3>חיפוש</h3><div style="height:8px"></div>${seBox('שם, טלפון, מייל או שירות','',"document.getElementById('xf').innerHTML=mFound(this.value)")}<div id="xf">${mFound('')}</div>`);document.getElementById('mbox').classList.add('full');document.querySelector('#mbox input').focus()}
+
+// ---------- moving around: the phone's own back button walks back through the screens ----------
+new MutationObserver(()=>{if(MOB()&&document.getElementById('modal').classList.contains('on'))document.getElementById('toast').classList.remove('on')}).observe(document.getElementById('modal'),{attributes:true,attributeFilter:['class']});
+const mOver=()=>document.getElementById('modal').classList.contains('on')||FAB_OPEN;
+function mBack(){if(history.state&&history.state.in)history.back();else go('people',null)}
+function mPush(url){try{history.replaceState({...(history.state||{}),y:scrollY},'');history.pushState({in:1},'',url)}catch(e){}}
+let mPops=0;
+addEventListener('popstate',e=>{if(!S||!S.contacts||!MOB())return;if(mOver()){closeM();if(FAB_OPEN)fabToggle(false);if(mWas)history.pushState(mWas.st,'',mWas.url);return}
+ mPops=Date.now();fromHash();render();mWas={st:history.state,url:location.href};scrollTo({top:(e.state&&e.state.y)||0,behavior:'instant'})});
+let mWas=null,mOpen=null;
+if('scrollRestoration'in history&&MOB())history.scrollRestoration='manual';
+// hide the bottom bar while the keyboard is open
+const isTxt=e=>e&&e.matches&&e.matches('input:not([type=checkbox]):not([type=date]):not([type=time]),textarea');
+document.addEventListener('focusin',e=>{if(MOB()&&isTxt(e.target))document.body.classList.add('kb')});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!isTxt(document.activeElement))document.body.classList.remove('kb')},60));
+// swipe between sales stages (right-to-left order, like the tabs)
+let mT=null;
+document.addEventListener('touchstart',e=>{mT=view==='board'&&MOB()&&!mOver()&&e.touches.length===1&&e.target.closest('#xsw')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!mT)return;const t=e.changedTouches[0],dx=t.clientX-mT[0],dy=t.clientY-mT[1];mT=null;if(Math.abs(dx)<80||Math.abs(dy)>50)return;const i=mStage+(dx>0?1:-1);if(i>=0&&i<STAGES.length)mSetStage(i)},{passive:true});
+function mAfter(){const f=document.getElementById('xfil'),o=f&&f.querySelector('.on');if(o){const a=o.getBoundingClientRect(),b=f.getBoundingClientRect();if(a.left<b.left+8||a.right>b.right-8)f.scrollLeft+=(a.left+a.width/2)-(b.left+b.width/2)}const h1=document.querySelector('.x-top h1.fd');if(h1)h1.classList.toggle('on',scrollY>70);if(view==='people'&&sel)mSeen(sel);if(mOpen){const f=mOpen;mOpen=null;setTimeout(f,0)}mWas={st:history.state,url:location.href}}
+addEventListener('scroll',()=>{const h=document.querySelector('.x-top h1.fd');if(h)h.classList.toggle('on',scrollY>70)},{passive:true});
+const MV={home:mHome,board:mBoard,leads:mLeads,people:mPeople,tasks:mTasks};
+
 boot();
 </script>
 </body>
