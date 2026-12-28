@@ -2,8 +2,10 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7A2BD4">
+<link rel="manifest" href="manifest.json">
 <title>חדר בקרה כספי | מולה דיגיטל</title>
 <link rel="icon" href="https://muladigital.co.il/assets/favicon.png">
 <link rel="apple-touch-icon" href="https://muladigital.co.il/assets/apple-touch-icon.png">
@@ -79,9 +81,88 @@ tr:last-child td{border-bottom:0}
 .inp{border-radius:12px}
 .panel,.k{border-radius:20px}
 .chip{border-radius:999px}
+/* ================= mobile layer: same bars and targets as the main system ================= */
+.x-top,.bnav,#xbar{display:none}
+@media(max-width:860px){
+ :root{--gb:linear-gradient(90deg,#6421BC,#AE226B 55%,#CB3C17);--mut:#655F7A;--nav:64px}
+ html{-webkit-text-size-adjust:100%}
+ body{-webkit-tap-highlight-color:transparent;padding-bottom:calc(var(--nav) + 20px + env(safe-area-inset-bottom))}
+ button,a,select,label,summary{touch-action:manipulation}
+ .x-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;min-height:58px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px 14px;background:var(--gb);color:#fff}
+ .x-top b{flex:1;font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .x-ib{width:44px;height:44px;display:grid;place-items:center;color:#fff}.x-ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .x-new{min-height:44px;border-radius:13px;border:0;background:#fff;color:#6421BC;font:inherit;font-weight:700;font-size:15px;padding:0 16px}
+ .eding .x-new{display:none}
+ .hero{margin:0!important;border-radius:0 0 22px 22px!important;padding:2px 16px 16px!important;background:var(--gb)}
+ .hero .top,.hero h1{display:none}
+ .sub{font-size:14.5px;margin:0;opacity:1}
+ .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:0 16px}.pills::-webkit-scrollbar{display:none}
+ .pill{flex:none;min-height:44px;font-size:14.5px;border-color:#ffffff55}
+ .pill.on{color:#6421BC}
+ .wrap{padding:0 12px!important;margin-top:14px!important}
+ .panel,.k{box-shadow:0 1px 3px #2a0f5212!important}
+ .k{min-width:0;padding:13px 15px!important}.k .l{font-size:13.5px;line-height:1.3}.k .v{font-size:24px!important}.k .s{line-height:1.45}
+ .grid{gap:12px;margin-top:12px;grid-template-columns:minmax(0,1fr)}
+ .ph{flex-wrap:wrap;gap:2px 10px}
+ .inp{font-size:16px!important;min-height:48px}
+ .bnav{display:flex;align-items:stretch;position:fixed;bottom:0;right:0;left:0;z-index:40;background:#fff;padding:0 4px env(safe-area-inset-bottom);height:calc(var(--nav) + env(safe-area-inset-bottom));box-shadow:0 -1px 0 #E6E0EF,0 -8px 24px -14px #4a1a8a44}
+ .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:500;color:#5D5770;text-decoration:none;border-radius:14px}
+ .bnav a.on{color:#7A2BD4;font-weight:700}
+ .bnav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .bnav .x-plus{flex:0 0 70px}.bnav .x-plus i{width:54px;height:54px;border-radius:18px;background:var(--g);display:grid;place-items:center;margin-top:-18px;box-shadow:0 8px 18px -6px #7A2BD499,0 0 0 4px #fff}
+ .bnav .x-plus svg{width:28px;height:28px;stroke:#fff;stroke-width:2.3}
+ .eding .bnav,.kb .bnav{display:none}
+ /* quote cards */
+ .ql{display:flex;flex-direction:column;gap:10px}
+ .qc{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+ .qb{display:block;width:100%;text-align:right;background:none;border:0;font:inherit;color:inherit;padding:13px 14px}
+ .qb:active,.qa>*:active{background:var(--soft)}
+ .qt{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.qt b{font-size:16px;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+ .st{font-size:13px}.st.draft{color:#4E4862}.st.imported{color:#5D5770}
+ .qs{display:block;font-size:14px;color:var(--mut);margin-top:2px}.qm{display:block;font-size:17px;font-weight:800;margin:5px 0 1px}
+ .qa{display:flex;border-top:1px solid var(--line)}
+ .qa>*{flex:1;min-height:48px;display:grid;place-items:center;background:none;border:0;font:inherit;font-size:14.5px;font-weight:600;color:#6A23C0;text-decoration:none}
+ .qa>*+*{border-inline-start:1px solid var(--line)}
+ .ib{min-height:44px;padding:0 16px;font-size:14px}a.ib{line-height:44px}
+ /* quote editor: the total and the send button never leave the screen */
+ .ed{gap:12px;grid-template-columns:minmax(0,1fr)!important}
+ .f label{font-size:14px}
+ .x{width:44px;height:44px;font-size:24px}
+ .li .r1{grid-template-columns:1.5fr 54px 1fr 44px!important;grid-template-areas:"n n n x" "k q p p"!important}
+ .li .inp{padding-inline:10px}.li select.inp{padding-inline:8px 2px}
+ .eding .pills{display:none}
+ .li textarea.inp{font-size:16px}
+ .chip{min-height:44px;font-size:14px;padding:6px 14px}.chips{gap:8px}
+ .b1,.b2{min-height:52px;font-size:16px}
+ .eding{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ .eding #xbar{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:41;background:#fff;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 #E6E0EF,0 -8px 24px -14px #4a1a8a44}
+ #xbar span{flex:1;min-width:0;font-size:13px;color:var(--mut);line-height:1.35}#xbar span b{display:block;font-size:17px;color:var(--ink)}
+ #xbar button{min-height:52px;border:0;border-radius:15px;background:var(--gb);color:#fff;font:inherit;font-size:16px;font-weight:700;padding:0 20px}
+ .kb.eding #xbar{display:none}
+ .mod{align-items:flex-end;padding:0}
+ .mbox{max-width:none;border-radius:24px 24px 0 0;max-height:92dvh;padding:24px 16px calc(16px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(var(--nav) + 26px + env(safe-area-inset-bottom));font-size:15px;width:max-content;max-width:calc(100vw - 24px);border-radius:15px}
+ /* money tables become short cards */
+ table.mt,table.mt tbody{display:block}
+ table.mt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+ table.mt tr:first-child{display:none}table.mt tr:last-child{border:0}
+ table.mt td{padding:0!important;border:0;font-size:14.5px}table.mt td.hide-m{display:none}
+ table.mt td:first-child{font-size:15.5px;font-weight:700;overflow-wrap:anywhere}
+ table.mt .num{font-size:16px;text-align:left}
+ table.mt.a td:nth-child(5){grid-area:1/2}table.mt.a td:nth-child(4){text-align:left}
+ table.mt.a td:nth-child(6){grid-column:1/-1;display:flex;gap:8px;margin-top:4px}
+ table.mt.a td:nth-child(4):before{content:'ממתין ';color:var(--mut);font-weight:400}
+ table.mt td .lnk{display:grid!important;place-items:center;flex:1;min-height:44px;margin:0;border-radius:12px;background:#F1E8FC;font-size:14.5px}
+ table.mt.b td:nth-child(3){grid-area:1/2}
+ table.mt.c td:nth-child(4){grid-area:1/2}table.mt.c td:nth-child(2),table.mt.c td:nth-child(3){grid-column:1/-1}
+ .settled table{padding:0 12px}.settled summary{line-height:1.6;min-height:44px}
+ .foot{padding:18px 16px}
+ .cmp .v{font-size:21px}
+}
 </style>
 </head>
 <body>
+<div class="x-top"><a class="x-ib bk" id="xbk" href="./" aria-label="חזרה למערכת"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a><b id="xt">כספים</b></div>
 <header class="hero">
   <div class="top"><a class="brand" href="./" aria-label="חזרה למערכת"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="104" height="47"></a><a class="back" href="./">← חזרה למערכת</a></div>
   <h1>חדר בקרה כספי</h1>
@@ -181,13 +262,13 @@ function render(){
   </div>
   <section class="panel" style="margin-top:16px">
     <div class="ph"><b>ממתין לתשלום</b><span>דרישות תשלום, חשבונות עסקה וחשבוניות מס שלא נסגרו</span></div>
-    ${settled.length?`<details class="settled"><summary>${settled.length} מסמכים שסאמיט עדיין מסמן כפתוחים, אבל הקבלות של אותו לקוח מכסות אותם (גם בתשלומים). לא נספרו כחוב.</summary><div style="overflow-x:auto"><table><tr><th>לקוח</th><th>מסמך פתוח</th><th>קבלות שכיסו</th><th>סכום</th></tr>${settled.map(({d,m})=>`<tr><td>${esc(d.cust)}</td><td><span class="tag">${TYPES[d.type]||d.type}</span> #${d.no} · ${fmt(d.date)}</td><td><span class="ok">${m.map(x=>(TYPES[x.type]||x.type)+' #'+x.no+' · '+fmt(x.date)).join('<br>')}</span></td><td class="num">${ils(d.val)}</td></tr>`).join('')}</table></div><p class="note">אם אחד מהם לא באמת שולם, כדאי לבדוק בסאמיט. כדי שייעלמו מסאמיט עצמו, סוגרים שם את הדרישה.</p></details>`:''}
-    ${open.length?`<div style="overflow-x:auto"><table><tr><th>לקוח</th><th>מסמך</th><th class="hide-m">תאריך</th><th>ממתין</th><th>סכום</th><th></th></tr>${open.map(d=>{const a=age(d);return`<tr><td><b>${esc(d.cust)}</b></td><td><span class="tag">${TYPES[d.type]||d.type}</span> <span class="hide-m" style="color:var(--mut)">#${d.no}</span></td><td class="hide-m">${fmt(d.date)}</td><td class="${a>30?'late':''}">${a>0?a+' ימים':'היום'}</td><td class="num">${rem[d.id]?`${ils(d.val-rem[d.id])}<br><small style="color:var(--mut);font-weight:500">מתוך ${ils(d.val)}, שולם חלקית</small>`:ils(d.val)}</td><td>${d.pdf?`<a class="lnk" href="${esc(d.pdf)}" target="_blank" rel="noopener">מסמך</a>`:''}${d.pay?`<a class="lnk" href="${esc(d.pay)}" target="_blank" rel="noopener">קישור לתשלום</a>`:''}</td></tr>`}).join('')}</table></div>`:'<div class="empty ok">אין מסמכים פתוחים. כל מה שיצא שולם.</div>'}
+    ${settled.length?`<details class="settled"><summary>${settled.length} מסמכים שסאמיט עדיין מסמן כפתוחים, אבל הקבלות של אותו לקוח מכסות אותם (גם בתשלומים). לא נספרו כחוב.</summary><div style="overflow-x:auto"><table class="mt c"><tr><th>לקוח</th><th>מסמך פתוח</th><th>קבלות שכיסו</th><th>סכום</th></tr>${settled.map(({d,m})=>`<tr><td>${esc(d.cust)}</td><td><span class="tag">${TYPES[d.type]||d.type}</span> #${d.no} · ${fmt(d.date)}</td><td><span class="ok">${m.map(x=>(TYPES[x.type]||x.type)+' #'+x.no+' · '+fmt(x.date)).join('<br>')}</span></td><td class="num">${ils(d.val)}</td></tr>`).join('')}</table></div><p class="note">אם אחד מהם לא באמת שולם, כדאי לבדוק בסאמיט. כדי שייעלמו מסאמיט עצמו, סוגרים שם את הדרישה.</p></details>`:''}
+    ${open.length?`<div style="overflow-x:auto"><table class="mt a"><tr><th>לקוח</th><th>מסמך</th><th class="hide-m">תאריך</th><th>ממתין</th><th>סכום</th><th></th></tr>${open.map(d=>{const a=age(d);return`<tr><td><b>${esc(d.cust)}</b></td><td><span class="tag">${TYPES[d.type]||d.type}</span> <span class="hide-m" style="color:var(--mut)">#${d.no}</span></td><td class="hide-m">${fmt(d.date)}</td><td class="${a>30?'late':''}">${a>0?a+' ימים':'היום'}</td><td class="num">${rem[d.id]?`${ils(d.val-rem[d.id])}<br><small style="color:var(--mut);font-weight:500">מתוך ${ils(d.val)}, שולם חלקית</small>`:ils(d.val)}</td><td>${d.pdf?`<a class="lnk" href="${esc(d.pdf)}" target="_blank" rel="noopener">מסמך</a>`:''}${d.pay?`<a class="lnk" href="${esc(d.pay)}" target="_blank" rel="noopener">קישור לתשלום</a>`:''}</td></tr>`}).join('')}</table></div>`:'<div class="empty ok">אין מסמכים פתוחים. כל מה שיצא שולם.</div>'}
   </section>
   <div class="grid">
     <section class="panel">
       <div class="ph"><b>דרישות תשלום ${pl}</b><span>${sentInP.length} מסמכים</span></div>
-      ${sentInP.length?`<div style="overflow-x:auto"><table><tr><th>לקוח</th><th class="hide-m">תאריך</th><th>סכום</th><th>מצב</th></tr>${sentInP.sort((a,b)=>day(b.date)-day(a.date)).map(d=>`<tr><td>${esc(d.cust)}</td><td class="hide-m">${fmt(d.date)}</td><td class="num">${ils(d.val)}</td><td>${d.closed?'<span class="ok">שולם</span>':d.closed===false?'<span class="late">פתוח</span>':'—'}</td></tr>`).join('')}</table></div>`:'<div class="empty">לא יצאו דרישות תשלום בתקופה הזו</div>'}
+      ${sentInP.length?`<div style="overflow-x:auto"><table class="mt b"><tr><th>לקוח</th><th class="hide-m">תאריך</th><th>סכום</th><th>מצב</th></tr>${sentInP.sort((a,b)=>day(b.date)-day(a.date)).map(d=>`<tr><td>${esc(d.cust)}</td><td class="hide-m">${fmt(d.date)}</td><td class="num">${ils(d.val)}</td><td>${d.closed?'<span class="ok">שולם</span>':d.closed===false?'<span class="late">פתוח</span>':'—'}</td></tr>`).join('')}</table></div>`:'<div class="empty">לא יצאו דרישות תשלום בתקופה הזו</div>'}
     </section>
     <section class="panel">
       <div class="ph"><b>מה בדרך מהלוח</b><span>לפי ההצעות הפתוחות</span></div>
@@ -212,6 +293,22 @@ document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{document.querySelec
     document.getElementById('app').innerHTML=`<div class="panel state">${e&&e.auth?'צריך להתחבר למערכת. <a href="./">לכניסה</a>':e&&e.sumit?'סאמיט החזיר שגיאה: '+esc(e.sumit):'לא הצלחתי לטעון את הנתונים. נסו לרענן.'}</div>`;
   }
 })();
+</script>
+<nav class="bnav" id="bnav"></nav>
+<script>
+// mobile bars shared with the main system
+function MOB(){return matchMedia('(max-width:860px)').matches}
+(()=>{const sv=(p)=>'<svg viewBox="0 0 24 24">'+p+'</svg>';
+document.getElementById('bnav').innerHTML='<a href="./">'+sv('<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>')+'היום</a><a href="./#board">'+sv('<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>')+'מכירות</a><a class="x-plus" href="./#add" aria-label="הוספה"><i>'+sv('<path d="M12 5v14M5 12h14"/>')+'</i></a><a href="./#people">'+sv('<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/>')+'לקוחות</a><a class="on" href="./#more">'+sv('<path d="M4 7h16M4 12h16M4 17h16"/>')+'עוד</a>';
+const T=e=>e&&e.matches&&e.matches('input:not([type=checkbox]):not([type=date]),textarea');
+document.addEventListener('focusin',e=>{if(T(e.target))document.body.classList.add('kb')});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!T(document.activeElement))document.body.classList.remove('kb')},60));
+matchMedia('(max-width:860px)').addEventListener('change',()=>{if(typeof list==='function'&&!E)list()});
+document.getElementById('xbk').addEventListener('click',e=>{if(typeof E!=='undefined'&&E){e.preventDefault();document.querySelector('#pills .pill').click()}})})();
+function xSync(){document.getElementById('xt').textContent=document.getElementById('h1').textContent}
+function xBar(t,locked){xSync();let b=document.getElementById('xbar');if(!b){b=document.createElement('div');b.id='xbar';document.body.appendChild(b)}
+ b.innerHTML='<span>לפני מע"מ<b>'+money(t.o,t.m)+'</b></span>'+(locked?'<button onclick="dup(E.id)">שכפול</button>':'<button onclick="saveQ(\'sent\')">שמירה ושליחה</button>')}
+
 </script>
 </body>
 </html>
