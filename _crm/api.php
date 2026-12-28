@@ -1067,12 +1067,18 @@ if ($action === 'debt_set') {
   $pdo->prepare('INSERT OR REPLACE INTO debts(workspace_id,cust,contact_id,n,at,promise,stop,note) VALUES(?,?,?,?,?,?,?,?)')->execute([$ws, $cust, $o['contact_id'], $o['n'], $o['at'], $o['promise'], $o['stop'], $o['note']]);
   log_me('edit', 'עדכן גבייה', $cust, (string)($b['log'] ?? '')); out(['ok' => true]);
 }
-if ($action === 'backup_info') { if (!$owner) out(['error' => 'owner'], 403); $c = cfg(); $l = glob(DB_DIR . '/backups/crm-*.sqlite') ?: []; sort($l); out(['local' => count($l), 'last' => $l ? substr(basename(end($l)), 4, 10) : '', 'set' => !empty($c['backup_pass']), 'every' => $c['backup_every'] ?? 'week', 'at' => $c['backup_at'] ?? '', 'err' => (int)($c['backup_err'] ?? 0), 'to' => $c['owner_emails'][0] ?? '', 'can' => class_exists('ZipArchive') && method_exists('ZipArchive', 'setEncryptionName')]); }
+if ($action === 'backup_info') { if (!$owner) out(['error' => 'owner'], 403); $c = cfg(); $l = glob(DB_DIR . '/backups/crm-*.sqlite') ?: []; sort($l); out(['local' => count($l), 'last' => $l ? substr(basename(end($l)), 4, 10) : '', 'set' => !empty($c['backup_pass']), 'auto' => (int)($c['backup_auto'] ?? 0), 'every' => $c['backup_every'] ?? 'week', 'at' => $c['backup_at'] ?? '', 'err' => (int)($c['backup_err'] ?? 0), 'to' => $c['owner_emails'][0] ?? '', 'can' => class_exists('ZipArchive') && method_exists('ZipArchive', 'setEncryptionName')]); }
 if ($action === 'backup_save') {
   csrf(); if (!$owner) out(['error' => 'owner'], 403); $b = body(); $p = (string)($b['pass'] ?? ''); $a = ['backup_every' => ($b['every'] ?? '') === 'day' ? 'day' : 'week'];
-  if ($p !== '') { if (mb_strlen($p) < 10) out(['error' => 'weak'], 400); $a['backup_pass'] = $p; } elseif (empty(cfg()['backup_pass'])) out(['error' => 'weak'], 400);
+  if (!empty($b['auto']) && empty(cfg()['backup_pass'])) { // the server makes its own key; nobody types it, and it goes to the owner in a mail of its own
+    $abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; $p = ''; for ($i = 0; $i < 20; $i++) $p .= ($i && $i % 5 === 0 ? '-' : '') . $abc[random_int(0, strlen($abc) - 1)];
+    cfg_save($a + ['backup_pass' => $p, 'backup_auto' => 1]); log_me('security', 'הפעיל גיבוי חיצוני');
+    notify_owner('קוד לפתיחת הגיבויים של מערכת הלקוחות', 'זה הקוד שפותח את קובצי הגיבוי: ' . $p . ' . צריך אותו רק אם יום אחד יהיה צורך לשחזר. לא למחוק את המייל הזה.', base_url() . '/'); out(['ok' => true]);
+  }
+  if ($p !== '') { if (mb_strlen($p) < 10) out(['error' => 'weak'], 400); $a['backup_pass'] = $p; $a['backup_auto'] = 0; } elseif (empty(cfg()['backup_pass'])) out(['error' => 'weak'], 400);
   cfg_save($a); log_me('security', 'עדכן את הגיבוי החיצוני'); out(['ok' => true]);
 }
+if ($action === 'backup_key') { csrf(); if (!$owner) out(['error' => 'owner'], 403); log_me('security', 'הציג את קוד הגיבוי'); out(['key' => !empty(cfg()['backup_auto']) ? (string)(cfg()['backup_pass'] ?? '') : '']); }
 if ($action === 'backup_send') { csrf(); if (!$owner) out(['error' => 'owner'], 403); $c = cfg(); if (!empty($c['backup_at']) && strtotime($c['backup_at']) > time() - 60) out(['error' => 'wait'], 429); if (!backup_mail()) out(['error' => 'send'], 500); log_me('security', 'שלח גיבוי למייל'); out(['ok' => true, 'to' => $c['owner_emails'][0] ?? '']); }
 if ($action === 'backup_dl') {
   if (!$owner) out(['error' => 'owner'], 403); $p = (string)(cfg()['backup_pass'] ?? ''); $f = $p !== '' ? backup_zip($p) : null; if (!$f) out(['error' => 'pass'], 400); log_me('security', 'הוריד גיבוי');
