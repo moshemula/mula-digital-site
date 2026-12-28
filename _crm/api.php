@@ -46,15 +46,17 @@ function db(): PDO {
   CREATE TABLE IF NOT EXISTS chat_channels (id TEXT NOT NULL, workspace_id TEXT NOT NULL, name TEXT NOT NULL, created_by TEXT, created_at TEXT NOT NULL, PRIMARY KEY (workspace_id, id));
   CREATE INDEX IF NOT EXISTS ix_chat ON chat(workspace_id, ch, id);
   CREATE TABLE IF NOT EXISTS catalog (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, type TEXT NOT NULL DEFAULT 'item', name TEXT NOT NULL, descr TEXT DEFAULT '', price INTEGER DEFAULT 0, kind TEXT DEFAULT 'once', items TEXT DEFAULT '[]', sort INTEGER DEFAULT 0, created_at TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS push_subs (id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id TEXT NOT NULL, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, endpoint TEXT NOT NULL UNIQUE, ua TEXT DEFAULT '', last_id INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS notices (id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id TEXT NOT NULL, title TEXT NOT NULL, body TEXT DEFAULT '', url TEXT DEFAULT './', tag TEXT DEFAULT '', created_at TEXT NOT NULL);
   SQL);
-  foreach (["ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN website TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN notes TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_cid TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_name TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_reward TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_status TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN status_note TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0", "ALTER TABLE tasks ADD COLUMN gcal TEXT DEFAULT ''"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
+  foreach (["ALTER TABLE deals ADD COLUMN fu TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN auto TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN website TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN notes TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_cid TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_name TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_reward TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_status TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN status_note TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0", "ALTER TABLE tasks ADD COLUMN gcal TEXT DEFAULT ''"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
   return $pdo;
 }
 
 // Columns the client may write, per table.
 const COLS = [
   'contacts' => ['biz', 'name', 'phone', 'email', 'city', 'industry', 'source', 'type', 'website', 'notes', 'ref_cid', 'ref_name', 'ref_reward', 'ref_status'],
-  'deals' => ['contact_id', 'stage', 'service', 'value', 'next_step', 'next_date', 'loss_reason', 'link', 'details', 'one_time', 'monthly', 'status_note'],
+  'deals' => ['contact_id', 'stage', 'service', 'value', 'next_step', 'next_date', 'loss_reason', 'link', 'details', 'one_time', 'monthly', 'status_note', 'fu'],
   'tasks' => ['contact_id', 'title', 'note', 'due_date', 'due_time', 'done', 'gcal'],
   'events' => ['contact_id', 'text', 'kind'],
 ];
@@ -116,6 +118,82 @@ function start_session(string $uid, string $method): void {
   }
 }
 
+// ---------- notifications to the owner's own devices (web push) ----------
+// The push itself carries no data. The device wakes up and asks this server what is new, with its own sign-in.
+const PUSH_HOSTS = '/^(fcm\.googleapis\.com|([\w-]+\.)*push\.services\.mozilla\.com|([\w-]+\.)*notify\.windows\.com|web\.push\.apple\.com)$/';
+function b64u(string $x): string { return rtrim(strtr(base64_encode($x), '+/', '-_'), '='); }
+function push_ok(string $u): bool { $p = parse_url($u); return strlen($u) < 1200 && ($p['scheme'] ?? '') === 'https' && !isset($p['port']) && !isset($p['user']) && preg_match(PUSH_HOSTS, (string)($p['host'] ?? '')) === 1; }
+function vapid(): array {
+  $f = DB_DIR . '/push.json'; $k = is_file($f) ? json_decode((string)file_get_contents($f), true) : null;
+  if (!is_array($k) || empty($k['pem'])) {
+    $r = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']); openssl_pkey_export($r, $pem); $d = openssl_pkey_get_details($r)['ec'];
+    $k = ['pem' => $pem, 'pub' => b64u("\x04" . str_pad($d['x'], 32, "\0", STR_PAD_LEFT) . str_pad($d['y'], 32, "\0", STR_PAD_LEFT))];
+    file_put_contents($f, json_encode($k), LOCK_EX); @chmod($f, 0600);
+  }
+  return $k;
+}
+function vapid_jwt(string $endpoint): string {
+  $p = parse_url($endpoint);
+  $h = b64u('{"typ":"JWT","alg":"ES256"}') . '.' . b64u(json_encode(['aud' => 'https://' . $p['host'], 'exp' => time() + 43200, 'sub' => 'mailto:moshe@muladigital.co.il'], JSON_UNESCAPED_SLASHES));
+  openssl_sign($h, $der, vapid()['pem'], OPENSSL_ALGO_SHA256);
+  $o = 3; $l = ord($der[$o]); $a = substr($der, $o + 1, $l); $o += $l + 2; $b = substr($der, $o + 1, ord($der[$o])); // DER signature to raw r|s
+  $fx = fn($x) => str_pad(ltrim($x, "\0"), 32, "\0", STR_PAD_LEFT);
+  return $h . '.' . b64u($fx($a) . $fx($b));
+}
+function push_ping(array $subs): int {
+  $ok = 0;
+  foreach ($subs as $x) {
+    if (!push_ok($x['endpoint'])) continue;
+    $ch = curl_init($x['endpoint']);
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => '', CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_TIMEOUT => 7,
+      CURLOPT_HTTPHEADER => ['TTL: 86400', 'Urgency: high', 'Content-Length: 0', 'Authorization: vapid t=' . vapid_jwt($x['endpoint']) . ', k=' . vapid()['pub']]]);
+    curl_exec($ch); $c = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    if ($c >= 200 && $c < 300) $ok++;
+    elseif ($c === 404 || $c === 410) db()->prepare('DELETE FROM push_subs WHERE id=?')->execute([$x['id']]); // the device is gone
+    else error_log('mulacrm push: ' . $c);
+  }
+  return $ok;
+}
+// Saves the notice, and wakes the devices after the reply has already gone out, so nobody waits for it.
+function notice(string $ws, string $title, string $body, string $url = './', string $tag = ''): void {
+  try {
+    db()->prepare('INSERT INTO notices(workspace_id,title,body,url,tag,created_at) VALUES(?,?,?,?,?,?)')->execute([$ws, mb_substr($title, 0, 120), mb_substr($body, 0, 300), $url, $tag ?: 'n' . bin2hex(random_bytes(4)), now()]);
+    db()->prepare('DELETE FROM notices WHERE created_at < ?')->execute([gmdate('Y-m-d\TH:i:s\Z', time() - 30 * 86400)]);
+    register_shutdown_function(function () use ($ws) {
+      if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
+      try { $q = db()->prepare('SELECT id, endpoint FROM push_subs WHERE workspace_id=?'); $q->execute([$ws]); push_ping($q->fetchAll()); } catch (Throwable $e) { error_log('mulacrm push: ' . $e->getMessage()); }
+    });
+  } catch (Throwable $e) { error_log('mulacrm notice: ' . $e->getMessage()); }
+}
+function auto_of(string $ws): array { $q = db()->prepare('SELECT auto FROM workspaces WHERE id=?'); $q->execute([$ws]); return (json_decode((string)$q->fetchColumn(), true) ?: []) + ['on' => 1, 'd1' => 3, 'd2' => 7]; }
+// Quotes that are due for a reminder today. The same rule as fuInfo() on the screen.
+function fu_due(string $ws): array {
+  $a = auto_of($ws); if (!$a['on']) return []; $today = date('Y-m-d'); $res = [];
+  $q = db()->prepare("SELECT d.*, c.biz FROM deals d JOIN contacts c ON c.id=d.contact_id WHERE d.workspace_id=? AND d.stage=3 ORDER BY d.one_time+d.monthly*12 DESC"); $q->execute([$ws]);
+  $e = db()->prepare("SELECT MAX(created_at) FROM events WHERE contact_id=? AND (text LIKE '%לשלב \"הצעה נשלחה\"%' OR text LIKE 'נשלחה הצעת מחיר #%')");
+  foreach ($q->fetchAll() as $d) {
+    $e->execute([$d['contact_id']]); $sent = strtotime((string)($e->fetchColumn() ?: $d['created_at']));
+    $f = json_decode((string)$d['fu'], true) ?: []; $at = (int)(($f['at'] ?? 0) / 1000); if ($at && $sent > $at) { $f = []; $at = 0; }
+    if (!empty($f['stop'])) continue;
+    $due = date('Y-m-d', !empty($f['n']) ? strtotime('+' . (int)$a['d2'] . ' days', $at) : strtotime('+' . (int)$a['d1'] . ' days', $sent));
+    if ($d['next_date'] && $d['next_date'] > $due && $d['next_date'] > $today) $due = $d['next_date'];
+    if ($due <= $today) $res[] = $d;
+  }
+  return $res;
+}
+function morning(string $ws): void {
+  if (in_array((int)date('w'), [5, 6], true)) return; // Friday and Saturday are quiet
+  $tag = 'morning-' . date('Y-m-d'); $q = db()->prepare('SELECT 1 FROM notices WHERE workspace_id=? AND tag=?'); $q->execute([$ws, $tag]); if ($q->fetchColumn()) return;
+  $n = fn(string $sql, array $p) => (function () use ($sql, $p) { $q = db()->prepare($sql); $q->execute($p); return (int)$q->fetchColumn(); })();
+  $fu = fu_due($ws); $leads = $n('SELECT COUNT(*) FROM deals WHERE workspace_id=? AND stage=0', [$ws]); $tasks = $n('SELECT COUNT(*) FROM tasks WHERE workspace_id=? AND done=0 AND due_date<=?', [$ws, date('Y-m-d')]);
+  $p = [];
+  if ($fu) { $names = array_map(fn($d) => $d['biz'], array_slice($fu, 0, 2)); $c = count($fu); $p[] = ($c === 1 ? 'הצעה אחת מחכה' : "$c הצעות מחכות") . ' לתזכורת: ' . implode(', ', $names) . ($c > 2 ? ' ועוד ' . ($c - 2) : ''); }
+  if ($leads) $p[] = $leads === 1 ? 'ליד אחד עוד לא קיבל טיפול' : "$leads לידים עוד לא קיבלו טיפול";
+  if ($tasks) $p[] = $tasks === 1 ? 'משימה אחת להיום' : "$tasks משימות להיום";
+  if ($p) notice($ws, 'בוקר טוב, זה מה שמחכה לך', implode("\n", $p), './#tasks', $tag);
+}
+if (defined('MULA_CRON')) return;
+
 $action = $_GET['a'] ?? '';
 
 // ---------- public lead intake (site forms, Make) ----------
@@ -157,6 +235,7 @@ if ($action === 'intake') {
     ->execute([uuid(), $wsid, $cid, 'lead_in', 'ליד נכנס מ' . $source . ($service ? ': ' . $service : '') . ($isNew ? '' : ' (לקוח קיים)'), json_encode(['page' => $s('page', 500), 'message' => $s('message', 2000)], JSON_UNESCAPED_UNICODE), now()]);
   $pdo->commit();
   audit($wsid, null, 'מערכת', 'add', 'ליד חדש נכנס מ' . $source, $s('biz') ?: $s('name'), $phone);
+  notice($wsid, 'ליד חדש: ' . ($s('biz') ?: ($s('name') ?: 'ללא שם')), trim(implode(' · ', array_filter([$service, $source, $phone]))) . ($msg !== '' ? "\n" . mb_substr($msg, 0, 120) : ''), './#' . $cid, 'lead-' . $cid);
   out(['ok' => true, 'new' => $isNew]);
 }
 
@@ -200,6 +279,7 @@ if ($action === 'q_get') {
     db()->prepare("UPDATE quotes SET views=views+1, first_view=COALESCE(first_view,?), last_view=?, status=CASE WHEN status='sent' THEN 'viewed' ELSE status END WHERE id=?")->execute([now(), now(), $q['id']]);
     if ($first) {
       q_event($q, 'quote_view', 'פתח את הצעת המחיר #' . $q['number'] . ' בפעם הראשונה');
+      notice($q['workspace_id'], 'ההצעה נפתחה', q_public($q)['biz'] . ' פתח עכשיו את הצעה #' . $q['number'] . '. זה זמן טוב להתקשר.', './#' . $q['contact_id'], 'view-' . $q['id']);
       $c = q_public($q); notify_owner('הצעה #' . $q['number'] . ' נפתחה', $c['biz'] . ' פתח עכשיו את הצעת המחיר #' . $q['number'] . '. זה זמן טוב להרים טלפון.', base_url() . '/hatzaot.html');
     }
   }
@@ -232,6 +312,7 @@ if ($action === 'q_sign') {
   $pdo->prepare("UPDATE tasks SET done=1 WHERE workspace_id=? AND contact_id IS ? AND title=? AND done=0")->execute([$q['workspace_id'], $q['contact_id'], 'פולואפ על הצעה #' . $q['number']]);
   q_event($q, 'quote_signed', 'חתם על הצעת המחיר #' . $q['number'] . ' (' . $name . ')');
   $pdo->commit();
+  notice($q['workspace_id'], 'הצעה נחתמה', q_public($q)['biz'] . ' חתם על הצעה #' . $q['number'], './#' . $q['contact_id'], 'sign-' . $q['id']);
   $c = q_public($q); notify_owner('נחתמה הצעה #' . $q['number'], $c['biz'] . ' חתם עכשיו על הצעת המחיר #' . $q['number'] . ' (' . $name . '). העסקה עברה לנסגר, ונוספה לך משימה להפיק דרישת תשלום.', base_url() . '/hatzaot.html');
   audit($q['workspace_id'] ?? null, null, 'הלקוח: ' . mb_substr((string)($b['name'] ?? ''), 0, 80), 'quote', 'הלקוח חתם על הצעה #' . ($q['number'] ?? ''), '', 'מהכתובת ' . ip());
   out(['ok' => true]);
@@ -335,7 +416,7 @@ function audit_change(string $t, ?array $old, ?array $new, string $id): void {
   if ($t === 'events') return;
   $ch = [];
   foreach ($new as $k => $v) {
-    if ($k === 'phone_digits' || !array_key_exists($k, $old)) continue;
+    if ($k === 'phone_digits' || $k === 'fu' || !array_key_exists($k, $old)) continue;
     $a = (string)($old[$k] ?? ''); $b = (string)($v ?? '');
     if ($k === 'done') { $a = $a ? 'כן' : 'לא'; $b = $b ? 'כן' : 'לא'; }
     if ($a === $b) continue;
@@ -654,8 +735,36 @@ if ($action === 'q_import') {
   }
   $pdo->commit(); out(['ok' => true, 'imported' => $n]);
 }
+if ($action === 'push_key') { if (!$owner) out(['error' => 'owner'], 403); out(['key' => vapid()['pub']]); }
+if ($action === 'push_sub') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403);
+  $b = body(); $u = (string)($b['endpoint'] ?? ''); if (!push_ok($u)) out(['error' => 'bad'], 400);
+  $max = (int)db()->query('SELECT COALESCE(MAX(id),0) FROM notices')->fetchColumn();
+  $q = db()->prepare('SELECT id FROM push_subs WHERE endpoint=?'); $q->execute([$u]); $new = !$q->fetchColumn();
+  db()->prepare('INSERT INTO push_subs(workspace_id,user_id,endpoint,ua,last_id,created_at) VALUES(?,?,?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET workspace_id=excluded.workspace_id, user_id=excluded.user_id, ua=excluded.ua')->execute([$ws, $me['uid'], $u, ua(), $max, now()]);
+  if ($new) log_me('security', 'הפעיל התראות במכשיר');
+  $sent = 0;
+  if (!empty($b['test'])) {
+    db()->prepare('INSERT INTO notices(workspace_id,title,body,url,tag,created_at) VALUES(?,?,?,?,?,?)')->execute([$ws, 'ההתראות פועלות', 'מעכשיו ליד חדש, הצעה שנפתחה ותזכורות יגיעו לכאן.', './', 'test', now()]);
+    $q->execute([$u]); $sent = push_ping([['id' => $q->fetchColumn(), 'endpoint' => $u]]);
+  }
+  out(['ok' => true, 'sent' => $sent]);
+}
+if ($action === 'push_unsub') { csrf(); db()->prepare('DELETE FROM push_subs WHERE endpoint=? AND user_id=?')->execute([(string)(body()['endpoint'] ?? ''), $me['uid']]); log_me('security', 'כיבה התראות במכשיר'); out(['ok' => true]); }
+if ($action === 'push_next') {
+  csrf(); $q = db()->prepare('SELECT id, last_id FROM push_subs WHERE endpoint=? AND user_id=?'); $q->execute([(string)(body()['endpoint'] ?? ''), $me['uid']]); $x = $q->fetch(); if (!$x) out(['list' => []]);
+  $n = db()->prepare('SELECT id, title, body, url, tag FROM notices WHERE workspace_id=? AND id>? AND created_at>? ORDER BY id DESC LIMIT 5'); $n->execute([$ws, $x['last_id'], gmdate('Y-m-d\TH:i:s\Z', time() - 2 * 86400)]); $l = array_reverse($n->fetchAll());
+  if ($l) db()->prepare('UPDATE push_subs SET last_id=? WHERE id=?')->execute([end($l)['id'], $x['id']]);
+  out(['list' => $l]);
+}
+if ($action === 'auto_save') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403);
+  $b = body(); $t = fn($k) => trim(mb_substr((string)($b[$k] ?? ''), 0, 1500)); if ($t('t1') === '' || $t('t2') === '') out(['error' => 'empty'], 400);
+  $a = ['on' => empty($b['on']) ? 0 : 1, 'd1' => max(1, min(60, (int)($b['d1'] ?? 3))), 'd2' => max(1, min(60, (int)($b['d2'] ?? 7))), 't1' => $t('t1'), 't2' => $t('t2')];
+  db()->prepare('UPDATE workspaces SET auto=? WHERE id=?')->execute([json_encode($a, JSON_UNESCAPED_UNICODE), $ws]); log_me('edit', 'עדכן את הגדרות התזכורות'); out(['ok' => true]);
+}
 if ($action === 'load') {
-  $res = ['me' => ['name' => $me['name'], 'email' => $me['email'], 'role' => $me['role']]];
+  $res = ['me' => ['name' => $me['name'], 'email' => $me['email'], 'role' => $me['role']], 'auto' => auto_of($ws)];
   foreach (['contacts', 'deals', 'tasks', 'events'] as $t) {
     $sql = "SELECT * FROM $t WHERE workspace_id=?" . ($owner || $t === 'events' ? '' : ' AND owner_id=?') . ' ORDER BY created_at';
     $q = db()->prepare($sql); $q->execute($owner || $t === 'events' ? [$ws] : [$ws, $me['uid']]);
