@@ -22,3 +22,15 @@ self.addEventListener('notificationclick', e => {
     await self.clients.openWindow(url.href);
   })());
 });
+
+// "Share" from WhatsApp or any other app: keep the text for a moment, then open the system with it.
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'POST' || new URL(e.request.url).pathname !== '/share') return;
+  e.respondWith((async () => {
+    try {
+      const f = await e.request.formData(), t = ['title', 'text', 'url'].map(k => String(f.get(k) || '').trim()).filter((x, i, a) => x && a.indexOf(x) === i).join('\n').slice(0, 4000);
+      await (await caches.open('mula-share')).put('/shared-text', new Response(t));
+    } catch (x) {}
+    return Response.redirect('/?shared=1', 303);
+  })());
+});

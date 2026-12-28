@@ -6,3 +6,5 @@ Header set Cache-Control "no-cache"
 </FilesMatch>
 RewriteEngine On
 RewriteRule ^q/([a-f0-9]{24})/?$ q.html [L]
+RewriteRule ^pgisha/?$ pgisha.html [L]
+RewriteRule ^pgisha/([a-f0-9]{24})/?$ pgisha.html [L]

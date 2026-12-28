@@ -190,7 +190,7 @@ const ils=n=>'<bdi>'+Math.round(n).toLocaleString('he-IL')+' ₪</bdi>';
 const MONTHS=['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
 const day=d=>new Date(d.slice(0,10)+'T00:00:00');
 const fmt=d=>{const x=day(d);return x.getDate()+'.'+(x.getMonth()+1)+'.'+x.getFullYear()};
-let DOCS=[],DEALS=[],CONTACTS=[],period='month';
+let SKIP=new Set(),DOCS=[],DEALS=[],CONTACTS=[],period='month';
 
 async function api(a,body){const r=await fetch('api.php?a='+a,{method:body?'POST':'GET',credentials:'same-origin',headers:body?H:{},body:body?JSON.stringify(body):undefined});if(r.status===401)throw{auth:1};return r.json()}
 
@@ -220,7 +220,7 @@ function render(){
   // In SUMIT a payment request / invoice stays "open" unless the receipt was issued from it.
   // Allocate this customer's later receipts (within 180 days, installments allowed) to open docs, oldest first.
   const settled=[], rem={};
-  const rawOpen=DOCS.filter(d=>OPEN_TYPES.includes(d.type)&&d.closed===false).sort((a,b)=>day(a.date)-day(b.date));
+  const rawOpen=DOCS.filter(d=>OPEN_TYPES.includes(d.type)&&d.closed===false&&!SKIP.has(String(d.id))).sort((a,b)=>day(a.date)-day(b.date));
   const rc={};DOCS.filter(x=>PAID.includes(x.type)).sort((a,b)=>day(a.date)-day(b.date)).forEach(x=>{(rc[x.cust]=rc[x.cust]||[]).push({x,left:x.val})});
   const open=rawOpen.filter(d=>{let need=d.val;const got=[];const lim=day(d.date).getTime()+180*864e5;
     for(const r of (rc[d.cust]||[])){if(need<=0.5)break;const t=day(r.x.date).getTime();if(r.left<=0.5||t<day(d.date).getTime()||t>lim)continue;const take=Math.min(r.left,need);r.left-=take;need-=take;got.push(r.x)}
@@ -261,7 +261,7 @@ function render(){
     </section>
   </div>
   <section class="panel" style="margin-top:16px">
-    <div class="ph"><b>ממתין לתשלום</b><span>דרישות תשלום, חשבונות עסקה וחשבוניות מס שלא נסגרו</span></div>
+    <div class="ph"><b>ממתין לתשלום</b>${open.length?'<a class="lnk" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700" href="v2.html#debts">לשליחת תזכורות</a>':'<span>דרישות תשלום, חשבונות עסקה וחשבוניות מס שלא נסגרו</span>'}</div>
     ${settled.length?`<details class="settled"><summary>${settled.length} מסמכים שסאמיט עדיין מסמן כפתוחים, אבל הקבלות של אותו לקוח מכסות אותם (גם בתשלומים). לא נספרו כחוב.</summary><div style="overflow-x:auto"><table class="mt c"><tr><th>לקוח</th><th>מסמך פתוח</th><th>קבלות שכיסו</th><th>סכום</th></tr>${settled.map(({d,m})=>`<tr><td>${esc(d.cust)}</td><td><span class="tag">${TYPES[d.type]||d.type}</span> #${d.no} · ${fmt(d.date)}</td><td><span class="ok">${m.map(x=>(TYPES[x.type]||x.type)+' #'+x.no+' · '+fmt(x.date)).join('<br>')}</span></td><td class="num">${ils(d.val)}</td></tr>`).join('')}</table></div><p class="note">אם אחד מהם לא באמת שולם, כדאי לבדוק בסאמיט. כדי שייעלמו מסאמיט עצמו, סוגרים שם את הדרישה.</p></details>`:''}
     ${open.length?`<div style="overflow-x:auto"><table class="mt a"><tr><th>לקוח</th><th>מסמך</th><th class="hide-m">תאריך</th><th>ממתין</th><th>סכום</th><th></th></tr>${open.map(d=>{const a=age(d);return`<tr><td><b>${esc(d.cust)}</b></td><td><span class="tag">${TYPES[d.type]||d.type}</span> <span class="hide-m" style="color:var(--mut)">#${d.no}</span></td><td class="hide-m">${fmt(d.date)}</td><td class="${a>30?'late':''}">${a>0?a+' ימים':'היום'}</td><td class="num">${rem[d.id]?`${ils(d.val-rem[d.id])}<br><small style="color:var(--mut);font-weight:500">מתוך ${ils(d.val)}, שולם חלקית</small>`:ils(d.val)}</td><td>${d.pdf?`<a class="lnk" href="${esc(d.pdf)}" target="_blank" rel="noopener">מסמך</a>`:''}${d.pay?`<a class="lnk" href="${esc(d.pay)}" target="_blank" rel="noopener">קישור לתשלום</a>`:''}</td></tr>`}).join('')}</table></div>`:'<div class="empty ok">אין מסמכים פתוחים. כל מה שיצא שולם.</div>'}
   </section>
@@ -287,7 +287,7 @@ document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{document.querySelec
 
 (async()=>{
   try{
-    const [l,docs]=await Promise.all([api('load'),loadSumit()]);
+    const [l,docs,db]=await Promise.all([api('load'),loadSumit(),api('debts').catch(()=>({}))]);SKIP=new Set((db.hidden||[]).map(x=>String(x.id)));
     DEALS=l.deals||[];CONTACTS=l.contacts||[];DOCS=docs;render();
   }catch(e){
     document.getElementById('app').innerHTML=`<div class="panel state">${e&&e.auth?'צריך להתחבר למערכת. <a href="v2.html">לכניסה</a>':e&&e.sumit?'סאמיט החזיר שגיאה: '+esc(e.sumit):'לא הצלחתי לטעון את הנתונים. נסו לרענן.'}</div>`;

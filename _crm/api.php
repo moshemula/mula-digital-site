@@ -46,19 +46,25 @@ function db(): PDO {
   CREATE TABLE IF NOT EXISTS chat_channels (id TEXT NOT NULL, workspace_id TEXT NOT NULL, name TEXT NOT NULL, created_by TEXT, created_at TEXT NOT NULL, PRIMARY KEY (workspace_id, id));
   CREATE INDEX IF NOT EXISTS ix_chat ON chat(workspace_id, ch, id);
   CREATE TABLE IF NOT EXISTS catalog (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, type TEXT NOT NULL DEFAULT 'item', name TEXT NOT NULL, descr TEXT DEFAULT '', price INTEGER DEFAULT 0, kind TEXT DEFAULT 'once', items TEXT DEFAULT '[]', sort INTEGER DEFAULT 0, created_at TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS meetings (id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL, contact_id TEXT REFERENCES contacts(id) ON DELETE CASCADE, token TEXT NOT NULL UNIQUE, start_at TEXT NOT NULL, mins INTEGER NOT NULL DEFAULT 30, kind TEXT NOT NULL, name TEXT DEFAULT '', phone TEXT DEFAULT '', phone_digits TEXT DEFAULT '', email TEXT DEFAULT '', note TEXT DEFAULT '', status TEXT NOT NULL DEFAULT 'ok', gcal TEXT DEFAULT '', created_at TEXT NOT NULL);
+  CREATE INDEX IF NOT EXISTS ix_m_ws ON meetings(workspace_id, start_at);
+  CREATE TABLE IF NOT EXISTS debts (workspace_id TEXT NOT NULL, cust TEXT NOT NULL, contact_id TEXT DEFAULT '', n INTEGER DEFAULT 0, at TEXT DEFAULT '', promise TEXT DEFAULT '', stop INTEGER DEFAULT 0, note TEXT DEFAULT '', PRIMARY KEY (workspace_id, cust));
+  CREATE TABLE IF NOT EXISTS debt_skip (workspace_id TEXT NOT NULL, doc_id TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (workspace_id, doc_id));
   CREATE TABLE IF NOT EXISTS push_subs (id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id TEXT NOT NULL, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, endpoint TEXT NOT NULL UNIQUE, ua TEXT DEFAULT '', last_id INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS notices (id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id TEXT NOT NULL, title TEXT NOT NULL, body TEXT DEFAULT '', url TEXT DEFAULT './', tag TEXT DEFAULT '', created_at TEXT NOT NULL);
   SQL);
-  foreach (["ALTER TABLE deals ADD COLUMN fu TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN sent_date TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN loss_note TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN q_state TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN q_reason TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN auto TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN website TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN notes TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_cid TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_name TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_reward TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_status TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN status_note TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0", "ALTER TABLE tasks ADD COLUMN gcal TEXT DEFAULT ''"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
+  // What already happened before the inbox existed counts as handled, except the last three days.
+  try { $pdo->exec("ALTER TABLE events ADD COLUMN st TEXT DEFAULT ''"); $pdo->prepare("UPDATE events SET st='done' WHERE created_at < ?")->execute([gmdate('Y-m-d\TH:i:s\Z', time() - 3 * 86400)]); } catch (Throwable $e) {}
+  foreach (["ALTER TABLE workspaces ADD COLUMN book TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN rev TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN fu TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN sent_date TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN loss_note TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN q_state TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN q_reason TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN auto TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN website TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN notes TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_cid TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_name TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_reward TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_status TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN status_note TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0", "ALTER TABLE tasks ADD COLUMN gcal TEXT DEFAULT ''"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
   return $pdo;
 }
 
 // Columns the client may write, per table.
 const COLS = [
-  'contacts' => ['biz', 'name', 'phone', 'email', 'city', 'industry', 'source', 'type', 'website', 'notes', 'ref_cid', 'ref_name', 'ref_reward', 'ref_status'],
+  'contacts' => ['biz', 'name', 'phone', 'email', 'city', 'industry', 'source', 'type', 'website', 'notes', 'ref_cid', 'ref_name', 'ref_reward', 'ref_status', 'rev'],
   'deals' => ['contact_id', 'stage', 'service', 'value', 'next_step', 'next_date', 'loss_reason', 'link', 'details', 'one_time', 'monthly', 'status_note', 'fu', 'sent_date', 'loss_note'],
   'tasks' => ['contact_id', 'title', 'note', 'due_date', 'due_time', 'done', 'gcal'],
-  'events' => ['contact_id', 'text', 'kind'],
+  'events' => ['contact_id', 'text', 'kind', 'st'],
 ];
 
 function session(): void {
@@ -189,12 +195,193 @@ function morning(string $ws): void {
   $p = [];
   if ($fu) { $names = array_map(fn($d) => $d['biz'], array_slice($fu, 0, 2)); $c = count($fu); $p[] = ($c === 1 ? 'הצעה אחת מחכה' : "$c הצעות מחכות") . ' לתזכורת: ' . implode(', ', $names) . ($c > 2 ? ' ועוד ' . ($c - 2) : ''); }
   if ($leads) $p[] = $leads === 1 ? 'ליד אחד עוד לא קיבל טיפול' : "$leads לידים עוד לא קיבלו טיפול";
+  $q = db()->prepare("SELECT name, start_at FROM meetings WHERE workspace_id=? AND status='ok' AND substr(start_at,1,10)=? ORDER BY start_at"); $q->execute([$ws, date('Y-m-d')]); $mt = $q->fetchAll();
+  if ($mt) array_unshift($p, (count($mt) === 1 ? 'פגישה אחת היום' : count($mt) . ' פגישות היום') . ', הראשונה ב־' . substr($mt[0]['start_at'], 11) . ' עם ' . $mt[0]['name']);
+  try { $db = debts($ws, true); $du = $db ? array_filter($db['list'], fn($x) => $x['due']) : []; if ($du) $p[] = (count($du) === 1 ? 'לקוח אחד מחכה' : count($du) . ' לקוחות מחכים') . ' לתזכורת תשלום, ' . number_format(array_sum(array_column($du, 'sum'))) . ' ₪'; } catch (Throwable $e) { error_log('mulacrm debts: ' . $e->getMessage()); }
   if ($tasks) $p[] = $tasks === 1 ? 'משימה אחת להיום' : "$tasks משימות להיום";
   if ((int)date('w') === 0) { // Sunday: what happened last week, and the main reason deals were lost
     $q = db()->prepare("SELECT e.text, d.loss_reason FROM events e JOIN deals d ON d.contact_id=e.contact_id AND d.stage=5 WHERE e.workspace_id=? AND e.created_at>? AND e.text LIKE '%לשלב \"לא רלוונטי\"%' AND COALESCE(d.loss_reason,'')<>'ספאם' GROUP BY d.id"); $q->execute([$ws, gmdate('Y-m-d\TH:i:s\Z', time() - 7 * 86400)]); $l = $q->fetchAll();
     if (count($l) > 1) { $c = array_count_values(array_filter(array_column($l, 'loss_reason'))); arsort($c); $p[] = count($l) . ' עסקאות לא נסגרו השבוע' . ($c ? ', בעיקר: ' . array_key_first($c) : ''); }
   }
   if ($p) notice($ws, 'בוקר טוב, זה מה שמחכה לך', implode("\n", $p), './#tasks', $tag);
+}
+// ---------- meetings: a public page where a client picks a free hour ----------
+const HOLIDAYS = '2027-04-21 2027-04-22 2027-04-27 2027-04-28 2027-05-12 2027-06-10 2027-06-11 2027-10-01 2027-10-02 2027-10-03 2027-10-10 2027-10-11 2027-10-15 2027-10-16 2027-10-22 2027-10-23 2028-04-10 2028-04-11 2028-04-16 2028-04-17 2028-05-02 2028-05-30 2028-05-31 2028-09-20 2028-09-21 2028-09-22 2028-09-29 2028-09-30 2028-10-04 2028-10-05 2028-10-11 2028-10-12 2029-03-30 2029-03-31 2029-04-05 2029-04-06 2029-04-19 2029-05-19 2029-05-20 2029-09-09 2029-09-10 2029-09-11 2029-09-18 2029-09-19 2029-09-23 2029-09-24 2029-09-30 2029-10-01';
+const MEET_KINDS = ['phone' => 'שיחת טלפון', 'video' => 'שיחת וידאו', 'office' => 'פגישה במשרד'];
+function book_of(string $ws): array {
+  $q = db()->prepare('SELECT book FROM workspaces WHERE id=?'); $q->execute([$ws]); $b = json_decode((string)$q->fetchColumn(), true) ?: [];
+  return $b + ['on' => 0, 'days' => ['0' => ['09:00', '17:00'], '1' => ['09:00', '17:00'], '2' => ['09:00', '17:00'], '3' => ['09:00', '17:00'], '4' => ['09:00', '17:00']], 'mins' => 30, 'gap' => 15, 'lead' => 4, 'ahead' => 21, 'kinds' => ['phone', 'video', 'office'], 'place' => 'אלי הורוביץ 27, קומה 1, רחובות', 'off' => [], 'hol' => 1, 'ics' => ''];
+}
+function book_save(string $ws, array $b): void { db()->prepare('UPDATE workspaces SET book=? WHERE id=?')->execute([json_encode($b, JSON_UNESCAPED_UNICODE), $ws]); }
+function ics_url_ok(string $u): bool { return preg_match('#^https://calendar\.google\.com/calendar/ical/[^\s"\'<>]{5,300}/basic\.ics$#', $u) === 1; }
+function ics_time(string $v, string $par): ?int {
+  try {
+    if (preg_match('/^\d{8}$/', $v)) return (new DateTime($v, new DateTimeZone('Asia/Jerusalem')))->getTimestamp();
+    if (!preg_match('/^(\d{8})T(\d{6})(Z?)$/', $v, $m)) return null;
+    $tz = $m[3] ? 'UTC' : (preg_match('/TZID="?([^;:"]+)/', $par, $z) ? $z[1] : 'Asia/Jerusalem'); if (!in_array($tz, timezone_identifiers_list(DateTimeZone::ALL_WITH_BC), true)) $tz = 'Asia/Jerusalem';
+    return DateTime::createFromFormat('Ymd His', $m[1] . ' ' . $m[2], new DateTimeZone($tz))->getTimestamp();
+  } catch (Throwable $e) { return null; }
+}
+// The busy hours between two moments, from a calendar's private address. Titles and people are never read or kept.
+function ics_busy(string $txt, int $from, int $to): array {
+  $txt = preg_replace("/\r?\n[ \t]/", '', $txt); $ev = []; $cur = null;
+  foreach (preg_split('/\r?\n/', $txt) as $l) {
+    if ($l === 'BEGIN:VEVENT') { $cur = ['ex' => []]; continue; }
+    if ($l === 'END:VEVENT') { if ($cur !== null) $ev[] = $cur; $cur = null; continue; }
+    if ($cur === null || !preg_match('/^([A-Z-]+)((?:;[^:"]*(?:"[^"]*")?[^:"]*)*):(.*)$/', $l, $m)) continue;
+    [$x, $k, $par, $v] = $m;
+    if ($k === 'DTSTART') { $cur['s'] = ics_time($v, $par); $cur['all'] = strlen($v) === 8; $cur['tz'] = preg_match('/TZID="?([^;:"]+)/', $par, $z) ? $z[1] : (str_ends_with($v, 'Z') ? 'UTC' : 'Asia/Jerusalem'); }
+    elseif ($k === 'DTEND') $cur['e'] = ics_time($v, $par);
+    elseif ($k === 'DURATION' && preg_match('/^P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?/', $v, $d)) $cur['dur'] = (int)($d[1] ?? 0) * 604800 + (int)($d[2] ?? 0) * 86400 + (int)($d[3] ?? 0) * 3600 + (int)($d[4] ?? 0) * 60;
+    elseif ($k === 'RRULE') { parse_str(str_replace(';', '&', $v), $r); $cur['r'] = $r; }
+    elseif ($k === 'EXDATE') foreach (explode(',', $v) as $y) $cur['ex'][] = ics_time($y, $par);
+    elseif ($k === 'RECURRENCE-ID') $cur['rid'] = ics_time($v, $par);
+    elseif ($k === 'UID') $cur['uid'] = $v;
+    elseif ($k === 'STATUS' || $k === 'TRANSP') $cur[$k] = $v;
+  }
+  $moved = []; foreach ($ev as $e) if (isset($e['rid'], $e['uid'])) $moved[$e['uid']][$e['rid']] = 1;
+  $out = []; $WD = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+  foreach ($ev as $e) {
+    if (empty($e['s']) || ($e['STATUS'] ?? '') === 'CANCELLED' || ($e['TRANSP'] ?? '') === 'TRANSPARENT') continue;
+    $dur = isset($e['e']) ? max(0, $e['e'] - $e['s']) : ($e['dur'] ?? ($e['all'] ? 86400 : 0)); if (!$dur) continue;
+    $put = function (int $s) use (&$out, $dur, $from, $to) { if ($s < $to && $s + $dur > $from) $out[] = [$s, $s + $dur]; };
+    if (empty($e['r'])) { $put($e['s']); continue; }
+    $r = $e['r']; $f = $r['FREQ'] ?? ''; $iv = max(1, (int)($r['INTERVAL'] ?? 1)); $cnt = (int)($r['COUNT'] ?? 0); $until = isset($r['UNTIL']) ? (ics_time($r['UNTIL'], '') ?? $to) + (strlen($r['UNTIL']) === 8 ? 86399 : 0) : PHP_INT_MAX;
+    $by = array_filter(explode(',', $r['BYDAY'] ?? '')); $md = array_map('intval', array_filter(explode(',', $r['BYMONTHDAY'] ?? ''))); $mo = array_map('intval', array_filter(explode(',', $r['BYMONTH'] ?? '')));
+    try { $tz = new DateTimeZone($e['tz']); } catch (Throwable $x) { $tz = new DateTimeZone('Asia/Jerusalem'); }
+    $d = (new DateTime('@' . $e['s']))->setTimezone($tz); $s0 = clone $d; $wks = array_search($r['WKST'] ?? 'MO', $WD, true) ?: 0; $wk0 = (clone $s0)->modify('-' . (((int)$s0->format('w') - $wks + 7) % 7) . ' days')->setTime(12, 0); $n = 0;
+    for ($i = 0; $i < 11000; $i++, $d->modify('+1 day')) {
+      $t = $d->getTimestamp(); if ($t >= $to || $t > $until || ($cnt && $n >= $cnt)) break;
+      $w = $WD[(int)$d->format('w')]; $dom = (int)$d->format('j'); $last = (int)$d->format('t'); $mdiff = ((int)$d->format('Y') - (int)$s0->format('Y')) * 12 + (int)$d->format('n') - (int)$s0->format('n');
+      $nth = function () use ($by, $w, $dom, $last) { foreach ($by as $b) { if (substr($b, -2) !== $w) continue; $k = (int)substr($b, 0, -2); if (!$k || ($k > 0 && (int)ceil($dom / 7) === $k) || ($k < 0 && (int)ceil(($last - $dom + 1) / 7) === -$k)) return true; } return false; };
+      $okd = $md ? in_array($dom, $md, true) || in_array($dom - $last - 1, $md, true) : ($by ? $nth() : $dom === (int)$s0->format('j'));
+      if (isset($r['BYSETPOS']) && $by && $f === 'MONTHLY') { $c = []; for ($z = 1; $z <= $last; $z++) if (in_array($WD[(int)(clone $d)->setDate((int)$d->format('Y'), (int)$d->format('n'), $z)->format('w')], $by, true)) $c[] = $z; $p = (int)$r['BYSETPOS']; $okd = ($p > 0 ? ($c[$p - 1] ?? 0) : ($c[count($c) + $p] ?? 0)) === $dom; }
+      if ($f === 'DAILY') $hit = $i % $iv === 0 && (!$by || in_array($w, $by, true));
+      elseif ($f === 'WEEKLY') $hit = intdiv((int)round(((clone $d)->setTime(12, 0)->getTimestamp() - $wk0->getTimestamp()) / 86400), 7) % $iv === 0 && ($by ? in_array($w, $by, true) : $w === $WD[(int)$s0->format('w')]);
+      elseif ($f === 'MONTHLY') $hit = $mdiff % $iv === 0 && $okd;
+      elseif ($f === 'YEARLY') $hit = $mdiff % (12 * $iv) === 0 || $mo ? ((int)$d->format('Y') - (int)$s0->format('Y')) % $iv === 0 && in_array((int)$d->format('n'), $mo ?: [(int)$s0->format('n')], true) && $okd : false;
+      else $hit = $i === 0;
+      if ($mo && $f !== 'YEARLY' && !in_array((int)$d->format('n'), $mo, true)) $hit = false;
+      if (!$hit) continue;
+      $n++; if (in_array($t, $e['ex'], true) || isset($moved[$e['uid'] ?? ''][$t])) continue;
+      $put($t);
+    }
+  }
+  return $out;
+}
+// Reads the calendar at most every 3 minutes. If Google does not answer, the last copy is used and the error is shown to the owner.
+function cal_busy(array $b, int $from, int $to, bool $fresh = false): array {
+  if (!$b['ics']) return [];
+  $f = DB_DIR . '/calendar.ics'; $h = DB_DIR . '/calendar.json'; $st = is_file($h) ? (json_decode((string)file_get_contents($h), true) ?: []) : []; $same = ($st['k'] ?? '') === hash('sha256', $b['ics']);
+  if ($fresh || !$same || ($st['try'] ?? 0) < time() - 180) {
+    $ch = curl_init(getenv('MULA_ICS') ?: $b['ics']); curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_TIMEOUT => 10, CURLOPT_FOLLOWLOCATION => false]);
+    $x = curl_exec($ch); $ok = curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200 && is_string($x) && str_contains($x, 'BEGIN:VCALENDAR'); curl_close($ch);
+    if ($ok) { file_put_contents($f, $x, LOCK_EX); @chmod($f, 0600); $st['ok'] = time(); } elseif (!$same) { @unlink($f); $st = []; }
+    $st = ['k' => hash('sha256', $b['ics']), 'try' => time(), 'ok' => $st['ok'] ?? 0, 'err' => $ok ? 0 : 1]; file_put_contents($h, json_encode($st), LOCK_EX); @chmod($h, 0600);
+  }
+  return is_file($f) ? ics_busy((string)file_get_contents($f), $from, $to) : [];
+}
+function cal_state(): array { $h = DB_DIR . '/calendar.json'; return is_file($h) ? (json_decode((string)file_get_contents($h), true) ?: []) : []; }
+// Free hours: working hours, minus meetings, timed tasks, the calendar, holidays and days off.
+function book_slots(string $ws, array $b, string $skip = ''): array {
+  $now = time(); $end = strtotime('today +' . ((int)$b['ahead'] + 1) . ' days'); $busy = cal_busy($b, $now, $end); $pdo = db();
+  $q = $pdo->prepare("SELECT start_at, mins FROM meetings WHERE workspace_id=? AND status='ok' AND start_at>=? AND id<>?"); $q->execute([$ws, date('Y-m-d'), $skip]);
+  foreach ($q->fetchAll() as $m) { $s = strtotime($m['start_at']); $busy[] = [$s, $s + $m['mins'] * 60]; }
+  $q = $pdo->prepare("SELECT due_date, due_time FROM tasks WHERE workspace_id=? AND done=0 AND due_time<>'' AND due_date>=?"); $q->execute([$ws, date('Y-m-d')]);
+  foreach ($q->fetchAll() as $t) if ($s = strtotime($t['due_date'] . ' ' . $t['due_time'])) $busy[] = [$s, $s + 1800];
+  $off = array_flip(array_merge($b['off'] ?: [], $b['hol'] ? explode(' ', HOLIDAYS) : [])); $res = []; $len = $b['mins'] * 60; $gap = $b['gap'] * 60; $min = $now + $b['lead'] * 3600;
+  for ($i = 0; $i <= $b['ahead']; $i++) {
+    $day = date('Y-m-d', strtotime("today +$i days")); $h = $b['days'][date('w', strtotime($day))] ?? null; if (!$h || isset($off[$day])) continue;
+    $l = []; $to = strtotime("$day $h[1]");
+    for ($s = strtotime("$day $h[0]"); $s + $len <= $to; $s += 1800) {
+      if ($s < $min) continue; $ok = true;
+      foreach ($busy as [$x, $y]) if ($s < $y + $gap && $s + $len + $gap > $x) { $ok = false; break; }
+      if ($ok) $l[] = date('H:i', $s);
+    }
+    if ($l) $res[] = ['d' => $day, 't' => $l];
+  }
+  return $res;
+}
+function he_when(string $at): string { $t = strtotime($at); return 'יום ' . ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'][(int)date('w', $t)] . ', ' . date('j.n', $t) . ' בשעה ' . date('H:i', $t); }
+
+// ---------- open payments: read from SUMIT, grouped by client ----------
+function sumit_post(string $path, array $payload, int $timeout = 25): ?array {
+  $c = cfg(); if (empty($c['sumit_key'])) return null;
+  $payload['Credentials'] = ['CompanyID' => (int)$c['sumit_company'], 'APIKey' => $c['sumit_key']];
+  $ch = curl_init((getenv('MULA_SUMIT') ?: 'https://api.sumit.co.il/') . $path . '/');
+  curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => $timeout, CURLOPT_POST => true, CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Accept: application/json'], CURLOPT_POSTFIELDS => json_encode($payload)]);
+  $raw = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch); $j = $code === 200 ? json_decode((string)$raw, true) : null;
+  return is_array($j) && ($j['Status'] ?? 1) === 0 ? $j : null;
+}
+function sumit_docs(bool $fresh = false): ?array {
+  $f = DB_DIR . '/sumit-docs.json'; $c = is_file($f) ? json_decode((string)file_get_contents($f), true) : null;
+  if (!$fresh && $c && $c['t'] > time() - 900) return $c;
+  $all = []; $start = 0;
+  for ($i = 0; $i < 5; $i++) {
+    $j = sumit_post('accounting/documents/list', ['DocumentTypes' => [0, 1, 2, 3, 5, 6, 7, 13], 'DateFrom' => date('Y-m-01', strtotime('first day of -17 months')) . 'T00:00:00', 'DateTo' => date('Y-m-d', time() + 86400) . 'T00:00:00', 'Paging' => ['StartIndex' => $start, 'PageSize' => 1000]]);
+    if (!$j) return null; // never remind from a partial or an old list
+    foreach ($j['Data']['Documents'] ?? [] as $d) if (empty($d['IsDraft'])) $all[] = ['id' => (string)$d['DocumentID'], 'no' => $d['DocumentNumber'] ?? '', 'type' => (int)$d['Type'], 'date' => substr((string)$d['Date'], 0, 10), 'due' => substr((string)($d['DueDate'] ?? ''), 0, 10), 'cust' => trim((string)($d['CustomerName'] ?? '')) ?: 'ללא שם', 'val' => (float)($d['DocumentValue'] ?? 0), 'closed' => $d['IsClosed'] ?? null, 'pay' => (string)($d['DocumentPaymentURL'] ?? ''), 'pdf' => (string)($d['DocumentDownloadURL'] ?? '')];
+    if (empty($j['Data']['HasNextPage'])) break; $start += 1000;
+  }
+  $c = ['t' => time(), 'd' => $all]; file_put_contents($f, json_encode($c, JSON_UNESCAPED_UNICODE), LOCK_EX); @chmod($f, 0600); return $c;
+}
+// The same rule as the finance screen: a later receipt of the same client covers the oldest open document first, up to 180 days.
+function open_docs(array $docs): array {
+  $rc = []; usort($docs, fn($a, $b) => strcmp($a['date'], $b['date'])); foreach ($docs as $x) if (in_array($x['type'], [1, 2], true)) $rc[$x['cust']][] = ['t' => strtotime($x['date']), 'left' => $x['val']];
+  $out = [];
+  foreach ($docs as $d) {
+    if (!in_array($d['type'], [0, 3, 13], true) || $d['closed'] !== false) continue;
+    $need = $d['val']; $t0 = strtotime($d['date']);
+    foreach ($rc[$d['cust']] ?? [] as $k => $r) { if ($need <= 0.5) break; if ($r['left'] <= 0.5 || $r['t'] < $t0 || $r['t'] > $t0 + 180 * 86400 + 3600) continue; $take = min($r['left'], $need); $rc[$d['cust']][$k]['left'] -= $take; $need -= $take; }
+    if ($need <= max(1, $d['val'] * 0.01)) continue;
+    $out[] = $d + ['open' => round($need, 2), 'age' => (int)floor((strtotime('today') - strtotime($d['due'] ?: $d['date'])) / 86400)];
+  }
+  return $out;
+}
+function norm_name(string $s): string { return trim(preg_replace('/\s+/u', ' ', preg_replace('/[^\p{L}\p{N} ]+/u', ' ', str_replace(['בע"מ', 'בע״מ', "בע'מ", 'בעמ'], ' ', mb_strtolower($s))))); }
+function debts(string $ws, bool $fresh = false): ?array {
+  $c = sumit_docs($fresh); if (!$c) return null; $pdo = db();
+  $g = function ($sql) use ($pdo, $ws) { $q = $pdo->prepare($sql); $q->execute([$ws]); return $q->fetchAll(); };
+  $skip = array_column($g('SELECT doc_id, at FROM debt_skip WHERE workspace_id=?'), 'at', 'doc_id'); $st = array_column($g('SELECT * FROM debts WHERE workspace_id=?'), null, 'cust');
+  $nm = []; foreach ($g('SELECT id, biz, name FROM contacts WHERE workspace_id=?') as $x) foreach (array_unique([norm_name($x['biz']), norm_name((string)$x['name'])]) as $k) if (mb_strlen($k) > 2) $nm[$k][] = $x['id'];
+  $R = []; $hid = [];
+  foreach (open_docs($c['d']) as $d) {
+    if (isset($skip[$d['id']])) { $hid[] = $d; continue; }
+    if (!isset($R[$d['cust']])) { $s = $st[$d['cust']] ?? []; $m = $nm[norm_name($d['cust'])] ?? []; $R[$d['cust']] = ['cust' => $d['cust'], 'cid' => ($s['contact_id'] ?? '') ?: (count($m) === 1 ? $m[0] : ''), 'n' => (int)($s['n'] ?? 0), 'at' => $s['at'] ?? '', 'promise' => $s['promise'] ?? '', 'stop' => (int)($s['stop'] ?? 0), 'note' => $s['note'] ?? '', 'sum' => 0, 'age' => 0, 'docs' => []]; }
+    $R[$d['cust']]['docs'][] = $d; $R[$d['cust']]['sum'] += $d['open']; $R[$d['cust']]['age'] = max($R[$d['cust']]['age'], $d['age']);
+  }
+  $today = date('Y-m-d');
+  foreach ($R as &$r) { // the same client, only the newest debt counts for how many reminders were sent
+    $next = $r['at'] ? date('Y-m-d', strtotime(substr($r['at'], 0, 10) . ' +7 days')) : date('Y-m-d', strtotime('today ' . (7 - $r['age']) . ' days')); if ($r['promise']) $next = max($next, date('Y-m-d', strtotime($r['promise'] . ' +1 day')));
+    $r['next'] = $next; $r['due'] = !$r['stop'] && $next <= $today;
+  } unset($r);
+  usort($R, fn($a, $b) => [$b['due'], $b['sum']] <=> [$a['due'], $a['sum']]);
+  return ['t' => $c['t'], 'list' => $R, 'hidden' => $hid];
+}
+
+// ---------- a copy of the data outside this server: an encrypted file, to the owner's own mailbox ----------
+function backup_zip(string $pass): ?string {
+  if (!class_exists('ZipArchive') || !method_exists('ZipArchive', 'setEncryptionName') || strlen($pass) < 8) return null;
+  if (!backup_db()) return null; $src = DB_DIR . '/backups/crm-' . date('Y-m-d') . '.sqlite'; $f = DB_DIR . '/backups/out-' . bin2hex(random_bytes(6)) . '.zip';
+  $tmp = $f . '.db'; db()->exec('VACUUM INTO ' . db()->quote($tmp)); // the state right now, not this morning's
+  $z = new ZipArchive(); if ($z->open($f, ZipArchive::CREATE) !== true) { @unlink($tmp); return null; }
+  $n = 'mula-crm-' . date('Y-m-d') . '.sqlite'; $ok = $z->addFile($tmp, $n) && $z->setEncryptionName($n, ZipArchive::EM_AES_256, $pass); $ok = $z->close() && $ok; @unlink($tmp);
+  if (!$ok) { @unlink($f); return null; } @chmod($f, 0600); return $f;
+}
+function backup_mail(): bool {
+  $c = cfg(); $to = $c['owner_emails'][0] ?? ''; if (!$to || empty($c['backup_pass'])) return false; $f = backup_zip((string)$c['backup_pass']); if (!$f) return false;
+  $raw = (string)file_get_contents($f); @unlink($f); if (strlen($raw) > 18 * 1048576) { error_log('mulacrm backup: too big for mail'); return false; }
+  $b = 'b' . bin2hex(random_bytes(12)); $name = 'mula-crm-' . date('Y-m-d') . '.zip';
+  $h = '<div dir="rtl" style="font-family:Arial,sans-serif;background:#F4F2F7;padding:24px"><div style="max-width:520px;margin:auto;background:#fff;border-radius:16px;overflow:hidden"><div style="background:linear-gradient(120deg,#5A1FA8,#C72C7C,#F2522A);color:#fff;padding:18px 22px;font-weight:bold;letter-spacing:1px">MULA DIGITAL</div><div style="padding:22px;font-size:16px;line-height:1.7;color:#16121F"><b>הגיבוי של מערכת הלקוחות, ' . date('j.n.Y') . '</b><br>הקובץ המצורף מכיל את כל הלקוחות, העסקאות, ההצעות והפגישות. הוא נעול בסיסמת הגיבוי שבחרת.<br>לא צריך לעשות איתו כלום, רק להשאיר את המייל בתיבה.</div><div style="padding:14px 22px;background:#F8F6FB;font-size:13px;color:#6B6580">muladigital.co.il · 050-8249824</div></div></div>';
+  $body = "--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($h)) . "--$b\r\nContent-Type: application/zip; name=\"$name\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"$name\"\r\n\r\n" . chunk_split(base64_encode($raw)) . "--$b--";
+  $hdr = "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$b\"\r\nFrom: =?UTF-8?B?" . base64_encode('מולה דיגיטל') . "?= <crm@muladigital.co.il>\r\nDate: " . date('r') . "\r\nMessage-ID: <" . bin2hex(random_bytes(8)) . "@muladigital.co.il>";
+  $ok = @mail($to, '=?UTF-8?B?' . base64_encode('גיבוי מערכת הלקוחות ' . date('j.n.Y')) . '?=', $body, $hdr, '-f crm@muladigital.co.il');
+  cfg_save($ok ? ['backup_at' => now(), 'backup_err' => 0] : ['backup_err' => 1]); return $ok;
+}
+function backup_out(): void {
+  foreach (glob(DB_DIR . '/backups/out-*') ?: [] as $x) if (filemtime($x) < time() - 3600) @unlink($x);
+  $c = cfg(); if (empty($c['backup_pass'])) return; $gap = ($c['backup_every'] ?? 'week') === 'day' ? 1 : 7;
+  if (empty($c['backup_at']) || strtotime($c['backup_at']) < time() - $gap * 86400 + 5400) backup_mail();
 }
 // A daily copy of the whole database, kept for 14 days, next to the live one and outside the web root.
 function backup_db(): bool {
@@ -206,6 +393,58 @@ function backup_db(): bool {
 if (defined('MULA_CRON')) return;
 
 $action = $_GET['a'] ?? '';
+
+// ---------- meetings: what the client's page may ask, with no login ----------
+if (in_array($action, ['book_info', 'book', 'book_cancel'], true)) {
+  $pdo = db(); $W = (string)$pdo->query('SELECT id FROM workspaces ORDER BY created_at LIMIT 1')->fetchColumn(); if (!$W) out(['error' => 'closed'], 404);
+  $B = book_of($W); $b = $action === 'book_info' ? [] : body(); $tok = (string)($action === 'book_info' ? ($_GET['m'] ?? '') : ($b['m'] ?? '')); $M = null;
+  if ($tok !== '') { if (preg_match('/^[a-f0-9]{24}$/', $tok)) { $q = $pdo->prepare('SELECT * FROM meetings WHERE token=? AND workspace_id=?'); $q->execute([$tok, $W]); $M = $q->fetch() ?: null; } if (!$M) out(['error' => 'not_found'], 404); }
+  $pub = fn($m) => ['at' => $m['start_at'], 'mins' => (int)$m['mins'], 'kind' => $m['kind'], 'name' => $m['name'], 'status' => $m['status'], 'past' => strtotime($m['start_at']) < time(), 'm' => $m['token']];
+  $kinds = array_intersect_key(MEET_KINDS, array_flip($B['kinds']));
+  if ($action === 'book_info') { $res = ['on' => (int)$B['on'], 'mins' => (int)$B['mins'], 'kinds' => $kinds, 'place' => in_array('office', $B['kinds'], true) || ($M && $M['kind'] === 'office') ? $B['place'] : '', 'days' => $B['on'] ? book_slots($W, $B, $M['id'] ?? '') : []]; if ($M) $res['meet'] = $pub($M); out($res); }
+  csrf(); // the page's own header, so another site cannot post here
+  $pdo->prepare('DELETE FROM login_attempts WHERE at < ?')->execute([time() - 900]);
+  $n = $pdo->prepare('SELECT COUNT(*) FROM login_attempts WHERE ip=?'); $n->execute(['b:' . ip()]); if ((int)$n->fetchColumn() >= 10) out(['error' => 'too_many'], 429);
+  $pdo->prepare('INSERT INTO login_attempts(ip,at) VALUES(?,?)')->execute(['b:' . ip(), time()]);
+  $ev = fn(string $c, string $k, string $t, string $msg = '') => $pdo->prepare('INSERT INTO events(id,workspace_id,contact_id,kind,text,data,created_at) VALUES(?,?,?,?,?,?,?)')->execute([uuid(), $W, $c, $k, $t, json_encode(['message' => $msg], JSON_UNESCAPED_UNICODE), now()]);
+  if ($action === 'book_cancel') {
+    if (!$M) out(['error' => 'not_found'], 404); if (strtotime($M['start_at']) < time()) out(['error' => 'past'], 409);
+    if ($M['status'] === 'ok') { $pdo->prepare("UPDATE meetings SET status='cancelled' WHERE id=?")->execute([$M['id']]); $ev($M['contact_id'], 'meet_cancel', 'הפגישה בוטלה על ידי הלקוח: ' . he_when($M['start_at'])); notice($W, 'פגישה בוטלה', $M['name'] . ', ' . he_when($M['start_at']), './#cal', 'meet-' . $M['id']); }
+    out(['ok' => true]);
+  }
+  if (!$B['on']) out(['error' => 'closed'], 409);
+  $s = fn($k, $n = 100) => trim(preg_replace('/[\x00-\x09\x0B-\x1F]/u', '', mb_substr((string)($b[$k] ?? ''), 0, $n)));
+  if ($s('site') !== '') out(['ok' => true]); // a hidden field only robots fill
+  $at = $s('at', 16); if (!preg_match('/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})$/', $at, $mm)) out(['error' => 'bad'], 400);
+  if ($M) { if ($M['status'] !== 'ok' || strtotime($M['start_at']) < time()) out(['error' => 'past'], 409); $kind = $M['kind']; }
+  else {
+    $name = $s('name', 80); $phone = $s('phone', 24); $dg = preg_replace('/\D/', '', $phone); if (str_starts_with($dg, '972')) $dg = '0' . substr($dg, 3); $email = $s('email', 120); $note = $s('note', 1000); $kind = $s('kind', 10); $biz = $s('biz', 80);
+    if (mb_strlen($name) < 2) out(['error' => 'name'], 400); if (!preg_match('/^0\d{8,9}$/', $dg)) out(['error' => 'phone'], 400); if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) out(['error' => 'email'], 400); if (!isset($kinds[$kind])) out(['error' => 'kind'], 400);
+  }
+  cal_busy($B, time(), time() + 60); // read the calendar before taking the lock
+  $pdo->exec('BEGIN IMMEDIATE'); // two people cannot take the same hour
+  $free = false; foreach (book_slots($W, $B, $M['id'] ?? '') as $d) if ($d['d'] === $mm[1] && in_array($mm[2], $d['t'], true)) $free = true;
+  if (!$free) { $pdo->exec('ROLLBACK'); out(['error' => 'taken'], 409); }
+  if ($M) {
+    $pdo->prepare('UPDATE meetings SET start_at=?, mins=? WHERE id=?')->execute([$at, $B['mins'], $M['id']]); $ev($M['contact_id'], 'meet_new', 'הלקוח העביר את הפגישה ל' . he_when($at)); $pdo->exec('COMMIT');
+    notice($W, 'פגישה הועברה', $M['name'] . ', עכשיו ב' . he_when($at), './#cal', 'meet-' . $M['id']); out(['ok' => true, 'meet' => $pub(['start_at' => $at, 'mins' => $B['mins']] + $M)]);
+  }
+  $q = $pdo->prepare("SELECT COUNT(*) FROM meetings WHERE workspace_id=? AND status='ok' AND start_at>? AND phone_digits=?"); $q->execute([$W, date('Y-m-d H:i'), $dg]); if ((int)$q->fetchColumn() >= 2) { $pdo->exec('ROLLBACK'); out(['error' => 'many'], 409); }
+  $q = $pdo->prepare("SELECT id FROM contacts WHERE workspace_id=? AND substr(phone_digits,-9)=? AND length(phone_digits)>=9 LIMIT 1"); $q->execute([$W, substr($dg, -9)]); $cid = $q->fetchColumn() ?: null; $new = !$cid; $when = he_when($at); $kt = MEET_KINDS[$kind];
+  if ($new) {
+    $cid = uuid(); $pdo->prepare('INSERT INTO contacts(id,workspace_id,biz,name,phone,phone_digits,email,source,notes,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)')->execute([$cid, $W, $biz ?: $name, $name, $phone, $dg, $email, 'קביעת פגישה', $note, now()]);
+    $pdo->prepare('INSERT INTO deals(id,workspace_id,contact_id,stage,next_step,next_date,details,created_at) VALUES(?,?,?,2,?,?,?,?)')->execute([uuid(), $W, $cid, $kt . ' שנקבעה דרך הקישור', $mm[1], $note !== '' ? "מה כתב כשקבע:\n" . $note : '', now()]);
+  } else {
+    $q = $pdo->prepare('SELECT id, stage FROM deals WHERE contact_id=? AND stage<2 ORDER BY created_at DESC LIMIT 1'); $q->execute([$cid]);
+    if ($d = $q->fetch()) { $pdo->prepare('UPDATE deals SET stage=2, next_step=?, next_date=? WHERE id=?')->execute([$kt . ' שנקבעה דרך הקישור', $mm[1], $d['id']]); $ev($cid, 'note', 'עבר משלב "' . ['ליד חדש', 'נוצר קשר'][(int)$d['stage']] . '" לשלב "פגישה או אבחון"'); }
+  }
+  $id = uuid(); $t = bin2hex(random_bytes(12));
+  $pdo->prepare("INSERT INTO meetings(id,workspace_id,contact_id,token,start_at,mins,kind,name,phone,phone_digits,email,note,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,'ok',?)")->execute([$id, $W, $cid, $t, $at, $B['mins'], $kind, $name, $phone, $dg, $email, $note, now()]);
+  $ev($cid, 'meet_new', 'נקבעה ' . $kt . ' דרך הקישור: ' . $when, $note); $pdo->exec('COMMIT');
+  audit($W, null, 'הלקוח: ' . $name, 'add', 'קבע פגישה דרך הקישור', $biz ?: $name, $when);
+  notice($W, 'נקבעה פגישה', ($biz ?: $name) . ' · ' . $kt . "\n" . $when, './#cal', 'meet-' . $id);
+  out(['ok' => true, 'meet' => ['at' => $at, 'mins' => (int)$B['mins'], 'kind' => $kind, 'name' => $name, 'status' => 'ok', 'past' => false, 'm' => $t]]);
+}
 
 // ---------- public lead intake (site forms, Make) ----------
 if ($action === 'intake') {
@@ -433,7 +672,7 @@ function audit_change(string $t, ?array $old, ?array $new, string $id): void {
   if ($t === 'events') return;
   $ch = [];
   foreach ($new as $k => $v) {
-    if ($k === 'phone_digits' || $k === 'fu' || !array_key_exists($k, $old)) continue;
+    if ($k === 'phone_digits' || $k === 'fu' || $k === 'rev' || !array_key_exists($k, $old)) continue;
     $a = (string)($old[$k] ?? ''); $b = (string)($v ?? '');
     if ($k === 'done') { $a = $a ? 'כן' : 'לא'; $b = $b ? 'כן' : 'לא'; }
     if ($a === $b) continue;
@@ -786,6 +1025,59 @@ if ($action === 'q_import') {
   }
   $pdo->commit(); out(['ok' => true, 'imported' => $n]);
 }
+// ---------- meetings, open payments and backups: owner side ----------
+function meet_rows(string $ws): array { $q = db()->prepare("SELECT id,contact_id,token,start_at,mins,kind,name,phone,email,note,status,gcal FROM meetings WHERE workspace_id=? AND start_at>=? ORDER BY start_at"); $q->execute([$ws, date('Y-m-d', strtotime('-60 days'))]); return $q->fetchAll(); }
+function book_pub(string $ws): array { $b = book_of($ws); $s = cal_state(); $b['cal'] = $b['ics'] ? 1 : 0; $b['cal_ok'] = $b['ics'] ? (int)($s['ok'] ?? 0) : 0; $b['cal_err'] = $b['ics'] ? (int)($s['err'] ?? 0) : 0; unset($b['ics']); return $b; }
+if ($action === 'book_set') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403); $b = body(); $o = book_of($ws); $n = fn($k, $a, $z) => max($a, min($z, (int)($b[$k] ?? $o[$k]))); $days = [];
+  foreach ((array)($b['days'] ?? []) as $k => $h) if (preg_match('/^[0-6]$/', (string)$k) && is_array($h) && preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)($h[0] ?? '')) && preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)($h[1] ?? '')) && $h[0] < $h[1]) $days[(string)$k] = [$h[0], $h[1]];
+  $kinds = array_values(array_intersect(array_keys(MEET_KINDS), (array)($b['kinds'] ?? []))); if (!empty($b['on']) && (!$days || !$kinds)) out(['error' => 'empty'], 400);
+  $ics = $o['ics']; if (!empty($b['ics_off'])) $ics = ''; elseif (trim((string)($b['ics'] ?? '')) !== '') { $ics = trim((string)$b['ics']); if (!ics_url_ok($ics)) out(['error' => 'ics'], 400); }
+  $v = ['on' => empty($b['on']) ? 0 : 1, 'days' => $days ?: new stdClass(), 'mins' => $n('mins', 15, 120), 'gap' => $n('gap', 0, 60), 'lead' => $n('lead', 0, 168), 'ahead' => $n('ahead', 3, 60), 'kinds' => $kinds, 'place' => trim(mb_substr((string)($b['place'] ?? $o['place']), 0, 160)), 'off' => array_values(array_unique(array_filter((array)($b['off'] ?? []), fn($d) => is_string($d) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) && $d >= date('Y-m-d')))), 'hol' => empty($b['hol']) ? 0 : 1, 'ics' => $ics];
+  if ($ics !== $o['ics']) { @unlink(DB_DIR . '/calendar.ics'); @unlink(DB_DIR . '/calendar.json'); if ($ics) { cal_busy($v + $o, time(), time() + 86400, true); if (!empty(cal_state()['err'])) out(['error' => 'ics_read'], 400); } }
+  book_save($ws, $v); log_me('edit', 'עדכן את הגדרות הפגישות'); out(['ok' => true, 'book' => book_pub($ws)]);
+}
+if ($action === 'meet_save') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403); $b = body(); $pdo = db(); $at = (string)($b['at'] ?? ''); $kind = (string)($b['kind'] ?? ''); if (!preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/', $at) || !strtotime($at) || !isset(MEET_KINDS[$kind])) out(['error' => 'bad'], 400);
+  $c = $pdo->prepare('SELECT * FROM contacts WHERE id=? AND workspace_id=?'); $c->execute([(string)($b['cid'] ?? ''), $ws]); $c = $c->fetch(); if (!$c) out(['error' => 'contact'], 400);
+  $s0 = strtotime($at); $mins = max(10, min(480, (int)($b['mins'] ?? 30))); $id = (string)($b['id'] ?? ''); $hit = $pdo->prepare("SELECT name, start_at, mins FROM meetings WHERE workspace_id=? AND status='ok' AND id<>? AND substr(start_at,1,10)=?"); $hit->execute([$ws, $id, substr($at, 0, 10)]);
+  if (empty($b['force'])) foreach ($hit->fetchAll() as $h) { $x = strtotime($h['start_at']); if ($s0 < $x + $h['mins'] * 60 && $s0 + $mins * 60 > $x) out(['error' => 'busy', 'with' => $h['name'], 'at' => substr($h['start_at'], 11)], 409); }
+  $note = trim(mb_substr((string)($b['note'] ?? ''), 0, 1000)); $nm = $c['name'] ?: $c['biz'];
+  if ($id) { $u = $pdo->prepare('UPDATE meetings SET start_at=?, mins=?, kind=?, note=? WHERE id=? AND workspace_id=?'); $u->execute([$at, $mins, $kind, $note, $id, $ws]); if (!$u->rowCount()) out(['error' => 'not_found'], 404); $t = 'הפגישה עודכנה: '; }
+  else { $id = uuid(); $pdo->prepare("INSERT INTO meetings(id,workspace_id,contact_id,token,start_at,mins,kind,name,phone,phone_digits,email,note,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,'ok',?)")->execute([$id, $ws, $c['id'], bin2hex(random_bytes(12)), $at, $mins, $kind, $nm, $c['phone'], $c['phone_digits'], $c['email'], $note, now()]); $t = 'נקבעה ' . MEET_KINDS[$kind] . ': '; }
+  $pdo->prepare("INSERT INTO events(id,workspace_id,contact_id,kind,text,data,created_by,created_at,st) VALUES(?,?,?,'note',?,'{}',?,?,'done')")->execute([uuid(), $ws, $c['id'], $t . he_when($at), $me['uid'], now()]);
+  log_me('edit', rtrim($t, ': '), $c['biz'], he_when($at)); out(['ok' => true, 'id' => $id, 'meets' => meet_rows($ws)]);
+}
+if ($action === 'meet_set') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403); $b = body(); $pdo = db(); $q = $pdo->prepare('SELECT * FROM meetings WHERE id=? AND workspace_id=?'); $q->execute([(string)($b['id'] ?? ''), $ws]); $m = $q->fetch(); if (!$m) out(['error' => 'not_found'], 404);
+  if (isset($b['gcal'])) $pdo->prepare('UPDATE meetings SET gcal=? WHERE id=?')->execute([mb_substr((string)$b['gcal'], 0, 1000), $m['id']]);
+  $st = (string)($b['status'] ?? ''); $T = ['cancelled' => 'הפגישה בוטלה: ', 'done' => 'הפגישה התקיימה: ', 'noshow' => 'הפגישה לא התקיימה: ', 'ok' => 'הפגישה חזרה ליומן: '];
+  if (isset($T[$st]) && $st !== $m['status']) { $pdo->prepare('UPDATE meetings SET status=? WHERE id=?')->execute([$st, $m['id']]); $pdo->prepare("INSERT INTO events(id,workspace_id,contact_id,kind,text,data,created_by,created_at,st) VALUES(?,?,?,'note',?,'{}',?,?,'done')")->execute([uuid(), $ws, $m['contact_id'], $T[$st] . he_when($m['start_at']), $me['uid'], now()]); log_me('edit', rtrim($T[$st], ': '), $m['name'], he_when($m['start_at'])); }
+  out(['ok' => true, 'meets' => meet_rows($ws)]);
+}
+if ($action === 'debts') { if (!$owner) out(['error' => 'owner'], 403); if (empty(cfg()['sumit_key'])) out(['off' => 1]); $d = debts($ws, !empty($_GET['fresh'])); if (!$d) out(['error' => 'sumit'], 502); out($d); }
+if ($action === 'debt_set') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403); $b = body(); $pdo = db();
+  if (isset($b['doc'])) { $doc = mb_substr((string)$b['doc'], 0, 60); if (empty($b['on'])) $pdo->prepare('DELETE FROM debt_skip WHERE workspace_id=? AND doc_id=?')->execute([$ws, $doc]); else $pdo->prepare('INSERT OR REPLACE INTO debt_skip(workspace_id,doc_id,at) VALUES(?,?,?)')->execute([$ws, $doc, now()]); log_me('edit', empty($b['on']) ? 'החזיר מסמך לרשימת הגבייה' : 'סימן מסמך כשולם', mb_substr((string)($b['label'] ?? ''), 0, 120)); out(['ok' => true]); }
+  $cust = mb_substr(trim((string)($b['cust'] ?? '')), 0, 200); if ($cust === '') out(['error' => 'bad'], 400);
+  $q = $pdo->prepare('SELECT * FROM debts WHERE workspace_id=? AND cust=?'); $q->execute([$ws, $cust]); $o = $q->fetch() ?: ['contact_id' => '', 'n' => 0, 'at' => '', 'promise' => '', 'stop' => 0, 'note' => ''];
+  if (isset($b['cid'])) { $c = $pdo->prepare('SELECT id FROM contacts WHERE id=? AND workspace_id=?'); $c->execute([(string)$b['cid'], $ws]); $o['contact_id'] = (string)$c->fetchColumn(); }
+  foreach (['promise', 'at'] as $k) if (isset($b[$k]) && ($b[$k] === '' || preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)$b[$k]))) $o[$k] = (string)$b[$k];
+  if (isset($b['n'])) $o['n'] = max(0, min(99, (int)$b['n'])); if (isset($b['stop'])) $o['stop'] = $b['stop'] ? 1 : 0; if (isset($b['note'])) $o['note'] = mb_substr((string)$b['note'], 0, 300);
+  $pdo->prepare('INSERT OR REPLACE INTO debts(workspace_id,cust,contact_id,n,at,promise,stop,note) VALUES(?,?,?,?,?,?,?,?)')->execute([$ws, $cust, $o['contact_id'], $o['n'], $o['at'], $o['promise'], $o['stop'], $o['note']]);
+  log_me('edit', 'עדכן גבייה', $cust, (string)($b['log'] ?? '')); out(['ok' => true]);
+}
+if ($action === 'backup_info') { if (!$owner) out(['error' => 'owner'], 403); $c = cfg(); $l = glob(DB_DIR . '/backups/crm-*.sqlite') ?: []; sort($l); out(['local' => count($l), 'last' => $l ? substr(basename(end($l)), 4, 10) : '', 'set' => !empty($c['backup_pass']), 'every' => $c['backup_every'] ?? 'week', 'at' => $c['backup_at'] ?? '', 'err' => (int)($c['backup_err'] ?? 0), 'to' => $c['owner_emails'][0] ?? '', 'can' => class_exists('ZipArchive') && method_exists('ZipArchive', 'setEncryptionName')]); }
+if ($action === 'backup_save') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403); $b = body(); $p = (string)($b['pass'] ?? ''); $a = ['backup_every' => ($b['every'] ?? '') === 'day' ? 'day' : 'week'];
+  if ($p !== '') { if (mb_strlen($p) < 10) out(['error' => 'weak'], 400); $a['backup_pass'] = $p; } elseif (empty(cfg()['backup_pass'])) out(['error' => 'weak'], 400);
+  cfg_save($a); log_me('security', 'עדכן את הגיבוי החיצוני'); out(['ok' => true]);
+}
+if ($action === 'backup_send') { csrf(); if (!$owner) out(['error' => 'owner'], 403); $c = cfg(); if (!empty($c['backup_at']) && strtotime($c['backup_at']) > time() - 60) out(['error' => 'wait'], 429); if (!backup_mail()) out(['error' => 'send'], 500); log_me('security', 'שלח גיבוי למייל'); out(['ok' => true, 'to' => $c['owner_emails'][0] ?? '']); }
+if ($action === 'backup_dl') {
+  if (!$owner) out(['error' => 'owner'], 403); $p = (string)(cfg()['backup_pass'] ?? ''); $f = $p !== '' ? backup_zip($p) : null; if (!$f) out(['error' => 'pass'], 400); log_me('security', 'הוריד גיבוי');
+  header('Content-Type: application/zip'); header('Content-Disposition: attachment; filename="mula-crm-' . date('Y-m-d') . '.zip"'); header('Content-Length: ' . filesize($f)); readfile($f); @unlink($f); exit;
+}
 if ($action === 'push_key') { if (!$owner) out(['error' => 'owner'], 403); out(['key' => vapid()['pub']]); }
 if ($action === 'push_sub') {
   csrf(); if (!$owner) out(['error' => 'owner'], 403);
@@ -815,7 +1107,7 @@ if ($action === 'auto_save') {
   db()->prepare('UPDATE workspaces SET auto=? WHERE id=?')->execute([json_encode($a, JSON_UNESCAPED_UNICODE), $ws]); log_me('edit', 'עדכן את הגדרות התזכורות'); out(['ok' => true]);
 }
 if ($action === 'load') {
-  $res = ['me' => ['name' => $me['name'], 'email' => $me['email'], 'role' => $me['role']], 'auto' => auto_of($ws)];
+  $res = ['me' => ['name' => $me['name'], 'email' => $me['email'], 'role' => $me['role']], 'auto' => auto_of($ws)]; if ($owner) $res += ['meets' => meet_rows($ws), 'book' => book_pub($ws)];
   foreach (['contacts', 'deals', 'tasks', 'events'] as $t) {
     $sql = "SELECT * FROM $t WHERE workspace_id=?" . ($owner || $t === 'events' ? '' : ' AND owner_id=?') . ' ORDER BY created_at';
     $q = db()->prepare($sql); $q->execute($owner || $t === 'events' ? [$ws] : [$ws, $me['uid']]);
@@ -849,7 +1141,7 @@ if ($action === 'sync') {
         } elseif ($t === 'events') {
           if (($owner || $old['created_by'] === $me['uid']) && trim((string)($vals['text'] ?? $old['text'])) !== '') {
             $vals['text'] = $vals['text'] ?? $old['text'];
-            $at = $vals['created_at'] ?? $old['created_at'];
+            $at = $vals['created_at'] ?? $old['created_at']; if (isset($vals['st']) && in_array($vals['st'], ['', 'done'], true) && $vals['st'] !== $old['st']) $pdo->prepare('UPDATE events SET st=? WHERE id=? AND workspace_id=?')->execute([$vals['st'], $row['id'], $ws]);
             if ((string)$vals['text'] !== (string)$old['text'] || $at !== $old['created_at']) { $pdo->prepare('UPDATE events SET text=?, created_at=? WHERE id=? AND workspace_id=?')->execute([$vals['text'], $at, $row['id'], $ws]); log_me('edit', 'ערך רישום בציר הזמן', '', mb_substr((string)$old['text'], 0, 150) . ' ← ' . mb_substr((string)$vals['text'], 0, 150)); }
           }
         } elseif ($t !== 'events') {
