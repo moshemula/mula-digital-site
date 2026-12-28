@@ -1298,7 +1298,7 @@ function scrollMap(){const m={},cnt={};document.querySelectorAll('#main *').forE
 function scrollBack(m){const cnt={};document.querySelectorAll('#main *').forEach(e=>{const k=e.id||e.className;if(!k)return;cnt[k]=(cnt[k]||0)+1;const v=m[k+'#'+cnt[k]];if(v){e.scrollTop=v[0];e.scrollLeft=v[1]}})}
 // Every re-render keeps you where you were: page scroll, the contact list, the board, and the field you were typing in.
 function render(){const y=scrollY,sm=scrollMap(),ae=document.activeElement,aid=ae&&ae.id&&ae.closest&&ae.closest('#main')?ae.id:'';let ss=null;try{ss=[ae.selectionStart,ae.selectionEnd]}catch(e){}
- const nt=document.getElementById('note'),nv=nt&&nt.value,ns=sel;render0();if(nv&&ns===sel){const n2=document.getElementById('note');if(n2&&!n2.value)n2.value=nv}scrollBack(sm);scrollTo({top:y,behavior:'instant'});
+ const nt=document.getElementById('note'),nv=nt&&nt.value,ns=sel;render0();if(nv&&ns===sel){const n2=document.getElementById('note');if(n2&&!n2.value)n2.value=nv}scrollBack(sm);if(MOB())mFil();scrollTo({top:y,behavior:'instant'});
  if(aid){const f=document.getElementById(aid);if(f&&f!==document.activeElement){f.focus({preventScroll:true});try{if(ss&&ss[0]!=null)f.setSelectionRange(ss[0],ss[1])}catch(e){}}}}
 function render0(){nav();const m=document.getElementById('main');m.innerHTML=MOB()&&MV[view]?MV[view]():{home,board:boardV,leads:leadsV,people:peopleV,tasks:tasksV,ceo:ceoV,log:logV,chat:chatV}[view]();if(view==='chat')chatAfter();fabMount();if(MOB())return mAfter();if(view==='people'){drawPeople();const b=document.getElementById('backb');if(b&&innerWidth<=860)b.style.display='inline-block'}}
 // ================= mobile app layer: its own screens, same data and same actions =================
@@ -1414,7 +1414,8 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(!isTxt(document.acti
 let mT=null;
 document.addEventListener('touchstart',e=>{mT=view==='board'&&MOB()&&!mOver()&&e.touches.length===1&&e.target.closest('#xsw')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
 document.addEventListener('touchend',e=>{if(!mT)return;const t=e.changedTouches[0],dx=t.clientX-mT[0],dy=t.clientY-mT[1];mT=null;if(Math.abs(dx)<80||Math.abs(dy)>50)return;const i=mStage+(dx>0?1:-1);if(i>=0&&i<STAGES.length)mSetStage(i)},{passive:true});
-function mAfter(){const f=document.getElementById('xfil'),o=f&&f.querySelector('.on');if(o){const a=o.getBoundingClientRect(),b=f.getBoundingClientRect();if(a.left<b.left+8||a.right>b.right-8)f.scrollLeft+=(a.left+a.width/2)-(b.left+b.width/2)}const h1=document.querySelector('.x-top h1.fd');if(h1)h1.classList.toggle('on',scrollY>70);if(view==='people'&&sel)mSeen(sel);if(mOpen){const f=mOpen;mOpen=null;setTimeout(f,0)}mWas={st:history.state,url:location.href}}
+function mFil(){const f=document.getElementById('xfil'),o=f&&f.querySelector('.on');if(o){const a=o.getBoundingClientRect(),b=f.getBoundingClientRect();if(a.left<b.left+8||a.right>b.right-8)f.scrollLeft+=(a.left+a.width/2)-(b.left+b.width/2)}}
+function mAfter(){const h1=document.querySelector('.x-top h1.fd');if(h1)h1.classList.toggle('on',scrollY>70);if(view==='people'&&sel)mSeen(sel);if(mOpen){const f=mOpen;mOpen=null;setTimeout(f,0)}mWas={st:history.state,url:location.href}}
 addEventListener('scroll',()=>{const h=document.querySelector('.x-top h1.fd');if(h)h.classList.toggle('on',scrollY>70)},{passive:true});
 const MV={home:mHome,board:mBoard,leads:mLeads,people:mPeople,tasks:mTasks};
 
