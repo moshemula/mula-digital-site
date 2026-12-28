@@ -49,14 +49,14 @@ function db(): PDO {
   CREATE TABLE IF NOT EXISTS push_subs (id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id TEXT NOT NULL, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, endpoint TEXT NOT NULL UNIQUE, ua TEXT DEFAULT '', last_id INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS notices (id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id TEXT NOT NULL, title TEXT NOT NULL, body TEXT DEFAULT '', url TEXT DEFAULT './', tag TEXT DEFAULT '', created_at TEXT NOT NULL);
   SQL);
-  foreach (["ALTER TABLE deals ADD COLUMN fu TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN auto TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN website TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN notes TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_cid TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_name TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_reward TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_status TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN status_note TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0", "ALTER TABLE tasks ADD COLUMN gcal TEXT DEFAULT ''"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
+  foreach (["ALTER TABLE deals ADD COLUMN fu TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN sent_date TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN loss_note TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN q_state TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN q_reason TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN auto TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN link TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN website TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN notes TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_cid TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_name TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_reward TEXT DEFAULT ''", "ALTER TABLE contacts ADD COLUMN ref_status TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN status_note TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN details TEXT DEFAULT ''", "ALTER TABLE deals ADD COLUMN one_time INTEGER DEFAULT 0", "ALTER TABLE deals ADD COLUMN monthly INTEGER DEFAULT 0", "ALTER TABLE quotes ADD COLUMN excluded TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN sign_hash TEXT DEFAULT ''", "ALTER TABLE quotes ADD COLUMN signer_ua TEXT DEFAULT ''", "ALTER TABLE workspaces ADD COLUMN quote_seq INTEGER DEFAULT 1000", "ALTER TABLE workspaces ADD COLUMN catalog_seeded INTEGER DEFAULT 0", "ALTER TABLE tasks ADD COLUMN gcal TEXT DEFAULT ''"] as $m) { try { $pdo->exec($m); } catch (Throwable $e) {} }
   return $pdo;
 }
 
 // Columns the client may write, per table.
 const COLS = [
   'contacts' => ['biz', 'name', 'phone', 'email', 'city', 'industry', 'source', 'type', 'website', 'notes', 'ref_cid', 'ref_name', 'ref_reward', 'ref_status'],
-  'deals' => ['contact_id', 'stage', 'service', 'value', 'next_step', 'next_date', 'loss_reason', 'link', 'details', 'one_time', 'monthly', 'status_note', 'fu'],
+  'deals' => ['contact_id', 'stage', 'service', 'value', 'next_step', 'next_date', 'loss_reason', 'link', 'details', 'one_time', 'monthly', 'status_note', 'fu', 'sent_date', 'loss_note'],
   'tasks' => ['contact_id', 'title', 'note', 'due_date', 'due_time', 'done', 'gcal'],
   'events' => ['contact_id', 'text', 'kind'],
 ];
@@ -170,9 +170,9 @@ function auto_of(string $ws): array { $q = db()->prepare('SELECT auto FROM works
 function fu_due(string $ws): array {
   $a = auto_of($ws); if (!$a['on']) return []; $today = date('Y-m-d'); $res = [];
   $q = db()->prepare("SELECT d.*, c.biz FROM deals d JOIN contacts c ON c.id=d.contact_id WHERE d.workspace_id=? AND d.stage=3 ORDER BY d.one_time+d.monthly*12 DESC"); $q->execute([$ws]);
-  $e = db()->prepare("SELECT MAX(created_at) FROM events WHERE contact_id=? AND (text LIKE '%לשלב \"הצעה נשלחה\"%' OR text LIKE 'נשלחה הצעת מחיר #%')");
   foreach ($q->fetchAll() as $d) {
-    $e->execute([$d['contact_id']]); $sent = strtotime((string)($e->fetchColumn() ?: $d['created_at']));
+    if (!$d['sent_date']) continue; // no known date, no reminder
+    $sent = strtotime($d['sent_date']);
     $f = json_decode((string)$d['fu'], true) ?: []; $at = (int)(($f['at'] ?? 0) / 1000); if ($at && $sent > $at) { $f = []; $at = 0; }
     if (!empty($f['stop'])) continue;
     $due = date('Y-m-d', !empty($f['n']) ? strtotime('+' . (int)$a['d2'] . ' days', $at) : strtotime('+' . (int)$a['d1'] . ' days', $sent));
@@ -190,6 +190,10 @@ function morning(string $ws): void {
   if ($fu) { $names = array_map(fn($d) => $d['biz'], array_slice($fu, 0, 2)); $c = count($fu); $p[] = ($c === 1 ? 'הצעה אחת מחכה' : "$c הצעות מחכות") . ' לתזכורת: ' . implode(', ', $names) . ($c > 2 ? ' ועוד ' . ($c - 2) : ''); }
   if ($leads) $p[] = $leads === 1 ? 'ליד אחד עוד לא קיבל טיפול' : "$leads לידים עוד לא קיבלו טיפול";
   if ($tasks) $p[] = $tasks === 1 ? 'משימה אחת להיום' : "$tasks משימות להיום";
+  if ((int)date('w') === 0) { // Sunday: what happened last week, and the main reason deals were lost
+    $q = db()->prepare("SELECT e.text, d.loss_reason FROM events e JOIN deals d ON d.contact_id=e.contact_id AND d.stage=5 WHERE e.workspace_id=? AND e.created_at>? AND e.text LIKE '%לשלב \"לא רלוונטי\"%' AND COALESCE(d.loss_reason,'')<>'ספאם' GROUP BY d.id"); $q->execute([$ws, gmdate('Y-m-d\TH:i:s\Z', time() - 7 * 86400)]); $l = $q->fetchAll();
+    if (count($l) > 1) { $c = array_count_values(array_filter(array_column($l, 'loss_reason'))); arsort($c); $p[] = count($l) . ' עסקאות לא נסגרו השבוע' . ($c ? ', בעיקר: ' . array_key_first($c) : ''); }
+  }
   if ($p) notice($ws, 'בוקר טוב, זה מה שמחכה לך', implode("\n", $p), './#tasks', $tag);
 }
 if (defined('MULA_CRON')) return;
@@ -273,7 +277,7 @@ function base_url(): string { return 'https://' . preg_replace('/[^a-z0-9.:-]/i'
 if ($action === 'q_get') {
   $q = q_by_token((string)($_GET['t'] ?? ''));
   $logged = !empty($_SESSION['uid']);
-  if (!$q || ($q['status'] === 'draft' && !$logged) || $q['status'] === 'imported') out(['error' => 'not_found'], 404);
+  if (!$q || ($q['status'] === 'draft' && !$logged) || $q['status'] === 'imported' || (($q['q_state'] ?? '') === 'cancelled' && !$logged)) out(['error' => 'not_found'], 404);
   if (!$logged && $q['status'] !== 'draft') {
     $first = !$q['first_view'];
     db()->prepare("UPDATE quotes SET views=views+1, first_view=COALESCE(first_view,?), last_view=?, status=CASE WHEN status='sent' THEN 'viewed' ELSE status END WHERE id=?")->execute([now(), now(), $q['id']]);
@@ -293,7 +297,7 @@ if ($action === 'q_sign') {
   if ((int)$n->fetchColumn() >= 10) out(['error' => 'locked'], 429);
   $pdo->prepare('INSERT INTO login_attempts(ip,at) VALUES(?,?)')->execute(['q:' . $ip, time()]);
   $b = body(); $q = q_by_token((string)($b['t'] ?? ''));
-  if (!$q || in_array($q['status'], ['draft', 'imported'], true)) out(['error' => 'not_found'], 404);
+  if (!$q || in_array($q['status'], ['draft', 'imported'], true) || ($q['q_state'] ?? '') === 'cancelled') out(['error' => 'not_found'], 404);
   if ($q['status'] === 'signed') out(['error' => 'signed'], 409);
   if ($q['valid_until'] && $q['valid_until'] < date('Y-m-d')) out(['error' => 'expired'], 410);
   $name = trim(mb_substr((string)($b['name'] ?? ''), 0, 80)); $sig = (string)($b['signature'] ?? '');
@@ -402,7 +406,7 @@ function log_me(string $kind, string $title, string $target = '', string $detail
 // Turns one saved row into a readable log line: what was added, changed (old → new) or deleted.
 function audit_change(string $t, ?array $old, ?array $new, string $id): void {
   static $L = ['contacts' => ['biz' => 'שם העסק', 'name' => 'איש קשר', 'phone' => 'טלפון', 'email' => 'מייל', 'city' => 'עיר', 'industry' => 'תחום', 'source' => 'מקור', 'type' => 'סוג', 'website' => 'אתר', 'notes' => 'מה ביקש', 'ref_cid' => 'ממליץ', 'ref_name' => 'ממליץ', 'ref_reward' => 'תגמול', 'ref_status' => 'סטטוס תגמול'],
-    'deals' => ['value' => 'שווי', 'stage' => 'שלב', 'service' => 'שירות', 'one_time' => 'חד־פעמי', 'monthly' => 'ריטיינר', 'next_step' => 'הצעד הבא', 'next_date' => 'תאריך הצעד הבא', 'status_note' => 'המצב', 'link' => 'קישור להצעה', 'details' => 'פירוט ההצעה', 'loss_reason' => 'סיבת אי־סגירה', 'amount' => 'סכום'],
+    'deals' => ['value' => 'שווי', 'stage' => 'שלב', 'service' => 'שירות', 'one_time' => 'חד־פעמי', 'monthly' => 'ריטיינר', 'next_step' => 'הצעד הבא', 'next_date' => 'תאריך הצעד הבא', 'status_note' => 'המצב', 'link' => 'קישור להצעה', 'details' => 'פירוט ההצעה', 'loss_reason' => 'סיבת אי־סגירה', 'loss_note' => 'פירוט הסיבה', 'sent_date' => 'תאריך שליחת ההצעה', 'created_at' => 'תאריך הגעת הליד', 'amount' => 'סכום'],
     'tasks' => ['title' => 'משימה', 'note' => 'פרטים', 'due_date' => 'תאריך', 'due_time' => 'שעה', 'done' => 'בוצעה', 'contact_id' => 'איש קשר']];
   static $ST = ['ליד חדש', 'נוצר קשר', 'פגישה או אבחון', 'הצעה נשלחה', 'נסגר', 'לא רלוונטי'];
   $pdo = db();
@@ -608,7 +612,9 @@ if ($action === 'q_list') {
   }
   $cat = $pdo->prepare('SELECT id,type,name,descr,price,kind,items,sort FROM catalog WHERE workspace_id=? ORDER BY type, sort, name'); $cat->execute([$ws]);
   $catalog = array_map(function ($r) { $r['items'] = json_decode($r['items'], true) ?: []; $r['price'] = (int)$r['price']; return $r; }, $cat->fetchAll());
-  out(['quotes' => array_map('q_row', $q->fetchAll()), 'contacts' => $c->fetchAll(), 'base' => base_url() . '/q/', 'catalog' => $catalog]);
+  $dl = $pdo->prepare('SELECT id, stage, loss_reason, loss_note, sent_date FROM deals WHERE workspace_id=?'); $dl->execute([$ws]); $dm = array_column($dl->fetchAll(), null, 'id');
+  $withDeal = function ($r) use ($dm) { $d = $dm[$r['deal_id'] ?? ''] ?? null; return q_row($r) + ['dstage' => $d ? (int)$d['stage'] : null, 'dloss' => $d['loss_reason'] ?? '', 'dnote' => $d['loss_note'] ?? '', 'dsent' => $d['sent_date'] ?? '']; };
+  out(['quotes' => array_map($withDeal, $q->fetchAll()), 'contacts' => $c->fetchAll(), 'base' => base_url() . '/q/', 'catalog' => $catalog]);
 }
 if ($action === 'q_save') {
   csrf();
@@ -634,7 +640,7 @@ if ($action === 'q_save') {
   }
   $f['deal_id'] = $deal;
   $wasSent = $ex && in_array($ex['status'], ['sent', 'viewed'], true);
-  if ($status === 'sent') { $f['status'] = $wasSent ? $ex['status'] : 'sent'; if (!$wasSent) $f['sent_at'] = now(); }
+  if ($status === 'sent') { $f['status'] = $wasSent ? $ex['status'] : 'sent'; if (!$wasSent) $f['sent_at'] = now(); $f['q_state'] = ''; $f['q_reason'] = ''; }
   elseif (!$wasSent) $f['status'] = 'draft';
   if ($ex) {
     $pdo->prepare('UPDATE quotes SET ' . implode(',', array_map(fn($k) => "$k=?", array_keys($f))) . ' WHERE id=?')->execute([...array_values($f), $id]);
@@ -657,9 +663,41 @@ if ($action === 'q_save') {
     $pdo->prepare('INSERT INTO tasks(id,workspace_id,contact_id,title,note,due_date,created_at,owner_id) VALUES(?,?,?,?,?,?,?,?)')
       ->execute([uuid(), $ws, $cid, 'פולואפ על הצעה #' . $row['number'], 'לבדוק במערכת אם פתח את ההצעה, ולהרים טלפון.', $fu, now(), $me['uid']]);
     $pdo->prepare("UPDATE deals SET next_step=?, next_date=? WHERE id=? AND workspace_id=? AND stage<4")->execute(['פולואפ על הצעה #' . $row['number'], $fu, $deal, $ws]);
+    $pdo->prepare("UPDATE deals SET sent_date=?, fu='' WHERE id=? AND workspace_id=?")->execute([date('Y-m-d'), $deal, $ws]);
   }
   $pdo->commit();
   out(['ok' => true, 'quote' => q_row($row)]);
+}
+// One status for the quote and its deal. Changing it here moves the deal on the board, with the same reason.
+if ($action === 'q_state') {
+  csrf(); if (!$owner) out(['error' => 'owner'], 403);
+  $b = body(); $pdo = db(); $to = (string)($b['to'] ?? ''); if (!in_array($to, ['open', 'won', 'lost', 'cancelled'], true)) out(['error' => 'bad'], 400);
+  $g = $pdo->prepare('SELECT * FROM quotes WHERE id=? AND workspace_id=?'); $g->execute([(string)($b['id'] ?? ''), $ws]); $q = $g->fetch();
+  if (!$q) out(['error' => 'not_found'], 404); if ($q['status'] === 'signed') out(['error' => 'signed'], 409);
+  $reason = trim(mb_substr((string)($b['reason'] ?? ''), 0, 60)); $note = trim(mb_substr((string)($b['note'] ?? ''), 0, 600));
+  $sent = (string)($b['sent'] ?? ''); if ($sent !== '' && (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $sent) || $sent > date('Y-m-d'))) out(['error' => 'date'], 400);
+  $ST = ['ליד חדש', 'נוצר קשר', 'פגישה או אבחון', 'הצעה נשלחה', 'נסגר', 'לא רלוונטי'];
+  $ev = fn(string $t) => $pdo->prepare('INSERT INTO events(id,workspace_id,contact_id,kind,text,data,created_by,created_at) VALUES(?,?,?,?,?,?,?,?)')->execute([uuid(), $ws, $q['contact_id'], 'note', $t, json_encode(['quote' => $q['id']]), $me['uid'], now()]);
+  $pdo->beginTransaction();
+  $pdo->prepare('UPDATE quotes SET q_state=?, q_reason=?, updated_at=? WHERE id=?')->execute([$to === 'cancelled' ? 'cancelled' : '', $to === 'cancelled' ? $note : '', now(), $q['id']]);
+  $d = $pdo->prepare('SELECT * FROM deals WHERE id=? AND workspace_id=?'); $d->execute([$q['deal_id'], $ws]); $d = $d->fetch();
+  if ($d) {
+    if ($sent !== (string)$d['sent_date']) $pdo->prepare('UPDATE deals SET sent_date=? WHERE id=?')->execute([$sent, $d['id']]);
+    if ($to === 'cancelled') $ev('הצעה #' . $q['number'] . ' בוטלה' . ($note !== '' ? ' · סיבה: ' . $note : ''));
+    else {
+      $new = ['open' => 3, 'won' => 4, 'lost' => 5][$to]; $old = (int)$d['stage']; if ($to === 'open' && $old < 3 && $sent === '') $new = $old;
+      $pdo->prepare('UPDATE deals SET stage=?, loss_reason=?, loss_note=? WHERE id=?')->execute([$new, $to === 'lost' ? $reason : '', $to === 'lost' ? $note : '', $d['id']]);
+      if ($new !== $old) {
+        $why = implode(': ', array_filter([$reason, $note])); $ev('עבר משלב "' . $ST[$old] . '" לשלב "' . $ST[$new] . '"' . ($to === 'lost' && $why !== '' ? ' · סיבה: ' . $why : ''));
+        $w = $pdo->prepare('SELECT COUNT(*) FROM deals WHERE contact_id=? AND stage=4'); $w->execute([$d['contact_id']]);
+        if ($new === 4) $pdo->prepare("UPDATE contacts SET type='לקוח פעיל' WHERE id=?")->execute([$d['contact_id']]);
+        elseif ($old === 4 && !(int)$w->fetchColumn()) $pdo->prepare('UPDATE contacts SET type=? WHERE id=?')->execute([$new === 5 ? 'לקוח לשעבר' : 'ליד', $d['contact_id']]);
+      }
+    }
+  }
+  $pdo->commit();
+  log_me('quote', 'עדכן סטטוס להצעה #' . $q['number'], ['open' => 'ממתינה לתשובה', 'won' => 'התקבלה', 'lost' => 'לא התקבלה', 'cancelled' => 'בוטלה'][$to], implode(': ', array_filter([$reason, $note])));
+  out(['ok' => true]);
 }
 if ($action === 'mail_test') {
   csrf(); if (!$owner) out(['error' => 'owner'], 403);
@@ -760,7 +798,7 @@ if ($action === 'push_next') {
 if ($action === 'auto_save') {
   csrf(); if (!$owner) out(['error' => 'owner'], 403);
   $b = body(); $t = fn($k) => trim(mb_substr((string)($b[$k] ?? ''), 0, 1500)); if ($t('t1') === '' || $t('t2') === '') out(['error' => 'empty'], 400);
-  $a = ['on' => empty($b['on']) ? 0 : 1, 'd1' => max(1, min(60, (int)($b['d1'] ?? 3))), 'd2' => max(1, min(60, (int)($b['d2'] ?? 7))), 't1' => $t('t1'), 't2' => $t('t2')];
+  $a = ['on' => empty($b['on']) ? 0 : 1, 'd1' => max(1, min(60, (int)($b['d1'] ?? 3))), 'd2' => max(1, min(60, (int)($b['d2'] ?? 7))), 't1' => $t('t1'), 't2' => $t('t2')]; if ($t('t3') !== '') $a['t3'] = $t('t3');
   db()->prepare('UPDATE workspaces SET auto=? WHERE id=?')->execute([json_encode($a, JSON_UNESCAPED_UNICODE), $ws]); log_me('edit', 'עדכן את הגדרות התזכורות'); out(['ok' => true]);
 }
 if ($action === 'load') {
@@ -784,6 +822,8 @@ if ($action === 'sync') {
         $vals = [];
         foreach ($cols as $c) if (array_key_exists($c, $row)) $vals[$c] = $row[$c]; // a field an older screen does not send is left as it is
         if ($t === 'contacts') { if (array_key_exists('biz', $vals)) $vals['biz'] = trim((string)$vals['biz']) ?: 'ללא שם'; if (array_key_exists('phone', $vals)) $vals['phone_digits'] = preg_replace('/\D/', '', (string)$vals['phone']); }
+        // Real dates can be corrected: when a lead arrived, and when something in the timeline happened.
+        if (($t === 'deals' || $t === 'events') && preg_match('/^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/', (string)($row['created_at'] ?? '')) && ($ct = strtotime($row['created_at'])) && $ct < time() + 86400) $vals['created_at'] = gmdate('Y-m-d\TH:i:s\Z', $ct);
         if ($t === 'tasks' && array_key_exists('done', $vals)) $vals['done'] = $vals['done'] ? 1 : 0;
         $ex = $pdo->prepare("SELECT * FROM $t WHERE id=?"); $ex->execute([$row['id']]); $old = $ex->fetch(); $wsOf = $old ? $old['workspace_id'] : false;
         if ($wsOf !== false && $wsOf !== $ws) continue; // never touch another workspace
@@ -793,6 +833,11 @@ if ($action === 'sync') {
           if ($t === 'events') $all['created_by'] = $me['uid']; else $all['owner_id'] = $me['uid'];
           $k = array_keys($all);
           $pdo->prepare("INSERT INTO $t(" . implode(',', $k) . ') VALUES(' . implode(',', array_fill(0, count($k), '?')) . ')')->execute(array_values($all));
+        } elseif ($t === 'events') {
+          if (($owner || $old['created_by'] === $me['uid']) && isset($vals['text']) && trim((string)$vals['text']) !== '') {
+            $at = $vals['created_at'] ?? $old['created_at'];
+            if ((string)$vals['text'] !== (string)$old['text'] || $at !== $old['created_at']) { $pdo->prepare('UPDATE events SET text=?, created_at=? WHERE id=? AND workspace_id=?')->execute([$vals['text'], $at, $row['id'], $ws]); log_me('edit', 'ערך רישום בציר הזמן', '', mb_substr((string)$old['text'], 0, 150) . ' ← ' . mb_substr((string)$vals['text'], 0, 150)); }
+          }
         } elseif ($t !== 'events') {
           if (!$vals) continue;
           $set = implode(',', array_map(fn($c) => "$c=?", array_keys($vals)));
