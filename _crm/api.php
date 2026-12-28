@@ -196,6 +196,13 @@ function morning(string $ws): void {
   }
   if ($p) notice($ws, 'בוקר טוב, זה מה שמחכה לך', implode("\n", $p), './#tasks', $tag);
 }
+// A daily copy of the whole database, kept for 14 days, next to the live one and outside the web root.
+function backup_db(): bool {
+  $dir = DB_DIR . '/backups'; if (!is_dir($dir)) mkdir($dir, 0700, true); $f = $dir . '/crm-' . date('Y-m-d') . '.sqlite'; if (is_file($f)) return true;
+  $t = $f . '.tmp'; @unlink($t); db()->exec('VACUUM INTO ' . db()->quote($t));
+  $c = new PDO('sqlite:' . $t); $ok = $c->query('PRAGMA integrity_check')->fetchColumn() === 'ok'; $c = null; if (!$ok) { @unlink($t); error_log('mulacrm backup: integrity'); return false; }
+  @chmod($t, 0600); rename($t, $f); $all = glob($dir . '/crm-*.sqlite') ?: []; sort($all); foreach (array_slice($all, 0, -14) as $o) @unlink($o); return true;
+}
 if (defined('MULA_CRON')) return;
 
 $action = $_GET['a'] ?? '';
@@ -210,6 +217,12 @@ if ($action === 'intake') {
   // would be public anyway, so they are accepted by origin and land in the main workspace.
   if (($_GET['key'] ?? '') === '' && in_array($origin, ALLOWED_ORIGINS, true)) {
     $wsid = db()->query('SELECT id FROM workspaces ORDER BY created_at LIMIT 1')->fetchColumn();
+    // The public form is open to anyone, so one address may not flood the board (and the phone) with leads.
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+      db()->prepare('DELETE FROM login_attempts WHERE at < ?')->execute([time() - 900]);
+      $n = db()->prepare('SELECT COUNT(*) FROM login_attempts WHERE ip=?'); $n->execute(['i:' . ip()]); if ((int)$n->fetchColumn() >= 8) out(['error' => 'too_many'], 429);
+      db()->prepare('INSERT INTO login_attempts(ip,at) VALUES(?,?)')->execute(['i:' . ip(), time()]);
+    }
   } else {
     $ws = db()->prepare('SELECT id FROM workspaces WHERE intake_key=?');
     $ws->execute([$_GET['key'] ?? '']);
@@ -834,7 +847,8 @@ if ($action === 'sync') {
           $k = array_keys($all);
           $pdo->prepare("INSERT INTO $t(" . implode(',', $k) . ') VALUES(' . implode(',', array_fill(0, count($k), '?')) . ')')->execute(array_values($all));
         } elseif ($t === 'events') {
-          if (($owner || $old['created_by'] === $me['uid']) && isset($vals['text']) && trim((string)$vals['text']) !== '') {
+          if (($owner || $old['created_by'] === $me['uid']) && trim((string)($vals['text'] ?? $old['text'])) !== '') {
+            $vals['text'] = $vals['text'] ?? $old['text'];
             $at = $vals['created_at'] ?? $old['created_at'];
             if ((string)$vals['text'] !== (string)$old['text'] || $at !== $old['created_at']) { $pdo->prepare('UPDATE events SET text=?, created_at=? WHERE id=? AND workspace_id=?')->execute([$vals['text'], $at, $row['id'], $ws]); log_me('edit', 'ערך רישום בציר הזמן', '', mb_substr((string)$old['text'], 0, 150) . ' ← ' . mb_substr((string)$vals['text'], 0, 150)); }
           }

@@ -15,7 +15,7 @@
 <meta name="claude:search" content="גרסת הדגמה לחיצה של מערכת ניהול לקוחות בעברית, בסגנון מערכות כמו הַיילבל. כוללת מסך יומי עם מדדים, לוח מכירות עם גרירה בין שלבים, רשימת לידים לפי מקור, כרטיס לקוח עם ציר זמן ומשימות. עיצוב בהיר עם כותרת בגרדיאנט סגול לאדום וסרגל צד מימין, על נתוני דוגמה.">
 <style>
 
-:root{--g:linear-gradient(90deg,#7A2BD4,#C72C7C,#F2522A);--p:#7A2BD4;--m:#C72C7C;--o:#F2522A;--bg:#F4F2F7;--ink:#16121F;--mut:#8F8AA0;--line:#EEEAF4;--soft:#F8F6FB}
+:root{--g:linear-gradient(90deg,#7A2BD4,#C72C7C,#F2522A);--p:#7A2BD4;--m:#C72C7C;--o:#F2522A;--bg:#F4F2F7;--ink:#16121F;--mut:#6B6580;--line:#EEEAF4;--soft:#F8F6FB}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -27,12 +27,12 @@ button{cursor:pointer;border:0;background:none}
 .side{width:248px;flex:none;background:#fff;box-shadow:-1px 0 0 #ECE8F3;padding:24px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin}
 .lg{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:2px 10px 22px;text-decoration:none;color:inherit}
 .lg img{width:132px;height:auto;display:block}
-.lg span{font-size:11.5px;font-weight:600;letter-spacing:.3px;color:#A49FB3;padding-right:2px}
+.lg span{font-size:11.5px;font-weight:600;letter-spacing:.3px;color:#6B6580;padding-right:2px}
 a.nv{text-decoration:none}
 .me{border:1px solid var(--line);text-align:right;width:100%;transition:background .15s,border-color .15s}
 .me:hover{background:#F1ECF8;border-color:#E4DAF2}
 .me>div{flex:1;min-width:0}
-.me>svg{width:18px;height:18px;stroke:#9A94AB;fill:none;stroke-width:1.8;flex:none}
+.me>svg{width:18px;height:18px;stroke:#6B6580;fill:none;stroke-width:1.8;flex:none}
 .setl{display:grid;gap:6px;margin-top:6px}
 .setl a,.setl button{display:flex;text-decoration:none;color:inherit;;gap:12px;align-items:center;text-align:right;padding:12px;border-radius:14px;border:1px solid var(--line);background:#fff;transition:background .15s,border-color .15s}
 .setl a:hover,.setl button:hover{background:var(--soft);border-color:#E4DAF2}
@@ -116,14 +116,14 @@ a.ct:hover,button.ct:hover{transform:translateY(-1px);box-shadow:0 10px 22px -14
 .mtop button{width:38px;height:38px;border-radius:12px;background:#ffffff26;display:flex;align-items:center;justify-content:center}
 .mtop svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8}}
 .ci.on:before{content:'';position:absolute;right:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--g)}
-.grp{font-size:11.5px;color:#A49FB3;font-weight:600;margin:16px 12px 6px}
+.grp{font-size:11.5px;color:#6B6580;font-weight:600;margin:16px 12px 6px}
 .nv{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;font-size:14.5px;color:#4E4862;width:100%;text-align:right;transition:.15s}
 .nv:hover{background:var(--soft)}
-.nv svg{width:19px;height:19px;flex:none;stroke:#9A94AB;fill:none;stroke-width:1.8}
+.nv svg{width:19px;height:19px;flex:none;stroke:#6B6580;fill:none;stroke-width:1.8}
 .nv.on{background:linear-gradient(90deg,#7A2BD41a,#C72C7C14);color:var(--ink);font-weight:600}
 .nv.on svg{stroke:var(--m)}
 .nv em{margin-right:auto;font-style:normal;font-size:11.5px;background:var(--g);color:#fff;border-radius:20px;padding:1px 8px;font-weight:600}
-.nv.soon{color:#B3AEC1;cursor:default} .nv.soon:hover{background:none} .nv.soon em{background:#F1EEF6;color:#9A94AB}
+.nv.soon{color:#767089;cursor:default} .nv.soon:hover{background:none} .nv.soon em{background:#F1EEF6;color:#6B6580}
 .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--soft);font-size:14px;font-weight:600}
 .me span{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 .me small{display:block;font-weight:400;color:var(--mut);font-size:12px}
@@ -148,7 +148,7 @@ main{flex:1;min-width:0;padding-bottom:40px}
 .k{background:#fffffff4;border-radius:20px;padding:20px 22px;box-shadow:0 20px 40px -18px #4a1a8a55,0 2px 6px #0000000d;animation:up .5s both}
 .k:nth-child(2){animation-delay:.05s}.k:nth-child(3){animation-delay:.1s}.k:nth-child(4){animation-delay:.15s}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.k .l{color:#76708A;font-size:13.5px}
+.k .l{color:#655F7A;font-size:13.5px}
 .k .v{font-size:36px;font-weight:800;margin:4px 0 0;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;font-variant-numeric:tabular-nums}
 .k .s{color:var(--mut);font-size:13px;display:block}
 .grid{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
@@ -170,10 +170,10 @@ main{flex:1;min-width:0;padding-bottom:40px}
 .card small{display:block;color:var(--mut);font-size:12px;font-weight:400;margin-top:3px}
 .card .val{display:block;font-size:12px;color:#5D5770;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
 .card.new{background:linear-gradient(#fff,#fff) padding-box,var(--g) border-box}
-.card.late small{color:var(--o)}
+.card.late small{color:#B93A10}
 .task{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:14px;background:var(--soft);margin-bottom:9px}
 .task .t{background:#fff;border-radius:10px;padding:5px 9px;font-weight:700;font-size:12.5px;color:var(--p);box-shadow:0 2px 6px #0000000f;flex:none;font-variant-numeric:tabular-nums}
-.task .t.late{color:var(--o)}
+.task .t.late{color:#B5361A}
 .task b{font-size:14.5px;font-weight:600;display:block}
 .task small{color:var(--mut);font-size:12.5px}
 .chk{width:22px;height:22px;border-radius:7px;border:2px solid #CFC8DD;flex:none;display:flex;align-items:center;justify-content:center;transition:.15s;background:#fff}
@@ -247,7 +247,7 @@ tr:last-child td{border:0}
  body{display:block}
  .side{display:none}
  .bnav{display:flex;position:fixed;bottom:0;right:0;left:0;background:#fff;box-shadow:0 -1px 0 #ECE8F3,0 -10px 30px -10px #4a1a8a33;z-index:40;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
- .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#8F8AA0;padding:6px 0;position:relative}
+ .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#6B6580;padding:6px 0;position:relative}
  .bnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
  .bnav button.on{color:var(--m);font-weight:600}
  .bnav em{position:absolute;top:2px;left:calc(50% - 22px);font-style:normal;font-size:10px;background:var(--g);color:#fff;border-radius:10px;padding:0 5px}
@@ -309,14 +309,14 @@ tr:last-child td{border:0}
 .chd-t p{color:var(--mut);font-size:14px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chip2{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
-.chip2.ok{background:#E7F6EC;color:#16803C}.chip2.money{background:#7A2BD412;color:#5B1FA8}
-.chip2.st.s0{background:#FDECE6;color:#B5361A}.chip2.st.s1{background:#FCF2E2;color:#92590F}.chip2.st.s2{background:#FBE8F2;color:#A3245F}.chip2.st.s3{background:#F1E8FC;color:#5B1FA8}.chip2.st.s4{background:#E7F6EC;color:#16803C}.chip2.st.s5{background:#F0EEF4;color:#6B6678}
+.chip2.ok{background:#E7F6EC;color:#12692F}.chip2.money{background:#7A2BD412;color:#5B1FA8}
+.chip2.st.s0{background:#FDECE6;color:#B5361A}.chip2.st.s1{background:#FCF2E2;color:#92590F}.chip2.st.s2{background:#FBE8F2;color:#A3245F}.chip2.st.s3{background:#F1E8FC;color:#5B1FA8}.chip2.st.s4{background:#E7F6EC;color:#12692F}.chip2.st.s5{background:#F0EEF4;color:#6B6678}
 .chd-act{display:flex;gap:8px;flex-wrap:wrap}
 .act{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 15px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s}
 .act svg{width:17px;height:17px}
 .act:hover{border-color:#7A2BD455;background:#FBF9FE}
 .act.call{background:var(--g);color:#fff;border:0;padding:0 18px}.act.call svg{stroke:#fff}
-.act.wa{background:#1E9E55;color:#fff;border:0}.act.wa svg{stroke:#fff}.act.wa:hover{background:#198A49}
+.act.wa{background:#17803F;color:#fff;border:0}.act.wa svg{stroke:#fff}.act.wa:hover{background:#198A49}
 .act.miss{border-style:dashed;color:#C2410C}
 .cvg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 .cvm,.cva{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -345,8 +345,8 @@ tr:last-child td{border:0}
 .nrow{display:flex;gap:10px;align-items:center}
 .nrow input{border:0;background:none;font:inherit;font-size:15.5px;font-weight:600;outline:0;flex:1;min-width:0;color:var(--ink)}
 .nrow input[type=date]{flex:none;width:auto;font-size:14px;font-weight:500;color:var(--mut)}
-.rtb{display:flex;align-items:center;gap:8px;background:#E7F6EC;color:#16803C;font-weight:600;border-radius:12px;padding:12px 14px;margin-bottom:10px}
-.rtb svg{width:18px;height:18px;stroke:#16803C}
+.rtb{display:flex;align-items:center;gap:8px;background:#E7F6EC;color:#12692F;font-weight:600;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rtb svg{width:18px;height:18px;stroke:#12692F}
 .qd{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
 .qd summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-weight:700;font-size:14.5px}
 .qd summary::-webkit-details-marker{display:none}
@@ -377,7 +377,7 @@ tr:last-child td{border:0}
 .refout .nl{color:#5B1FA8;font-weight:600}
 .empty.sm{padding:14px;font-size:13.5px}
 @media(max-width:1250px){.cvg{grid-template-columns:1fr}}
-.fld input::placeholder,.nrow input::placeholder{color:#B3ADBF;font-weight:500}
+.fld input::placeholder,.nrow input::placeholder{color:#767089;font-weight:500}
 @media(max-width:860px){
  .chd{padding:16px}.chd-t h2{font-size:20px;white-space:normal}
  .chd-act{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}.act{justify-content:center}
@@ -386,18 +386,18 @@ tr:last-child td{border:0}
  .rwd{grid-template-columns:1fr}
 }
 /* online box + sessions + activity log */
-.onl{display:flex;align-items:center;gap:9px;width:100%;margin-bottom:8px;padding:9px 12px;border-radius:12px;border:1px solid #DDF3E5;background:#F3FBF6;font:inherit;font-size:13px;font-weight:600;color:#16803C;cursor:pointer;text-align:right}
+.onl{display:flex;align-items:center;gap:9px;width:100%;margin-bottom:8px;padding:9px 12px;border-radius:12px;border:1px solid #DDF3E5;background:#F3FBF6;font:inherit;font-size:13px;font-weight:600;color:#12692F;cursor:pointer;text-align:right}
 .onl i{width:8px;height:8px;border-radius:50%;background:#1E9E55;box-shadow:0 0 0 0 #1E9E5566;animation:pulse 2s infinite;flex:none}
-.onl span{flex:1}.onl small{color:#16803C99;font-weight:500}
+.onl span{flex:1}.onl small{color:#12692F;font-weight:500}
 .onl:hover{background:#EAF7EF}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #1E9E5566}70%{box-shadow:0 0 0 7px #1E9E5500}100%{box-shadow:0 0 0 0 #1E9E5500}}
 @media (prefers-reduced-motion:reduce){.onl i{animation:none}}
 .sesl{display:flex;flex-direction:column;gap:8px;margin:6px 0 14px;max-height:52vh;overflow:auto}
 .ses{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px}
 .ses.cur{border-color:#1E9E5544;background:#F6FCF8}
-.ses>div{flex:1;min-width:0}.ses b{display:block;font-size:14.5px}.ses b em{font-style:normal;font-size:11.5px;background:#E7F6EC;color:#16803C;padding:2px 8px;border-radius:999px;margin-inline-start:6px}
+.ses>div{flex:1;min-width:0}.ses b{display:block;font-size:14.5px}.ses b em{font-style:normal;font-size:11.5px;background:#E7F6EC;color:#12692F;padding:2px 8px;border-radius:999px;margin-inline-start:6px}
 .ses small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
-.ses .live{color:#16803C;font-weight:600}
+.ses .live{color:#12692F;font-weight:600}
 .sic{width:38px;height:38px;border-radius:11px;background:var(--soft);display:grid;place-items:center;flex:none}.sic svg{width:19px;height:19px;stroke:var(--ink);fill:none}
 .btn2.kill{color:#C62828;border-color:#F3C9C9}.btn2.kill:hover{background:#FDF1F1}
 .mact .btn2 svg{width:15px;height:15px;vertical-align:-2px;margin-inline-end:4px}
@@ -409,7 +409,7 @@ tr:last-child td{border:0}
 .lrow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .lk{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--soft)}
 .lk svg{width:16px;height:16px;fill:none;stroke:currentColor}
-.lk.in{background:#E7F6EC;color:#16803C}.lk.bad{background:#FDECEC;color:#C62828}.lk.add{background:#F1E8FC;color:#5B1FA8}.lk.ed{background:#EEF2FB;color:#2F57B5}.lk.st{background:#FBE8F2;color:#A3245F}.lk.del{background:#FDECEC;color:#C62828}.lk.q{background:#FCF2E2;color:#92590F}.lk.sec{background:#F0EEF4;color:#4A4458}
+.lk.in{background:#E7F6EC;color:#12692F}.lk.bad{background:#FDECEC;color:#C62828}.lk.add{background:#F1E8FC;color:#5B1FA8}.lk.ed{background:#EEF2FB;color:#2F57B5}.lk.st{background:#FBE8F2;color:#A3245F}.lk.del{background:#FDECEC;color:#C62828}.lk.q{background:#FCF2E2;color:#92590F}.lk.sec{background:#F0EEF4;color:#4A4458}
 .lmain{flex:1;min-width:0}.lt{font-size:14.5px;line-height:1.5}.ltg{font-weight:600}
 .ld{font-size:13px;color:var(--ink);background:var(--soft);border-radius:10px;padding:8px 10px;margin:6px 0 4px;line-height:1.7;overflow-wrap:anywhere}
 .lmain small{color:var(--mut);font-size:12px}
@@ -544,7 +544,7 @@ tr.row:hover td{background:#FBF9FE}
 @media(max-width:860px){.fab{left:14px;bottom:calc(76px + env(safe-area-inset-bottom));height:44px;padding:0 14px 0 12px;font-size:13px}
  .fbox{left:8px;right:8px;width:auto;bottom:calc(70px + env(safe-area-inset-bottom));max-height:calc(100vh - 150px)}}
 @media(prefers-reduced-motion:reduce){.fbox{animation:none}.fab{transition:none}}
-.mcl{position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#8A8A92;font-size:16px;cursor:pointer}.mcl:hover{background:#F4F2F8;color:var(--ink)}.mcl:focus-visible{outline:2px solid #7B2FBE66}
+.mcl{position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#6B6B74;font-size:16px;cursor:pointer}.mcl:hover{background:#F4F2F8;color:var(--ink)}.mcl:focus-visible{outline:2px solid #7B2FBE66}
 .mbox h3{padding-left:40px}
 .lossw{display:flex;gap:8px;margin:-4px 0 18px}.lossw input{flex:1}
 /* ================= mobile app layer (up to 860px). Desktop never loads these screens. ================= */
@@ -802,6 +802,8 @@ tr.row:hover td{background:#FBF9FE}
 .lrg i,.lrf i{height:10px;border-radius:6px;background:#EFEBF5;overflow:hidden;display:block}.lrg u,.lrf u{display:block;height:100%;border-radius:6px;background:var(--g)}.lrg summary b,.lrf b{text-align:left;font-size:16px}
 .lrm{font-size:14px;color:#4E4862;padding-bottom:4px}.fu-row .ed{min-height:44px;padding:0 8px;color:#6421BC;font-weight:700;font-size:14px;flex:none}
 @media(max-width:860px){.lrn{grid-template-columns:minmax(0,1fr);gap:12px}.lrn>div{gap:12px}}
+.qdl{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#6421BC;text-decoration:none;font-size:14.5px}
+.offb{display:none;position:fixed;top:0;right:0;left:0;z-index:70;background:#8A2F0B;color:#fff;font-size:14px;font-weight:600;line-height:1.4;text-align:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
 </style>
 </head>
 <body>
@@ -889,24 +891,40 @@ const fromDb={
  events:r=>{let m='';try{m=(JSON.parse(r.data||'{}')||{}).message||''}catch(e){}return{id:r.id,cid:r.contact_id,text:r.text,ts:Date.parse(r.created_at),msg:m}}};
 async function api(a,body){const r=await fetch(API+'?a='+a,{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json','X-Mula':'1'}:{},body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}if(r.status===401&&a!=='login'){loginView('צריך להתחבר מחדש');throw 0}if(!r.ok)throw j;return j}
 function takeSnap(){snap={};for(const k of T)snap[k]=new Map(S[k].map(x=>[x.id,JSON.stringify(toDb[k](x))]))}
+// ---------- saving: only what changed is sent, nothing is lost without a connection ----------
+let OFF=false,offT=null;const PK='mula-pend';
+const pend=p=>{try{p?localStorage.setItem(PK,JSON.stringify(p)):localStorage.removeItem(PK)}catch(e){}};
+function offBar(on){OFF=on;let b=document.getElementById('offb');if(!b){b=document.createElement('div');b.id='offb';b.className='offb';b.setAttribute('role','status');document.body.appendChild(b)}b.textContent='אין חיבור לשרת. השינויים שמורים במכשיר, ויישלחו לבד כשהחיבור יחזור';b.style.display=on?'block':'none';clearInterval(offT);if(on)offT=setInterval(()=>{syncQ=syncQ.then(sync)},8000)}
 async function sync(){
- const p={};let any=false;
- for(const k of T){const now=new Map(S[k].map(x=>[x.id,toDb[k](x)])),old=snap[k]||new Map();
-  const up=[...now].filter(([id,r])=>old.get(id)!==JSON.stringify(r)).map(([,r])=>r),del=[...old.keys()].filter(id=>!now.has(id));
-  if(up.length||del.length){p[k]={up,del};any=true}}
- if(!any)return;
- try{await api('sync',p);takeSnap()}catch(e){if(e!==0)toast('שגיאה בשמירה, נסו לרענן את הדף')}
+ const p={},next={};let any=false;
+ for(const k of T){const now=new Map(S[k].map(x=>[x.id,toDb[k](x)])),old=snap[k]||new Map();next[k]=new Map([...now].map(([id,r])=>[id,JSON.stringify(r)]));const up=[];
+  for(const[id,r]of now){const was=old.get(id);if(was===next[k].get(id))continue;if(!was){up.push(r);continue}const o=JSON.parse(was),c={id};for(const f in r)if(JSON.stringify(r[f])!==JSON.stringify(o[f]))c[f]=r[f];up.push(c)}
+  const del=[...old.keys()].filter(id=>!now.has(id));if(up.length||del.length){p[k]={up,del};any=true}}
+ if(!any){if(OFF)offBar(false);return}
+ pend(p);
+ try{await api('sync',p);snap=next;pend(null);if(OFF){offBar(false);toast('החיבור חזר, הכול נשמר')}}
+ catch(e){if(e===0)return;if(e instanceof TypeError||!e||!e.error)offBar(true);else toast('השרת לא קיבל את השינוי. נסו שוב')}
 }
+// Changes that never reached the server (closed app, no reception) go out before anything is loaded.
+async function sendPend(){let p=null;try{p=JSON.parse(localStorage.getItem(PK)||'null')}catch(e){}if(!p)return;try{await api('sync',p);pend(null);setTimeout(()=>toast('שינויים שלא נשמרו קודם נשלחו עכשיו'),900)}catch(e){if(e&&e.error)pend(null);else if(e!==0)PWAIT=p}}
+let PWAIT=null;
+// The change could not be sent yet: show it anyway, on top of what the server knows.
+function applyPend(){if(!PWAIT)return;const p=PWAIT;PWAIT=null;for(const k of T)if(p[k]){for(const r of p[k].up||[]){const i=S[k].findIndex(x=>x.id===r.id);const base=i>=0?toDb[k](S[k][i]):{};const x=fromDb[k]({...base,...r});if(i>=0)S[k][i]={...S[k][i],...x};else S[k].push(x)}S[k]=S[k].filter(x=>!(p[k].del||[]).includes(x.id))}offBar(true)}
+const dayTurn=()=>iso(new Date())!==iso(TODAY);
+async function wake(){if(!LIVE||!S||!S.contacts||document.visibilityState==='hidden'||document.querySelector('#modal.on'))return;const a=document.activeElement;if(a&&a.matches('#main input,#main textarea,#main select,#fbin'))return;if(wake.b)return;wake.b=1;try{if(OFF)syncQ=syncQ.then(sync);await syncQ;if(OFF)return;if(dayTurn())return location.reload();await loadLive();render()}catch(e){}finally{wake.b=0}}
+addEventListener('online',()=>{if(OFF)syncQ=syncQ.then(sync)});
+document.addEventListener('visibilitychange',wake);
+addEventListener('beforeunload',e=>{if(OFF){e.preventDefault();e.returnValue=''}});
 let syncQ=Promise.resolve();
 const save=()=>{if(LIVE){syncQ=syncQ.then(sync)}else{try{localStorage.setItem('mula-crm-demo',JSON.stringify(S))}catch(e){}}};
 async function loadLive(){const d=await api('load');ME=d.me||{};INTAKE=d.intake_key||'';AUTO={...AUTO0,...(d.auto||{})};S={};for(const k of T)S[k]=(d[k]||[]).map(fromDb[k]);takeSnap();return true}
 function shell(on){document.getElementById('side').style.display=on?'':'none';document.getElementById('bnav').style.display=on?'':'none'}
-function authBox(title,sub,form){shell(false);document.getElementById('main').innerHTML=`<section class="hero" style="max-width:460px;margin:60px auto 0;padding:34px 32px 40px;min-height:0"><div style="margin:0 0 18px"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="120" height="54" style="display:block;width:120px;height:auto;border-radius:12px;background:#fff;padding:6px 10px;box-sizing:content-box"></div><h1 style="margin-top:0;font-size:30px">${title}</h1><p>${sub}</p></section><div class="panel" style="max-width:428px;margin:-24px auto 0;position:relative">${form}</div>`}
+function authBox(title,sub,form){shell(false);document.getElementById('main').innerHTML=`<section class="hero" style="width:calc(100% - 24px);max-width:460px;margin:60px auto 0;padding:34px 32px 40px;min-height:0"><div style="margin:0 0 18px"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="120" height="54" style="display:block;width:120px;height:auto;border-radius:12px;background:#fff;padding:6px 10px;box-sizing:content-box"></div><h1 style="margin-top:0;font-size:30px">${title}</h1><p>${sub}</p></section><div class="panel" style="width:calc(100% - 48px);max-width:428px;margin:-24px auto 0;position:relative">${form}</div>`}
 let GID=null;function gBtn(){const el=document.getElementById('gbtn');if(!el||!GID)return;const run=()=>{google.accounts.id.initialize({client_id:GID,callback:r=>gLogin(r.credential),ux_mode:'popup'});google.accounts.id.renderButton(el,{theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:'he',width:Math.min(320,el.clientWidth||320)})};if(window.google&&google.accounts)return run();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=run;document.head.appendChild(sc)}
 async function gLogin(credential){try{await api('google',{credential});boot()}catch(e){loginView(e&&e.error==='not_allowed'?'החשבון הזה לא מורשה להיכנס למערכת':'הכניסה עם גוגל לא הצליחה, נסו שוב')}}
 const GBOX=()=>GID?`<div id="gbtn" style="display:flex;justify-content:center;min-height:44px;margin-bottom:6px"></div>`:'';
-function loginView(msg){authBox('כניסה למערכת','ניהול הלקוחות של מולה דיגיטל',`${GBOX()}${GID?'<div style="text-align:center;color:var(--muted,#8A8A92);font-size:13px;margin:10px 0">או עם מייל וסיסמה</div>':''}<form onsubmit="event.preventDefault();doLogin()"><div class="fg" style="grid-template-columns:1fr"><label>מייל<input class="inp" id="lu" type="email" autocomplete="username" required></label><label>סיסמה<input class="inp" id="lp" type="password" autocomplete="current-password" required></label></div><button class="btn" type="submit">כניסה</button>${msg?`<p style="margin-top:12px;color:#C2410C;font-size:14px">${esc(msg)}</p>`:''}</form>`);gBtn()}
-function setupView(msg){if(GID){authBox('הקמת המערכת','נכנסים עם גוגל, או עם מייל וסיסמה',`${GBOX()}<div style="text-align:center;color:var(--mut,#8A8A92);font-size:13px;margin:10px 0">או עם מייל וסיסמה</div><form onsubmit="event.preventDefault();doSetup()"><div class="fg" style="grid-template-columns:1fr"><label>שם<input class="inp" id="sn" autocomplete="name" required></label><label>מייל<input class="inp" id="lu" type="email" autocomplete="username" required></label><label>סיסמה, לפחות 10 תווים<input class="inp" id="lp" type="password" autocomplete="new-password" minlength="10" required></label></div><button class="btn" type="submit">הקמה וכניסה</button>${msg?`<p style="margin-top:12px;color:#C2410C;font-size:14px">${esc(msg)}</p>`:''}</form>`);return gBtn()}authBox('הקמת המערכת','פעם אחת בלבד: יוצרים את משתמש המנהל',`<form onsubmit="event.preventDefault();doSetup()"><div class="fg" style="grid-template-columns:1fr"><label>שם<input class="inp" id="sn" autocomplete="name" required></label><label>מייל<input class="inp" id="lu" type="email" autocomplete="username" required></label><label>סיסמה, לפחות 10 תווים<input class="inp" id="lp" type="password" autocomplete="new-password" minlength="10" required></label></div><button class="btn" type="submit">הקמה וכניסה</button>${msg?`<p style="margin-top:12px;color:#C2410C;font-size:14px">${esc(msg)}</p>`:''}</form>`)}
+function loginView(msg){authBox('כניסה למערכת','ניהול הלקוחות של מולה דיגיטל',`${GBOX()}${GID?'<div style="text-align:center;color:var(--muted,#6B6B74);font-size:13px;margin:10px 0">או עם מייל וסיסמה</div>':''}<form onsubmit="event.preventDefault();doLogin()"><div class="fg" style="grid-template-columns:1fr"><label>מייל<input class="inp" id="lu" type="email" autocomplete="username" required></label><label>סיסמה<input class="inp" id="lp" type="password" autocomplete="current-password" required></label></div><button class="btn" type="submit">כניסה</button>${msg?`<p style="margin-top:12px;color:#C2410C;font-size:14px">${esc(msg)}</p>`:''}</form>`);gBtn()}
+function setupView(msg){if(GID){authBox('הקמת המערכת','נכנסים עם גוגל, או עם מייל וסיסמה',`${GBOX()}<div style="text-align:center;color:var(--mut,#6B6B74);font-size:13px;margin:10px 0">או עם מייל וסיסמה</div><form onsubmit="event.preventDefault();doSetup()"><div class="fg" style="grid-template-columns:1fr"><label>שם<input class="inp" id="sn" autocomplete="name" required></label><label>מייל<input class="inp" id="lu" type="email" autocomplete="username" required></label><label>סיסמה, לפחות 10 תווים<input class="inp" id="lp" type="password" autocomplete="new-password" minlength="10" required></label></div><button class="btn" type="submit">הקמה וכניסה</button>${msg?`<p style="margin-top:12px;color:#C2410C;font-size:14px">${esc(msg)}</p>`:''}</form>`);return gBtn()}authBox('הקמת המערכת','פעם אחת בלבד: יוצרים את משתמש המנהל',`<form onsubmit="event.preventDefault();doSetup()"><div class="fg" style="grid-template-columns:1fr"><label>שם<input class="inp" id="sn" autocomplete="name" required></label><label>מייל<input class="inp" id="lu" type="email" autocomplete="username" required></label><label>סיסמה, לפחות 10 תווים<input class="inp" id="lp" type="password" autocomplete="new-password" minlength="10" required></label></div><button class="btn" type="submit">הקמה וכניסה</button>${msg?`<p style="margin-top:12px;color:#C2410C;font-size:14px">${esc(msg)}</p>`:''}</form>`)}
 async function doSetup(){try{await api('setup',{name:document.getElementById('sn').value,email:document.getElementById('lu').value,password:document.getElementById('lp').value});boot()}catch(e){setupView(e&&e.error==='weak'?'צריך מייל תקין וסיסמה של לפחות 10 תווים':e&&e.error==='not_allowed'?'המייל הזה לא מורשה להקים את המערכת':'ההקמה לא הצליחה')}}
 async function doLogin(){try{await api('login',{email:document.getElementById('lu').value,password:document.getElementById('lp').value});boot()}catch(e){loginView(e&&e.error==='locked'?'יותר מדי ניסיונות. נסו שוב בעוד רבע שעה':'המייל או הסיסמה לא נכונים')}}
 async function logout(){try{await api('logout',{})}catch(e){}location.reload()}
@@ -921,9 +939,9 @@ async function boot(){
  GID=st.google||null;setTimeout(loadSess,800);setInterval(loadSess,120000);setTimeout(chatMeta,1200);setInterval(()=>{if(view!=='chat')chatMeta()},30000);if(GID&&!(window.google&&google.accounts)){const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;document.head.appendChild(sc)}
  if(st.setup)return setupView();
  if(!st.logged)return loginView();
- try{await loadLive()}catch(e){return}
+ await sendPend();try{await loadLive();applyPend()}catch(e){return}
  shell(true);fromHash();render();pushCheck();if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{const h=e.data&&e.data.go;if(h===undefined||!S)return;closeM();if(!h)go('home');else if(['board','leads','people','tasks','ceo','learn','log','chat'].includes(h))go(h);else loadLive().then(()=>{if(C(h).id)go('people',h)})});
- if(!boot.f){boot.f=1;addEventListener('focus',async()=>{if(document.querySelector('#modal.on'))return;await syncQ;try{await loadLive();render()}catch(e){}})}
+ if(!boot.f){boot.f=1;addEventListener('focus',wake)}
 }
 
 const C=id=>S.contacts.find(c=>c.id===id)||{};
@@ -955,7 +973,7 @@ function fromHash(){const h=location.hash.slice(1);if(MOB()){if(!h)view='home';i
 addEventListener('hashchange',()=>{if(!S||!S.contacts||MOB()&&Date.now()-mPops<400)return;fromHash();render()})
 function hero(title,sub,slim){if(MOB())return mHero(title,view==='log'?'':sub);if(slim)return`<section class="hero slim"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="srow"><div><h1>${title}</h1><p>${sub}</p></div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div></div></section>`;return`<section class="hero"><div class="mtop"><img src="https://muladigital.co.il/assets/logo-light.png" alt="מולה דיגיטל" width="96" height="44">${LIVE?`<button onclick="setMenu()" aria-label="הגדרות">${svg('gear')}</button>`:''}</div><div class="top"><input class="sr" placeholder="חיפוש לקוח, טלפון או עסק" value="${esc(q)}" oninput="q=this.value;if(view!=='people'){view='people';sel=null;render();const s=document.querySelector('.sr');s.focus();s.setSelectionRange(99,99)}else drawPeople()"><button class="btnw" onclick="addLead()">+ ליד חדש</button></div><h1>${title}</h1><p>${sub}</p></section>`}
 
-function cardHTML(d){const c=C(d.cid);const won=d.stage===4,lost=d.stage===5;const late=!won&&!lost&&!!d.nextDate&&d.nextDate<iso(TODAY);return`<div class="card ${isNew(d)?'new':''} ${late?'late':''}" role="button" tabindex="0" draggable="true" ondragstart="event.dataTransfer.setData('t','${d.id}')" onclick="go('people','${d.cid}')" onkeydown="if(event.key==='Enter')go('people','${d.cid}')"><span class="nm" title="${esc(c.biz)}">${esc(c.biz)}</span><small>${won?(MO(d)?'<span class="rt">ריטיינר חודשי פעיל</span>':'עסקה סגורה')+(d.service&&!/סאמיט|ריטיינר/.test(d.service)?' · '+esc(d.service):d.service&&/ניהול קמפיינים|אחסון/.test(d.service)?' · '+esc(d.service.split(' · ')[0]):''):lost?(lossTxt(d)?'לא רלוונטי: '+esc(lossTxt(d)):'לא רלוונטי'):isNew(d)?'נכנס '+ago(d.created):!d.next?'<span class="nx">אין צעד הבא</span>':(late?'באיחור: ':'')+esc(d.next)+(late||!d.nextDate?'':' · '+heDate(d.nextDate))}</small>${d.statusNote?`<span class="stchip">${esc(d.statusNote)}</span>`:''}${c.phone?`<span class="cph"><span dir="ltr">${esc(c.phone)}</span>${waChip(c.phone)}</span>`:''}<span class="val"><span class="vchip">${money(OT(d),MO(d),1)}</span>${d.link?` <a href="${esc(d.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:12px;font-weight:600;color:#7A2BD4;margin-inline-start:6px">הצעה ↖</a>`:''}</span><select class="mv" aria-label="העברה לשלב" onclick="event.stopPropagation()" onchange="const d=S.deals.find(x=>x.id==='${d.id}');+this.value===5?lossModal(d):setStage(d,+this.value)">${STAGES.map((s,i)=>`<option value="${i}" ${d.stage===i?'selected':''}>${i===d.stage?'שלב: ':'העברה ל'}${s}</option>`).join('')}</select></div>`}
+function cardHTML(d){const c=C(d.cid);const won=d.stage===4,lost=d.stage===5;const late=!won&&!lost&&!!d.nextDate&&d.nextDate<iso(TODAY);return`<div class="card ${isNew(d)?'new':''} ${late?'late':''}" role="group" tabindex="0" draggable="true" ondragstart="event.dataTransfer.setData('t','${d.id}')" onclick="go('people','${d.cid}')" onkeydown="if(event.key==='Enter')go('people','${d.cid}')"><span class="nm" title="${esc(c.biz)}">${esc(c.biz)}</span><small>${won?(MO(d)?'<span class="rt">ריטיינר חודשי פעיל</span>':'עסקה סגורה')+(d.service&&!/סאמיט|ריטיינר/.test(d.service)?' · '+esc(d.service):d.service&&/ניהול קמפיינים|אחסון/.test(d.service)?' · '+esc(d.service.split(' · ')[0]):''):lost?(lossTxt(d)?'לא רלוונטי: '+esc(lossTxt(d)):'לא רלוונטי'):isNew(d)?'נכנס '+ago(d.created):!d.next?'<span class="nx">אין צעד הבא</span>':(late?'באיחור: ':'')+esc(d.next)+(late||!d.nextDate?'':' · '+heDate(d.nextDate))}</small>${d.statusNote?`<span class="stchip">${esc(d.statusNote)}</span>`:''}${c.phone?`<span class="cph"><span dir="ltr">${esc(c.phone)}</span>${waChip(c.phone)}</span>`:''}<span class="val"><span class="vchip">${money(OT(d),MO(d),1)}</span>${d.link?` <a href="${esc(d.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:12px;font-weight:600;color:#7A2BD4;margin-inline-start:6px">הצעה ↖</a>`:''}</span><select class="mv" aria-label="העברה לשלב" onclick="event.stopPropagation()" onchange="const d=S.deals.find(x=>x.id==='${d.id}');+this.value===5?lossModal(d):setStage(d,+this.value)">${STAGES.map((s,i)=>`<option value="${i}" ${d.stage===i?'selected':''}>${i===d.stage?'שלב: ':'העברה ל'}${s}</option>`).join('')}</select></div>`}
 function boardHTML(n){return`<div class="board" style="--n:${n}">${STAGES.slice(0,n).map((s,i)=>{const ds=S.deals.filter(d=>d.stage===i);return`<div class="bc" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="drop(event,${i})"><h4><span>${s}</span><em>${ds.length}</em></h4>${n>5?`<div class="sum">${money(sOT(ds),sMO(ds),1)}</div>`:''}${ds.map(cardHTML).join('')}</div>`}).join('')}</div>`}
 function drop(e,i){e.preventDefault();const id=e.dataTransfer.getData('t');const d=S.deals.find(x=>x.id===id);if(!d||d.stage===i)return render();if(i===5){return lossModal(d)}setStage(d,i)}
 
@@ -1095,9 +1113,9 @@ function dealCard(c,d){const lost=d.stage===5,won=d.stage===4;const late=!won&&!
   ${num('oneTime',OT(d),'חד־פעמי')}${num('monthly',MO(d),'ריטיינר')}
  </div>
  ${dealDates(d)}
- ${won&&MO(d)?`<div class="rtb">${svg('check')}ריטיינר חודשי פעיל · ${(+MO(d)).toLocaleString('he-IL')} ₪ לחודש</div>`:`<div class="nxt ${late?'late':''}"><span class="nl">הצעד הבא${late?' · באיחור':''}</span><div class="nrow"><input value="${esc(d.next||'')}" placeholder="מה עושים עכשיו?" onchange="setNext('${d.id}','next',this.value)"><input type="date" value="${d.nextDate||''}" onchange="setNext('${d.id}','nextDate',this.value)"></div></div>`}
+ ${won&&MO(d)?`<div class="rtb">${svg('check')}ריטיינר חודשי פעיל · ${(+MO(d)).toLocaleString('he-IL')} ₪ לחודש</div>`:`<div class="nxt ${late?'late':''}"><span class="nl">הצעד הבא${late?' · באיחור':''}</span><div class="nrow"><input value="${esc(d.next||'')}" placeholder="מה עושים עכשיו?" aria-label="הצעד הבא" onchange="setNext('${d.id}','next',this.value)"><input type="date" aria-label="תאריך הצעד הבא" value="${d.nextDate||''}" onchange="setNext('${d.id}','nextDate',this.value)"></div></div>`}
  <label class="fld wide"><span>המצב, במילים שלך</span><input value="${esc(d.statusNote||'')}" placeholder="למשל: מחכה לאישור תקציב, חוזר אליי אחרי החגים" onchange="setNext('${d.id}','statusNote',this.value.trim())"></label>
- <details class="qd" ${d.link||d.details?'open':''}><summary><span>ההצעה</span>${d.link?`<a href="${esc(d.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">פתיחת ההצעה ↖</a>`:'<em>עוד לא צורפה</em>'}</summary>
+ <details class="qd" ${d.link||d.details?'open':''}><summary><span>ההצעה</span>${d.link?'':'<em>עוד לא צורפה</em>'}</summary>${d.link?`<a class="qdl" href="${esc(d.link)}" target="_blank" rel="noopener">פתיחת ההצעה ↖</a>`:''}
  <input class="inp" value="${esc(d.link||'')}" placeholder="קישור להצעה" dir="ltr" onchange="setNext('${d.id}','link',this.value.trim())"><textarea class="nta" rows="${Math.max(3,(d.details||'').split('\n').length)}" placeholder="מה כלול בהצעה, ובאיזה מחיר" onchange="setNext('${d.id}','details',this.value)">${esc(d.details||'')}</textarea></details>
  </section>`}
 function contactCard(c){const site=c.website?(/^http/.test(c.website)?c.website:'https://'+c.website):'';const ph=(c.phone||'').trim(),em=(c.email||'').trim();
@@ -1145,7 +1163,7 @@ try{CSEEN=JSON.parse(localStorage.getItem('mula-seen')||'{}')}catch(e){}
 const chName=ch=>ch==='bot'?'העוזר':ch.startsWith('g:')?'# '+((CM&&CM.channels.find(x=>'g:'+x.id===ch)||{}).name||''):ch.startsWith('c:')?((C(ch.slice(2))||{}).biz||'לקוח'):ch.startsWith('dm:')?((CM&&CM.users.find(u=>!u.me&&ch.includes(u.id))||{}).name||'הודעה ישירה'):'';
 const dmCh=u=>{const p=[CM.me,u].sort();return'dm:'+p[0]+':'+p[1]};
 function chatUnread(){if(!CM)return 0;let n=0;for(const[k,v]of Object.entries(CM.last||{}))if(k!=='bot'&&v.last>(CSEEN[k]||0))n++;return n}
-async function chatMeta(){if(!LIVE)return;try{CM=await api('chat_meta');if(view!=='chat')nav();else drawChList()}catch(e){}}
+async function chatMeta(){if(!LIVE||!S)return;try{CM=await api('chat_meta');if(view!=='chat')nav();else drawChList()}catch(e){}}
 async function chatPull(ch,full){const L=CMSG[ch]||(CMSG[ch]=[]);const after=full?0:(L.length?L[L.length-1].id:0);try{const r=await api('chat_list&ch='+encodeURIComponent(ch)+'&after='+after+'&since='+encodeURIComponent(CSINCE[ch]||'9999'));CSINCE[ch]=r.now;let ch2=false;for(const m of r.rows){const i=L.findIndex(x=>x.id===m.id);if(i>=0)L[i]=m;else L.push(m);ch2=true}L.sort((a,b)=>a.id-b.id);if(ch2||full)return true}catch(e){}return false}
 function markSeen(ch){const L=CMSG[ch]||[];if(L.length){CSEEN[ch]=L[L.length-1].id;try{localStorage.setItem('mula-seen',JSON.stringify(CSEEN))}catch(e){}}}
 function chatV(){if(!CM)chatMeta();return(MOB()?mTop("צ'אט"):'')+`<div class="slk"><aside class="slk-l" id="chl">${chList()}</aside><section class="slk-m"><header class="slk-h" id="chh">${chHead()}</header><div class="slk-msgs" id="chm" role="log" aria-live="polite"></div><div class="slk-c"><div class="sugg" id="sugg"></div><textarea id="cin" rows="1" placeholder="${CH==='bot'?'למשל: דיברתי עם אתי דנה, אחזור אליה מחר בבוקר':(CH.startsWith('g:')?'הודעה לערוץ '+esc(chName(CH).slice(2)):'הודעה ל'+esc(chName(CH)))+' · @ לתיוג חבר צוות · # לתיוג לקוח'}" onkeydown="chKey(event)" oninput="chInput(this)"></textarea><button class="slk-send" onclick="chSend()" aria-label="שליחה">${svg('send')}</button></div></section></div>`}
@@ -1256,7 +1274,7 @@ let SESS=null,AUD=null,audDays=30,audKind='all',audQ='';
 function uaName(u){u=u||'';const b=/Edg\//.test(u)?"אדג'":/OPR\//.test(u)?'אופרה':/Chrome\//.test(u)?'כרום':/Firefox\//.test(u)?'פיירפוקס':/Safari\//.test(u)?'ספארי':'דפדפן';const o=/iPhone/.test(u)?'אייפון':/iPad/.test(u)?'אייפד':/Android/.test(u)?'אנדרואיד':/Windows/.test(u)?'ווינדוס':/Mac OS/.test(u)?'מק':/Linux/.test(u)?'לינוקס':'';return b+(o?' · '+o:'')}
 function dev(u){return /iPhone|Android|iPad/.test(u||'')?'phone':'desk'}
 function agoT(t){return ago(new Date(t).getTime())}
-async function loadSess(){if(!LIVE)return;try{const r=await api('sessions');SESS=r.sessions||[];nav()}catch(e){}}
+async function loadSess(){if(!LIVE||!S)return;try{const r=await api('sessions');SESS=r.sessions||[];nav()}catch(e){}}
 async function sessModal(){await loadSess();const L=SESS||[];const others=L.filter(x=>!x.me).length;
  modal(`<h3>מי מחובר עכשיו</h3><p>כל מכשיר שנכנס למערכת ב־30 הימים האחרונים ועדיין מחובר. אפשר לנתק כל אחד בלחיצה.</p><div class="sesl">${L.map(x=>`<div class="ses ${x.me?'cur':''}"><span class="sic">${svg(dev(x.ua)==='phone'?'phone':'desk')}</span><div><b>${esc(x.who)}${x.me?' <em>המכשיר הזה</em>':''}</b><small>${esc(uaName(x.ua))} · כתובת <bdi dir="ltr">${esc(x.ip)}</bdi></small><small>${Date.now()-new Date(x.seen).getTime()<5*60e3?'<span class="live">פעיל עכשיו</span>':'פעיל '+agoT(x.seen)} · נכנס ${agoT(x.since)}${x.method?' דרך '+esc(x.method):''}</small></div>${x.me?'':`<button class="btn2 kill" onclick="killSess('${x.id}')">ניתוק</button>`}</div>`).join('')||'<div class="empty">אין חיבורים</div>'}</div>
  <div class="mact">${others?`<button class="btn2 kill" onclick="killSess('',1)">ניתוק כל השאר (${others})</button>`:''}${ME.role!=='member'?`<button class="btn2" onclick="closeM();go('log')">${svg('log')}יומן פעילות</button>`:''}<button class="btn2" onclick="closeM()">סגירה</button></div>`)}
