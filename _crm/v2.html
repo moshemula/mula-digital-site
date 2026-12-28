@@ -837,9 +837,25 @@ tr.row:hover td{background:#FBF9FE}
 .n-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.n-st button{display:flex;align-items:center;gap:11px;text-align:right;background:#fff;border-radius:16px;padding:10px 14px;min-height:62px;box-shadow:0 1px 3px #2a0f5212;color:#6421BC;min-width:0}.n-st button:hover{background:#FBF9FE}.n-st span{min-width:0}.n-st b{display:block;font-size:14.5px;line-height:1.3;color:var(--ink)}.n-st small{display:block;font-size:13px;color:#4E4862;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .n-fr{width:100%;height:66vh;border:1.5px solid var(--line);border-radius:16px;margin-top:8px;background:#fff}
 @media(max-width:860px){.n-lb{grid-template-columns:1fr 1fr}.n-st{margin-top:10px;grid-template-columns:1fr 1fr}.n-st button:last-child:nth-child(odd){grid-column:1/-1}.n-f{margin:0 -12px 12px;padding:2px 12px}}
+
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+#lin{position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}#lin[hidden]{display:none}
+#lin video{flex:none;width:min(126vw,900px);height:auto;pointer-events:none}
+#lin.go{pointer-events:none;-webkit-mask:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 1px));animation:lin .75s cubic-bezier(.6,0,.35,1) forwards}
+@keyframes lin{to{--r:130vmax}}
 </style>
 </head>
 <body>
+<div id="lin" aria-hidden="true" hidden><video muted playsinline preload="auto" width="1480" height="1080"></video></div>
+<script>
+// Opening animation: the logo film plays while the data loads, then the screen opens out of the bullseye. A tap skips it.
+(()=>{const L=document.getElementById('lin'),V=L.firstChild,off=()=>L.remove();let seen=null;try{seen=sessionStorage.getItem('mula-in');sessionStorage.setItem('mula-in','1')}catch(e){}
+ if(seen&&window.LIN_ONCE!==0||location.hash||/[?&]shared=1/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches)return off();
+ let going=false,t0=Date.now();const ready=()=>document.getElementById('main')&&document.getElementById('main').childElementCount>0;
+ const open=()=>{if(going)return;if(!ready()&&Date.now()-t0<9000)return setTimeout(open,80);going=true;const r=V.getBoundingClientRect();L.style.setProperty('--x',r.left+r.width*.628+'px');L.style.setProperty('--y',r.top+r.height*.529+'px');L.classList.add('go');L.addEventListener('animationend',off,{once:true});setTimeout(off,1100)};
+ V.muted=true;L.hidden=false;V.addEventListener('ended',()=>setTimeout(open,120));V.addEventListener('error',open);L.addEventListener('click',open);V.src=window.LIN_SRC||'logo.php?v=1';const p=V.play();if(p)p.catch(open);
+ setTimeout(()=>{if(!V.currentTime)open()},1800);setTimeout(open,5200)})();
+</script>
 <aside class="side" id="side"></aside>
 <main id="main"></main>
 <nav class="bnav" id="bnav"></nav>
