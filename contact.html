@@ -38,6 +38,8 @@
       "addressLocality": "רחובות",
       "addressCountry": "IL"
     },
+    "geo": { "@type": "GeoCoordinates", "latitude": 31.9037944, "longitude": 34.7899112 },
+    "hasMap": "https://share.google/px8zW59yHP21QZPyc",
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
@@ -632,19 +634,44 @@
             <div class="hours-row closed"><span class="day">שבת</span><span class="time">סגור</span></div>
           </div>
 
-          <!-- Map / Address -->
-          <div class="map-card reveal">
-            <h3>המשרד</h3>
-            <p>אלי הורוביץ 27, קומה 1, רחובות</p>
-            <a href="https://share.google/px8zW59yHP21QZPyc" target="_blank" rel="noopener" class="btn-map">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              פתחו בגוגל מפות
-            </a>
-          </div>
-
         </div>
       </div>
     </div>
+
+    <!-- OFFICE MAP -->
+    <style>
+      .office{display:grid;grid-template-columns:minmax(300px,4fr) minmax(0,8fr);width:min(100% - 40px,1180px);margin:56px auto 0;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-md);background:var(--night)}
+      .office-info{position:relative;padding:40px 36px;color:#fff;text-align:right;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(70% 90% at 100% 0%,rgba(232,0,61,.28),transparent 60%),radial-gradient(70% 90% at 0% 100%,rgba(123,47,190,.34),transparent 60%),var(--night)}
+      .office-info h2{font-family:var(--f-display);font-size:30px;font-weight:800;line-height:1.2;margin:0 0 18px;color:#fff}
+      .office-info dl{margin:0 0 26px;display:grid;gap:14px}
+      .office-info dt{font-size:15px;color:rgba(255,255,255,.66)}
+      .office-info dd{margin:2px 0 0;font-size:18px;font-weight:600;line-height:1.45}
+      .office-nav{display:grid;gap:10px}
+      .office-nav a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:100px;font-family:var(--f-display);font-weight:700;font-size:16px;color:#fff;text-decoration:none;transition:transform .2s,background .2s}
+      .office-nav a:hover{transform:translateY(-2px)}
+      .office-nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+      .office-nav .g{background:var(--grad)}
+      .office-nav .w{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+      .office-map{min-height:460px;background:#e9ebee}
+      .office-map iframe{display:block;width:100%;height:100%;min-height:460px;border:0}
+      @media(max-width:860px){.office{grid-template-columns:minmax(0,1fr);margin-top:36px;border-radius:20px;width:calc(100% - 32px)}.office-info{padding:28px 22px}.office-info h2{font-size:25px}.office-map,.office-map iframe{min-height:320px}}
+      @media(prefers-reduced-motion:reduce){.office-nav a{transition:none}}
+    </style>
+    <section class="office" aria-labelledby="office-h">
+      <div class="office-info">
+        <h2 id="office-h">נפגשים אצלי במשרד</h2>
+        <dl>
+          <div><dt>כתובת</dt><dd>אלי הורוביץ 27, קומה 1, רחובות</dd></div>
+          <div><dt>חניה</dt><dd>יש חניה במקום, וגם ברחוב בתשלום</dd></div>
+          <div><dt>רחוק לכם?</dt><dd>אפשר להיפגש גם אונליין</dd></div>
+        </dl>
+        <div class="office-nav">
+          <a class="g" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=31.9037944,34.7899112&destination_place_id=ChIJnyz8DWO3AhURauwVz7F9BOA">ניווט בגוגל מפות</a>
+          <a class="w" target="_blank" rel="noopener" href="https://waze.com/ul?ll=31.9037944,34.7899112&navigate=yes">ניווט בוויז</a>
+        </div>
+      </div>
+      <div class="office-map"><iframe title="מפת ההגעה למשרד של משה מולה באלי הורוביץ 27, רחובות" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?cid=16142165167039704170&hl=iw&z=16&output=embed"></iframe></div>
+    </section>
 
     <!-- BOTTOM CTA -->
     <div class="bottom-cta reveal">
